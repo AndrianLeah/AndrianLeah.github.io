@@ -90,7 +90,7 @@ export const WORKFLOW = {
 			text: 'AI drafts the mockups in FigCraft on a copy of the design system, which a generator keeps in step with the code; then I refine them by hand. The approved mockup is the specification.',
 			log: [
 				['$ figcraft design.sync --from code', 'cmd'],
-				['› 87 components in step with the library', 'dim'],
+				['› 99 components in step with the library', 'dim'],
 				['› mockup  Data Manager · Table  (light, dark, mobile)', 'dim'],
 				['✓ reviewed and approved', 'ok'],
 			],
