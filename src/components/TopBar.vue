@@ -25,12 +25,11 @@ const closeOnBackdrop = (e: MouseEvent, d?: HTMLDialogElement) => { if (e.target
 			<div class="bar__right">
 				<span class="bar__counter hide-m" aria-live="off">{{ counter }}</span>
 				<a class="bar__badge" href="#contact">■ AVAILABLE</a>
+				<button class="bar__params show-m" type="button" aria-label="Parameters" title="Parameters" @click="sheet?.showModal()">⌘</button>
 				<button class="bar__menu show-m" type="button" @click="menu?.showModal()">MENU</button>
 			</div>
 		</div>
 	</header>
-
-	<button class="fab show-m no-print" type="button" @click="sheet?.showModal()">⌘ PARAMETERS</button>
 
 	<dialog ref="menu" class="sheet" aria-label="Sections" @click="closeOnBackdrop($event, menu)">
 		<div class="sheet__head"><span>SECTIONS</span><button type="button" @click="menu?.close()">CLOSE ✕</button></div>
@@ -67,12 +66,8 @@ const closeOnBackdrop = (e: MouseEvent, d?: HTMLDialogElement) => { if (e.target
 	background: var(--accent); color: var(--on-accent); border-radius: var(--radius);
 }
 .bar__menu { font: 600 12px var(--mono); padding: 6px 0; }
-
-.fab {
-	position: fixed; right: 20px; bottom: 20px; z-index: 30;
-	padding: 10px 12px; font: 600 11px var(--mono);
-	background: var(--ink); color: var(--paper); border-radius: var(--radius);
-}
+/* Parameters on phones: in the bar, so nothing floats over the content */
+.bar__params { min-width: 32px; height: 32px; align-items: center; justify-content: center; font: 400 15px/1 var(--mono); }
 
 .sheet {
 	margin: auto 0 0; width: 100%; max-width: none; padding: 10px 0 24px;
