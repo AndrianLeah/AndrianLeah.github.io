@@ -240,6 +240,9 @@ export const STACK: { group: string; items: [string, string][] }[] = [
 			['Sass', 'On Page'],
 			['Vue Router', 'On Page'],
 			['vue-i18n', 'On Page, in eight languages'],
+			['Angular', 'BCSoft, Mobimentum and Gruppo Euris, 2018–2021'],
+			['RxJS', 'Mobimentum and Gruppo Euris'],
+			['Ionic', 'hybrid mobile apps at Mobimentum and Gruppo Euris'],
 		],
 	},
 	{
