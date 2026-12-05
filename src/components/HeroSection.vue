@@ -163,7 +163,8 @@ onBeforeUnmount(() => ro?.disconnect())
 .hero__intro { grid-column: 1 / 7; font: var(--t-lead); color: var(--ink-85); }
 .hero__params { grid-column: 9 / -1; position: relative; z-index: 2; }
 
-.hud { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+/* The measuring layer draws over the role block and the panel, as in the mockup; it never takes the pointer */
+.hud { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
 .hud__dim { position: absolute; width: 16px; border-top: 1px solid var(--red); border-bottom: 1px solid var(--red); }
 .hud__dim::before { content: ''; position: absolute; left: 7.5px; top: 0; bottom: 0; border-left: 1px solid var(--red); }
 .hud__dim span { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font: var(--t-label-strong); letter-spacing: var(--track-label); color: var(--red); white-space: nowrap; }
