@@ -16,7 +16,7 @@ interface Params {
 
 const KEY = 'al-params'
 const prefersDark = typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches
-const defaults: Params = { accent: 'blue', radius: '0', grid: true, notes: true, theme: prefersDark ? 'dark' : 'light' }
+const defaults: Params = { accent: 'blue', radius: '0', grid: true, notes: false, theme: prefersDark ? 'dark' : 'light' }
 
 function load(): Params {
 	try {
