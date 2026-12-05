@@ -28,14 +28,15 @@ import { COLOPHON, CONTACT as C, CV, GITHUB, LANG, LINKEDIN, SOURCE } from '../d
 		<footer class="colophon">
 			<!-- Phones: one line -->
 			<p class="colophon__line only-m">© {{ new Date().getFullYear() }} ANDRIAN LEAH · <a :href="SOURCE" target="_blank" rel="noopener">{{ C.source }}</a> · <a href="#top">{{ C.top }}</a></p>
-			<div class="colophon__grid hide-m">
+			<!-- On the 12 columns: the title over four, each entry over two from column 5; the footer follows -->
+			<div class="grid12 colophon__grid hide-m">
 				<span class="colophon__title">COLOPHON</span>
 				<p v-for="[k, v] in COLOPHON" :key="k"><b>{{ k }}</b>{{ v }}</p>
 			</div>
-			<div class="colophon__foot hide-m">
-				<span>© {{ new Date().getFullYear() }} ANDRIAN LEAH</span>
-				<a :href="SOURCE" target="_blank" rel="noopener">{{ C.sourceLong }}</a>
-				<a href="#top">{{ C.topLong }}</a>
+			<div class="grid12 colophon__foot hide-m">
+				<span class="colophon__copy">© {{ new Date().getFullYear() }} ANDRIAN LEAH</span>
+				<a class="colophon__source" :href="SOURCE" target="_blank" rel="noopener">{{ C.sourceLong }}</a>
+				<a class="colophon__top" href="#top">{{ C.topLong }}</a>
 			</div>
 		</footer>
 	</section>
@@ -64,10 +65,14 @@ import { COLOPHON, CONTACT as C, CV, GITHUB, LANG, LINKEDIN, SOURCE } from '../d
 .cv__plain a:hover { color: var(--ink); }
 
 .colophon { margin-top: var(--section-gap); padding-bottom: 48px; }
-.colophon__grid { display: grid; grid-template-columns: 204px repeat(4, 1fr); gap: var(--space-24); padding-top: var(--space-16); border-top: var(--border) solid var(--ink); font: var(--t-label); letter-spacing: var(--track-label); color: var(--ink-70); }
-.colophon__title { font-weight: 600; color: var(--ink); }
+.colophon__grid { padding-top: var(--space-16); border-top: var(--border) solid var(--ink); font: var(--t-label); letter-spacing: var(--track-label); color: var(--ink-70); }
+.colophon__title { grid-column: 1 / 5; font-weight: 600; color: var(--ink); }
+.colophon__grid p { grid-column: span 2; }
 .colophon__grid b { display: block; font-weight: 400; }
-.colophon__foot { display: flex; justify-content: space-between; margin-top: 20px; font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); }
+.colophon__foot { margin-top: 20px; font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); }
+.colophon__copy { grid-column: 1 / 5; }
+.colophon__source { grid-column: 5 / 9; }
+.colophon__top { grid-column: 9 / -1; justify-self: end; }
 .colophon__foot a { color: var(--ink); text-decoration: none; }
 .colophon__foot a:hover { text-decoration: underline; }
 

@@ -95,8 +95,10 @@ function key(e: KeyboardEvent) {
 .wf__ch { font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); flex: none; }
 .wf__tab[aria-selected='true'] .wf__ch { color: inherit; opacity: 0.8; }
 .wf__name { font: var(--t-info); flex: none; }
-.wf__dots { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font: 400 13px/normal var(--sans); opacity: 0.33; }
-.wf__dots::before { content: '· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·'; }
+/* Leader dots in Geist Mono, longer than any row and aligned right: the box clips them on the left, so they
+   always run up to the page number and line up from row to row (the Chapter row's Leader frame in the mockup) */
+.wf__dots { flex: 1; min-width: 0; display: flex; justify-content: flex-end; overflow: hidden; white-space: nowrap; font: var(--t-ui); opacity: 0.33; }
+.wf__dots::before { flex: none; content: '· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·'; }
 .wf__tab[aria-selected='true'] .wf__dots { opacity: 0.47; }
 .wf__page { font: var(--t-page); flex: none; margin-left: auto; }
 .wf__margin { position: absolute; left: 0; top: calc(100% + 16px); width: 300px; }
