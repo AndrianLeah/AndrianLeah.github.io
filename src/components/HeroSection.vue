@@ -9,7 +9,7 @@ const line1 = ref<HTMLElement>()
 
 // The crosshair: follows the pointer over the hero and snaps to the column edges, with a live readout.
 const cross = reactive({ x: 0, y: 230, on: false, col: 12 })
-const dim = reactive({ left: 0, top: 0, height: 0, cap: 0 })
+const dim = reactive({ left: 0, top: 0, height: 0, cap: 0, fits: true })
 const fine = typeof matchMedia !== 'undefined' && matchMedia('(pointer: fine) and (min-width: 1024px)').matches
 
 function edges(): number[] {
@@ -52,6 +52,8 @@ function measure() {
 	dim.height = dim.cap
 	dim.left = Math.round(text.right - box.left + 40)
 	dim.top = Math.round(text.top - box.top + size * 0.115)
+	// The measurement and its note sit right of the name, only where they fit
+	dim.fits = dim.left + 280 <= box.width
 	if (!cross.on) {
 		const list = edges()
 		cross.x = Math.round(list[list.length - 2] ?? 0)
@@ -105,10 +107,10 @@ onBeforeUnmount(() => ro?.disconnect())
 
 		<!-- HUD: measurement of the name, crosshair and readout (desktop) -->
 		<div class="hud no-print" aria-hidden="true">
-			<div class="hud__dim" :style="{ left: `${dim.left}px`, top: `${dim.top}px`, height: `${dim.height}px` }">
+			<div v-if="dim.fits" class="hud__dim" :style="{ left: `${dim.left}px`, top: `${dim.top}px`, height: `${dim.height}px` }">
 				<span>CAP {{ dim.cap }}</span>
 			</div>
-			<p class="margin-note hud__note" :style="{ left: `${dim.left + 20}px`, top: `${dim.top + dim.height + 24}px` }">
+			<p v-if="dim.fits" class="margin-note hud__note" :style="{ left: `${dim.left + 20}px`, top: `${dim.top + dim.height + 24}px` }">
 				NOTE — Big Shoulders Display, 900. Condensed, so the name fills ten of twelve columns without a break.
 			</p>
 			<template v-if="fine">
