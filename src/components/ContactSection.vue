@@ -21,7 +21,7 @@ import { COLOPHON, CV, GITHUB, LINKEDIN, SOURCE } from '../data/content'
 					<a :href="CV.en" download>English ↓</a>
 					<a :href="CV.it" download hreflang="it">Italiano ↓</a>
 				</p>
-				<p class="cv__plain">Plain version, one column: <a :href="CV.plain.en" download>English</a> · <a :href="CV.plain.it" download hreflang="it">Italiano</a></p>
+				<p class="cv__plain">ATS version, one column: <a :href="CV.ats.en" download>English</a> · <a :href="CV.ats.it" download hreflang="it">Italiano</a></p>
 			</div>
 		</div>
 
