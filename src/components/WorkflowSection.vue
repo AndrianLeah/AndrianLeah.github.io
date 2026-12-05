@@ -13,6 +13,13 @@ function select(i: number, focus = false) {
 	if (focus) nextTick(() => tabs.value[open.value]?.focus())
 }
 
+/** The two log lines phones show: the first check that passed, then where it ends */
+function lastTwo(log: readonly (readonly string[])[]) {
+	const last = log[log.length - 1]
+	const ok = log.find((l) => l[1] === 'ok')
+	return ok && ok !== last ? [ok, last] : log.slice(-2)
+}
+
 function key(e: KeyboardEvent) {
 	const moves: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
 	if (e.key in moves) { e.preventDefault(); select(open.value + moves[e.key], true) }
@@ -26,24 +33,32 @@ function key(e: KeyboardEvent) {
 		<SectionHeader num="02" title="The workflow" :note="WORKFLOW.note" />
 		<div class="grid12 wf">
 			<div class="wf__toc">
-				<span class="label">CONTENTS</span>
+				<span class="label hide-m">CONTENTS</span>
 				<div role="tablist" aria-orientation="vertical" aria-label="Chapters of the workflow" @keydown="key">
-					<button
-						v-for="(c, i) in WORKFLOW.chapters" :key="c.title" ref="tabs"
-						:id="`wf-tab-${i}`" type="button" role="tab" class="wf__tab"
-						:aria-selected="open === i" :aria-controls="`wf-panel`" :tabindex="open === i ? 0 : -1"
-						@click="select(i)"
-					>
-						<span class="wf__ch">CH. {{ i + 1 }}</span>
-						<span class="wf__name">{{ c.title }}</span>
-						<span class="wf__dots" aria-hidden="true" />
-						<span class="wf__page">{{ String(i + 1).padStart(2, '0') }}</span>
-					</button>
+					<template v-for="(c, i) in WORKFLOW.chapters" :key="c.title">
+						<button
+							ref="tabs"
+							:id="`wf-tab-${i}`" type="button" role="tab" class="wf__tab"
+							:aria-selected="open === i" :aria-controls="`wf-panel`" :tabindex="open === i ? 0 : -1"
+							@click="select(i)"
+						>
+							<span class="wf__ch">CH. {{ i + 1 }}</span>
+							<span class="wf__name">{{ c.title }}</span>
+							<span class="wf__dots" aria-hidden="true" />
+							<span class="wf__page">{{ String(i + 1).padStart(2, '0') }}</span>
+						</button>
+						<!-- Phones: the open chapter unfolds under its row, short text and the log's last two lines -->
+						<div v-if="open === i" class="wf__inline only-m" role="tabpanel" :aria-labelledby="`wf-tab-${i}`">
+							<p>{{ 'short' in c ? c.short : c.text }}</p>
+							<pre class="wf__inline-log"><span v-for="(l, k) in lastTwo(c.log)" :key="k" :class="`log--${l[1]}`">{{ l[0] }}<template v-if="k === 1"> <i class="caret">▌</i></template>
+</span></pre>
+						</div>
+					</template>
 				</div>
 				<p class="margin-note wf__margin">NOTE — The chapters are tabs: arrow keys move between them, the panel follows.</p>
 			</div>
 
-			<article id="wf-panel" class="wf__panel" role="tabpanel" :aria-labelledby="`wf-tab-${open}`">
+			<article id="wf-panel" class="wf__panel hide-m" role="tabpanel" :aria-labelledby="`wf-tab-${open}`">
 				<header class="wf__panel-head">
 					<span>CHAPTER {{ open + 1 }}</span>
 					<span class="wf__nav">
@@ -67,37 +82,42 @@ function key(e: KeyboardEvent) {
 
 <style scoped>
 .section { padding-top: var(--section-gap); }
-.wf { margin-top: 32px; row-gap: 24px; align-items: start; }
+.wf { margin-top: var(--space-32); row-gap: var(--space-24); align-items: start; }
 .wf__toc { grid-column: 1 / 7; position: relative; }
+.wf__toc > .label { display: block; }
+/* Chapter row component: 18/12 padding, baseline-aligned, a dotted leader in text */
 .wf__tab {
-	width: 100%; display: flex; align-items: baseline; gap: 16px; padding: 18px 12px; text-align: left;
+	width: 100%; display: flex; align-items: baseline; gap: var(--space-16); padding: 18px 12px; text-align: left;
 	border-bottom: 1px solid var(--hair); border-radius: var(--radius);
 }
 .wf__tab:hover .wf__name { text-decoration: underline; text-underline-offset: 5px; }
 .wf__tab[aria-selected='true'] { background: var(--accent); color: var(--on-accent); border-bottom-color: transparent; }
-.wf__ch { font: 400 11px var(--mono); color: var(--muted); flex: none; }
+.wf__ch { font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); flex: none; }
 .wf__tab[aria-selected='true'] .wf__ch { color: inherit; opacity: 0.8; }
-.wf__name { font: 500 22px var(--sans); flex: none; }
-.wf__dots { flex: 1; border-bottom: 2px dotted currentColor; opacity: 0.35; transform: translateY(-4px); }
-.wf__page { font: 800 28px/1 var(--display); flex: none; margin-left: auto; }
+.wf__name { font: var(--t-toc); flex: none; }
+.wf__dots { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font: 400 13px/normal var(--sans); opacity: 0.33; }
+.wf__dots::before { content: '· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·'; }
+.wf__tab[aria-selected='true'] .wf__dots { opacity: 0.47; }
+.wf__page { font: var(--t-page); flex: none; margin-left: auto; }
 .wf__margin { position: absolute; left: 0; top: calc(100% + 16px); width: 300px; }
 
-.wf__panel { grid-column: 7 / -1; padding: 28px; display: flex; flex-direction: column; gap: 18px; background: #0a0a0a; color: #ececE7; border-radius: var(--radius); min-height: 100%; }
-:root[data-theme='dark'] .wf__panel { background: #161616; outline: 1px solid var(--line); }
-.wf__panel-head { display: flex; justify-content: space-between; font: 400 11px var(--mono); letter-spacing: 0.12em; opacity: 0.65; }
-.wf__nav { display: flex; gap: 16px; }
+.wf__panel { grid-column: 7 / -1; padding: 28px; display: flex; flex-direction: column; gap: 18px; background: var(--panel); color: #ececE7; border-radius: var(--radius); min-height: 100%; }
+:root[data-theme='dark'] .wf__panel { outline: 1px solid var(--line); }
+.wf__panel-head { display: flex; justify-content: space-between; font: var(--t-label); letter-spacing: var(--track-label); opacity: 0.6; }
+.wf__nav { display: flex; gap: 3ch; }
+.wf__nav button { font: inherit; letter-spacing: inherit; }
 .wf__nav button:disabled { opacity: 0.35; cursor: default; }
 .wf__content { display: flex; flex-direction: column; gap: 18px; }
-.wf__heading { font-size: 48px; line-height: 0.92; }
-.wf__text { font-size: 15px; line-height: 23px; opacity: 0.85; }
-.wf__log { margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 6px; background: #161616; border: 1px solid #ffffff22; font: 400 13px/1.4 var(--mono); white-space: pre-wrap; }
+.wf__heading { font: var(--t-chapter); }
+.wf__text { font: var(--t-text); opacity: 0.85; }
+.wf__log { margin: 0; padding: var(--space-16); display: flex; flex-direction: column; gap: 6px; background: #161616; border: 1px solid #ffffff22; font: var(--t-ui); white-space: pre-wrap; }
 .wf__log span { opacity: 0; animation: line 240ms ease-out forwards; animation-delay: var(--d); }
 .log--cmd { color: #fff; }
 .log--dim { color: #ffffff99; }
 .log--ok { color: #7cff9b; }
 .log--accent { color: #8c97ff; }
 .caret { font-style: normal; animation: blink 1s steps(1) infinite; }
-.wf__foot { font: 400 11px/17px var(--mono); opacity: 0.55; margin-top: auto; }
+.wf__foot { font: var(--t-label); letter-spacing: var(--track-label); opacity: 0.53; margin-top: auto; }
 
 @keyframes line { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes blink { 50% { opacity: 0; } }
@@ -105,11 +125,16 @@ function key(e: KeyboardEvent) {
 .chapter-enter-from { opacity: 0; transform: translateY(6px); }
 .chapter-leave-to { opacity: 0; }
 
+/* Mobile · Light: 14/8 rows, Mobile/Body 17 and Page 22; the open chapter's panel sits right under it */
 @media (max-width: 1023px) {
-	.wf__toc, .wf__panel { grid-column: 1 / -1; }
-	.wf__name { font-size: 17px; }
+	.wf { margin-top: var(--space-16); }
+	.wf__toc { grid-column: 1 / -1; }
+	.wf__tab { gap: var(--space-12); padding: 14px 8px; }
+	.wf__name { font: var(--t-m-body); flex: 1; }
+	.wf__page { font: var(--t-m-page); }
 	.wf__ch, .wf__dots, .wf__margin { display: none; }
-	.wf__heading { font-size: 36px; }
-	.wf__log { font-size: 11px; white-space: pre; overflow-x: auto; }
+	.wf__inline { display: flex; flex-direction: column; gap: 10px; padding: var(--space-16); background: var(--panel); color: #ececE7; }
+	.wf__inline p { font: var(--t-m-text); opacity: 0.85; }
+	.wf__inline-log { margin: 0; display: flex; flex-direction: column; font: var(--t-m-log); white-space: pre; overflow-x: auto; }
 }
 </style>

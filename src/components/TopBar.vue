@@ -50,19 +50,20 @@ const closeOnBackdrop = (e: MouseEvent, d?: HTMLDialogElement) => { if (e.target
 .bar {
 	position: sticky; top: 0; z-index: 20;
 	background: var(--paper);
-	border-bottom: 1.5px solid var(--ink);
+	/* The 1.5 px rule sits inside the 56 px bar, as in the Top bar component */
+	box-shadow: inset 0 calc(var(--border) * -1) 0 var(--ink);
 }
 .bar__in { height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.bar__brand { display: flex; gap: 20px; font: 600 13px var(--mono); text-decoration: none; }
+.bar__brand { display: flex; gap: 3ch; font: var(--t-ui-strong); text-decoration: none; }
 .bar__brand b { font-weight: 600; }
 .bar__nav { display: flex; gap: 32px; }
-.bar__nav a { font: 400 13px var(--mono); text-decoration: none; }
+.bar__nav a { font: var(--t-ui); text-decoration: none; }
 .bar__nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .bar__nav a[aria-current] { color: var(--accent-text); font-weight: 600; }
 .bar__right { display: flex; align-items: center; gap: 16px; }
-.bar__counter { font: 400 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar__counter { font: var(--t-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
 .bar__badge {
-	padding: 6px 12px; font: 600 12px var(--mono); text-decoration: none;
+	padding: 6px 12px; font: var(--t-button); text-decoration: none;
 	background: var(--accent); color: var(--on-accent); border-radius: var(--radius);
 }
 .bar__menu { font: 600 12px var(--mono); padding: 6px 0; }
@@ -84,6 +85,12 @@ const closeOnBackdrop = (e: MouseEvent, d?: HTMLDialogElement) => { if (e.target
 @media (max-width: 1023px) {
 	.hide-m { display: none; }
 	.show-m { display: inline-flex; }
+	/* Mobile top bar: 52 px, a smaller badge, ⌘ and MENU 10 px apart */
 	.bar__in { height: 52px; }
+	.bar__right { gap: 10px; }
+	.bar__badge { padding: 6px 10px; font: var(--t-label-strong); letter-spacing: var(--track-label); }
+	/* The ⌘ is drawn as text, with a 32 px tap area around it */
+	.bar__params { min-width: 0; height: auto; padding: 6px 8px; margin: -6px -8px; }
+	.bar__menu { font: var(--t-button); }
 }
 </style>

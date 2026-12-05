@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { STACK } from '../data/content'
+import { STACK, STACK_SHORT } from '../data/content'
 import SectionHeader from './SectionHeader.vue'
 
 const active = ref<string | null>(null)
@@ -9,7 +9,11 @@ const active = ref<string | null>(null)
 <template>
 	<section id="stack" class="wrap section">
 		<SectionHeader num="04" title="Stack" note="What I build with. Point at a technology, or tab to it, to see where I used it." />
-		<dl class="rows">
+		<!-- Phones: three groups as plain text -->
+		<div class="list only-m">
+			<p v-for="[group, items] in STACK_SHORT" :key="group">{{ group }}<br />{{ items }}</p>
+		</div>
+		<dl class="rows hide-m">
 			<div v-for="row in STACK" :key="row.group" class="row">
 				<dt class="label">{{ row.group }}</dt>
 				<dd>
@@ -32,15 +36,16 @@ const active = ref<string | null>(null)
 
 <style scoped>
 .section { padding-top: var(--section-gap); }
-.rows { margin: 28px 0 0; }
-.row { display: grid; grid-template-columns: 204px 1fr; gap: 24px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.rows { margin: var(--space-32) 0 0; }
+.row { display: grid; grid-template-columns: 204px 1fr; gap: var(--space-24); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--hair); }
 .row dd { margin: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chip { padding: 6px 10px; font: 400 12px var(--mono); border: 1px solid var(--ink); border-radius: var(--radius); transition: background-color 120ms, color 120ms; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+/* Chip component: 6/10 padding inside a 1 px border, Mono/Chip 12; the hover keeps the border */
+.chip { padding: 6px 10px; font: var(--t-chip); border: 1px solid var(--ink); border-radius: var(--radius); transition: background-color 120ms, color 120ms; }
 .chip:hover, .chip:focus-visible { background: var(--ink); color: var(--paper); }
-.tip { padding: 6px 10px; font: 600 11px var(--mono); background: var(--accent); color: var(--on-accent); border-radius: var(--radius); }
+.tip { padding: 6px 10px; font: var(--t-label-strong); letter-spacing: var(--track-label); background: var(--accent); color: var(--on-accent); border-radius: var(--radius); }
+/* Mobile · Light: Mobile/List 12/19, an empty line between the groups */
 @media (max-width: 1023px) {
-	.row { grid-template-columns: 1fr; gap: 8px; }
-	.tip { flex-basis: 100%; }
+	.list { display: flex; flex-direction: column; gap: 19px; margin-top: var(--space-16); font: var(--t-m-list); }
 }
 </style>

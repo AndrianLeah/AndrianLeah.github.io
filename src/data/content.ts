@@ -45,16 +45,24 @@ export const HERO = {
 	],
 	intro:
 		'I design and build interfaces the way a grid works: every element has a place, a reason and a token. I completed a 99-component design system and rebuilt a whole product on it, and I designed the AI-assisted workflow my team now builds with.',
+	/** Phones (Mobile · Light): shorter copy, no ROLE item */
+	short: {
+		numbers: ['3,000+ USERS · 99 COMPONENTS', '10,000+ COMMITS'],
+		base: 'Rimini, Italy. RO · IT · EN.',
+		intro: 'I design and build interfaces the way a grid works: every element has a place, a reason and a token.',
+	},
 }
 
 export const WORK = {
 	note: 'On Page is a SaaS PIM with 3,000+ users at its business customers. In an R&D team of four, I own the whole interface, from requirements and UX to the design system, the code and the tests.',
+	shortNote: 'A SaaS PIM with 3,000+ users. In an R&D team of four, I own the whole interface.',
 	cards: [
 		{
 			key: 'ds',
 			label: 'A / DESIGN SYSTEM',
 			title: '99 COMPONENTS, ONE PRODUCT',
 			text: 'I took an agency’s starting point, completed it for every real case it missed, and rebuilt the app on it: about 450k lines of Vue 3 and TypeScript. Every new page follows it.',
+			short: 'I completed an agency’s starting point for every real case, and rebuilt the app on it.',
 			meta: '8 LANGUAGES · LIGHT + DARK',
 		},
 		{
@@ -62,6 +70,7 @@ export const WORK = {
 			label: 'B / COMPLEX MODULES',
 			title: 'BEYOND THE CORE PIM',
 			text: 'Ticketing, Gantt planning, and a no-code template builder that renders PIM data with loops and conditions, on a PDF rendering engine I wrote almost entirely.',
+			short: 'Ticketing, Gantt planning and a no-code template builder that prints to PDF.',
 			meta: 'TICKETS · GANTT · TEMPLATES · PDF',
 		},
 		{
@@ -69,6 +78,7 @@ export const WORK = {
 			label: 'C / OPEN SOURCE',
 			title: 'ON PAGE MEDIA DOWNLOADER',
 			text: 'Keeps folders in sync with a project’s media, for business customers. I built it in Electron, then led its move to Tauri: agents wrote the Rust from my design.',
+			short: 'Electron, then Tauri with a Rust core written by agents from my design.',
 			meta: 'GITHUB ↗',
 			href: 'https://github.com/onpage-dev/op-media-downloader',
 		},
@@ -82,6 +92,7 @@ export const WORKFLOW = {
 			title: 'Lock the behaviour',
 			heading: 'LOCK THE BEHAVIOUR',
 			text: 'Before anything changes, the current behaviour is analysed and pinned down with characterization tests, unit and end-to-end, so a redesign can’t quietly change what the product does.',
+			short: 'Characterization tests, unit and end-to-end, pin down the current behaviour, so a redesign can’t quietly change it.',
 			log: [
 				['$ vitest run --project characterization', 'cmd'],
 				['› data-manager/table        42 cases recorded', 'dim'],
@@ -93,6 +104,7 @@ export const WORKFLOW = {
 			title: 'Mock it up in FigCraft',
 			heading: 'MOCK IT UP',
 			text: 'AI drafts the mockups in FigCraft on a copy of the design system, which a generator keeps in step with the code; then I refine them by hand. The approved mockup is the specification.',
+			short: 'AI drafts the mockups in FigCraft on the design system; I refine them by hand. The approved mockup is the specification.',
 			log: [
 				['$ figcraft design.sync --from code', 'cmd'],
 				['› 99 components in step with the library', 'dim'],
@@ -104,6 +116,7 @@ export const WORKFLOW = {
 			title: 'Agents build it',
 			heading: 'AGENTS BUILD IT',
 			text: 'AI agents implement the new UI from the approved mockup and the design system. Claude Code skills, a dedicated agent and an automated design-system check keep every edit inside the system.',
+			short: 'Agents implement the UI from the approved mockup and the design system; skills, an agent and a design-system check keep every edit inside it.',
 			log: [
 				['$ claude implement data-manager/table', 'cmd'],
 				['› reading the mockup        Data Manager · Table', 'dim'],
@@ -116,8 +129,7 @@ export const WORKFLOW = {
 		{
 			title: 'Run it end to end',
 			heading: 'RUN IT END TO END',
-			text: 'The Playwright end-to-end tests run against the new UI, and are updated only where the experience changes on purpose.',
-			log: [
+			text: 'The Playwright end-to-end tests run against the new UI, and are updated only where the experience changes on purpose.',			log: [
 				['$ playwright test --project ui', 'cmd'],
 				['› 11 flows, light and dark', 'dim'],
 				['✓ passed                   0 regressions', 'ok'],
@@ -126,8 +138,7 @@ export const WORKFLOW = {
 		{
 			title: 'Review the edge cases',
 			heading: 'REVIEW THE EDGE CASES',
-			text: 'I check the projects with unusual data by hand, and the mockup gets updated with whatever the implementation taught us.',
-			log: [
+			text: 'I check the projects with unusual data by hand, and the mockup gets updated with whatever the implementation taught us.',			log: [
 				['› huge projects, empty projects, eight languages', 'dim'],
 				['› read-only roles, long names, missing fields', 'dim'],
 				['✓ mockup updated            ready to ship', 'ok'],
@@ -279,8 +290,16 @@ export const STACK: { group: string; items: [string, string][] }[] = [
 	},
 ]
 
+/** Phones list a shorter stack as plain text, three groups */
+export const STACK_SHORT = [
+	['FRONT END', 'Vue 3 · React · TypeScript · Vite · Tailwind CSS · Sass · Angular · RxJS · Ionic'],
+	['TESTING', 'Vitest · Playwright'],
+	['DESKTOP & BACK END', 'Electron · Tauri · Cloudflare Workers · Yjs · WebRTC'],
+] as const
+
 export const ABOUT = {
 	note: 'Precise and analytical at work; away from the keyboard, mostly family.',
+	short: 'I live in Rimini with my family. Travel, photos, guitar, four hand-built keyboards, good food and wine.',
 	text: [
 		'I live in Rimini with my family, and I speak Romanian, Italian and English.',
 		'I love travelling and seeing other places, and I photograph those trips: my family, landscapes, architecture. I pick up the guitar now and then, I’ve assembled four mechanical keyboards and my own PC, and a good dinner with good wine is all I ask from an evening out.',

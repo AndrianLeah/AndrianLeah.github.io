@@ -23,7 +23,7 @@ export const vDecode: Directive<HTMLElement> = {
 				const t = Math.min(1, (now - start) / 300)
 				const solved = Math.floor(text.length * t)
 				el.textContent = [...text]
-					.map((ch, i) => (i < solved || ch === ' ' || ch === '/' ? ch : GLYPHS[(i * 7 + Math.floor(now / 40)) % GLYPHS.length]))
+					.map((ch, i) => (i < solved || ch === ' ' || ch === '/' || ch === '\n' ? ch : GLYPHS[(i * 7 + Math.floor(now / 40)) % GLYPHS.length]))
 					.join('')
 				if (t < 1) requestAnimationFrame(frame)
 				else el.textContent = text

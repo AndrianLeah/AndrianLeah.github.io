@@ -80,8 +80,8 @@ const bars = computed(() => [...props.guide.repo].map((c) => 1 + (c.charCodeAt(0
 <style scoped>
 .book { position: relative; --t: 26px; perspective: 1600px; }
 .book__tag {
-	position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 2;
-	padding: 4px 8px; background: var(--accent); color: var(--on-accent); font: 600 11px var(--mono); white-space: nowrap;
+	position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 2;
+	padding: 4px 8px; background: var(--accent); color: var(--on-accent); font: var(--t-label-strong); letter-spacing: var(--track-label); white-space: nowrap;
 	opacity: 0; transform: translateY(4px); transition: opacity 140ms, transform 140ms; pointer-events: none;
 }
 .book__lift { transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1); }
