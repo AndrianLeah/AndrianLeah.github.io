@@ -136,4 +136,8 @@ const bars = computed(() => [...props.guide.repo].map((c) => 1 + (c.charCodeAt(0
 @media (prefers-reduced-motion: reduce) {
 	.book__inner { transition: none; }
 }
+/* Phones: no selection tag (the carousel's pager says which book is shown), as in Mobile · Light */
+@media (max-width: 1023px) {
+	.book__tag { display: none; }
+}
 </style>

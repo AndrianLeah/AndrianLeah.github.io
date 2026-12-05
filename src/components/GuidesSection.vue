@@ -119,7 +119,9 @@ onBeforeUnmount(() => {
 
 /* Mobile · Light: a carousel of 304 px covers, 44 px in from the edges, 16 apart; the pager 16 below */
 @media (max-width: 1023px) {
-	.shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-16); margin: var(--space-16) calc(var(--margin) * -1) 0; padding: 0 calc((100vw - min(304px, 78vw)) / 2); scrollbar-width: none; }
+	/* A scrolling row clips what sticks out above and below it: 12 px of padding hold a selected book's 6 px lift
+	   and its 3 px outline, and the margins take them back so the covers stay 16 from the title and the pager */
+	.shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-16); margin: calc(var(--space-16) - 12px) calc(var(--margin) * -1) -12px; padding: 12px calc((100vw - min(304px, 78vw)) / 2); scrollbar-width: none; }
 	.shelf::-webkit-scrollbar { display: none; }
 	.shelf__book { flex: 0 0 min(304px, 78vw); width: auto; scroll-snap-align: center; }
 	.pager { display: flex; justify-content: space-between; margin-top: var(--space-16); font: var(--t-label); letter-spacing: var(--track-label); white-space: pre; }
