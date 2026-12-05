@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "data": "node scripts/github-data.mjs"
   },
   "dependencies": {
     "@fontsource/big-shoulders-display": "^5.3.0",

@@ -1,0 +1,10 @@
+{
+	"updated": "2026-12-05",
+	"repos": {
+		"one-ai-memory": { "stars": 2, "version": "v0.4.4" },
+		"craft-mcp-hub": { "stars": 25, "version": "v0.9.0" },
+		"ai-remove-lightcraft": { "stars": 48, "version": "v1.8.5" },
+		"meshboard": { "stars": 0 },
+		"String-Tuner": { "stars": 0 }
+	}
+}

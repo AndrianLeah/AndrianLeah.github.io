@@ -13,12 +13,11 @@ import Redlines from './components/Redlines.vue'
 import { initParams } from './composables/params'
 import { watchSections } from './composables/motion'
 import { loadLive } from './composables/github'
-import { GUIDES, MORE } from './data/content'
 
 initParams()
 onMounted(() => {
 	watchSections()
-	loadLive([...GUIDES.map((g) => g.repo), ...MORE.map((m) => m.repo)], GUIDES.map((g) => g.repo))
+	loadLive()
 })
 </script>
 

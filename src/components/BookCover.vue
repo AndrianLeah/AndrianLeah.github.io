@@ -6,7 +6,7 @@ import { edition, live } from '../composables/github'
 const props = defineProps<{ guide: Guide; flipped: boolean; index: number; total: number }>()
 const emit = defineEmits<{ flip: [] }>()
 
-const info = computed(() => live[props.guide.repo] ?? props.guide.fallback)
+const info = computed(() => live[props.guide.repo] ?? { stars: 0 })
 const ed = computed(() => edition(info.value.version))
 const name = computed(() => props.guide.title.join(' '))
 const px = (v: number) => `${(v / 304) * 100}cqw`

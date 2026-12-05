@@ -146,7 +146,6 @@ export interface Guide {
 	why: string
 	built: string
 	links: { label: string; href: string }[]
-	fallback: { stars: number; version: string }
 }
 
 export const GUIDES: Guide[] = [
@@ -166,7 +165,6 @@ export const GUIDES: Guide[] = [
 			{ label: 'Website', href: 'https://andrianleah.github.io/one-ai-memory/' },
 			{ label: 'GitHub', href: `${GITHUB}/one-ai-memory` },
 		],
-		fallback: { stars: 2, version: 'v0.4.4' },
 	},
 	{
 		repo: 'craft-mcp-hub',
@@ -184,7 +182,6 @@ export const GUIDES: Guide[] = [
 			{ label: 'Releases', href: `${GITHUB}/craft-mcp-hub/releases` },
 			{ label: 'GitHub', href: `${GITHUB}/craft-mcp-hub` },
 		],
-		fallback: { stars: 25, version: 'v0.9.0' },
 	},
 	{
 		repo: 'ai-remove-lightcraft',
@@ -202,7 +199,6 @@ export const GUIDES: Guide[] = [
 			{ label: 'Releases', href: `${GITHUB}/ai-remove-lightcraft/releases` },
 			{ label: 'GitHub', href: `${GITHUB}/ai-remove-lightcraft` },
 		],
-		fallback: { stars: 48, version: 'v1.8.5' },
 	},
 ]
 
