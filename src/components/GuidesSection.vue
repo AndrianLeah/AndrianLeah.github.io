@@ -30,7 +30,7 @@ const shelf = (e: KeyboardEvent) => {
 				<p>Click a book, or press <kbd>Enter</kbd> on it, to turn it over: the back cover has what it does, why I built it and its links.</p>
 				<p><kbd>1</kbd>–<kbd>3</kbd> pick a book, <kbd>←</kbd> <kbd>→</kbd> move along the shelf.</p>
 				<p class="shelf__live">Stars and editions are live from GitHub.</p>
-				<p class="margin-note">NOTE — The covers are HTML: real, selectable text. Only the engraving is an image, about 70 KB each.</p>
+				<p class="margin-note">NOTE — The covers are HTML: real, selectable text. Only the engraving is an image, 55 to 120 KB each.</p>
 			</aside>
 		</div>
 

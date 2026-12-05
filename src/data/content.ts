@@ -194,7 +194,7 @@ export const GUIDES: Guide[] = [
 		colour: '#F5C518',
 		ink: true,
 		art: raccoon,
-		artBox: { x: 39, y: 126, size: 226 },
+		artBox: { x: 37, y: 136, size: 230 },
 		blurb: 'Removes objects, people and reflections from photos with local AI models, inside LightCraft and Chromaforge or on its own, written back into a RAW DNG.',
 		why: 'Built for editing my own travel photos.',
 		built: 'Python · local AI · DNG',
