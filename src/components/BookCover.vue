@@ -1,10 +1,19 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import type { Guide } from '../data/content'
 import { edition, live } from '../composables/github'
 
 const props = defineProps<{ guide: Guide; flipped: boolean; index: number; total: number }>()
 const emit = defineEmits<{ flip: [] }>()
+
+// Turning the book over makes the side you were on inactive: focus follows to the visible side's control
+const root = ref<HTMLElement>()
+watch(() => props.flipped, async (now) => {
+	const active = document.activeElement
+	if (!root.value || (active && active !== document.body && !root.value.contains(active))) return
+	await nextTick()
+	root.value.querySelector<HTMLElement>(now ? '.b-turn' : '.face--front')?.focus({ preventScroll: true })
+})
 
 const info = computed(() => live[props.guide.repo] ?? { stars: 0 })
 const ed = computed(() => edition(info.value.version))
@@ -16,7 +25,7 @@ const bars = computed(() => [...props.guide.repo].map((c) => 1 + (c.charCodeAt(0
 </script>
 
 <template>
-	<div class="book" :class="{ 'is-flipped': flipped }" :style="{ '--c': guide.colour }" role="group" :aria-label="`${name}, field guide ${guide.number}`">
+	<div ref="root" class="book" :class="{ 'is-flipped': flipped }" :style="{ '--c': guide.colour }" role="group" :aria-label="`${name}, field guide ${guide.number}`">
 		<span class="book__tag" aria-hidden="true">SEL {{ String(index + 1).padStart(2, '0') }}/{{ String(total).padStart(2, '0') }} · ENTER → {{ flipped ? 'FRONT' : 'BACK COVER' }}</span>
 		<div class="book__lift">
 			<div class="book__inner">

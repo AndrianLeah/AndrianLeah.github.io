@@ -1,26 +1,57 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { GUIDES, MORE } from '../data/content'
 import { live } from '../composables/github'
 import SectionHeader from './SectionHeader.vue'
 import BookCover from './BookCover.vue'
 
 const flipped = reactive<Record<string, boolean>>({})
-const shelf = (e: KeyboardEvent) => {
-	// 1–3 pick a book, ← → move between them
-	const books = [...(e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('.face--front:not([inert]), .b-turn')]
-	const i = books.indexOf(document.activeElement as HTMLElement)
-	if (/^[1-3]$/.test(e.key)) books[Number(e.key) - 1]?.focus()
-	else if (e.key === 'ArrowRight' && i >= 0) books[(i + 1) % books.length]?.focus()
-	else if (e.key === 'ArrowLeft' && i >= 0) books[(i - 1 + books.length) % books.length]?.focus()
+const shelf = ref<HTMLElement>()
+let inView = false
+
+const books = () => [...(shelf.value?.querySelectorAll<HTMLElement>('.book') ?? [])]
+
+/** Focuses a book's visible control: its front, or the "↺ FRONT" button once turned over */
+function focusBook(i: number) {
+	const book = books()[i]
+	const target = book?.querySelector<HTMLElement>(flipped[GUIDES[i].repo] ? '.b-turn' : '.face--front')
+	if (!target) return
+	target.focus({ preventScroll: true })
+	target.scrollIntoView({ block: 'nearest', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 }
+
+// 1–3 pick a book while the shelf is on screen; ← → move along it once a book has focus
+function onKey(e: KeyboardEvent) {
+	if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return
+	const el = e.target as HTMLElement
+	if (el.closest('input, textarea, select, [contenteditable]')) return
+	const current = books().findIndex((b) => b.contains(document.activeElement))
+	if (/^[1-9]$/.test(e.key) && Number(e.key) <= GUIDES.length && (inView || current >= 0)) {
+		e.preventDefault()
+		focusBook(Number(e.key) - 1)
+	} else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && current >= 0) {
+		e.preventDefault()
+		focusBook((current + (e.key === 'ArrowRight' ? 1 : -1) + GUIDES.length) % GUIDES.length)
+	}
+}
+
+let io: IntersectionObserver | undefined
+onMounted(() => {
+	io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting }, { threshold: 0.25 })
+	if (shelf.value) io.observe(shelf.value)
+	window.addEventListener('keydown', onKey)
+})
+onBeforeUnmount(() => {
+	io?.disconnect()
+	window.removeEventListener('keydown', onKey)
+})
 </script>
 
 <template>
 	<section id="guides" class="wrap section">
 		<SectionHeader num="03" title="Field guides" note="Small tools for my own work and hobbies, AI-heavy by design: I set the workflow and the architecture, agents write the code, I review every choice." />
 
-		<div class="grid12 shelf" @keydown="shelf">
+		<div ref="shelf" class="grid12 shelf">
 			<BookCover
 				v-for="(g, i) in GUIDES" :key="g.repo" class="shelf__book" :guide="g" :index="i" :total="GUIDES.length"
 				:flipped="!!flipped[g.repo]" @flip="flipped[g.repo] = !flipped[g.repo]"
