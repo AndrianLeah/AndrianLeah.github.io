@@ -40,7 +40,7 @@ export const HERO = {
 	numbers: '3,000+ USERS · 99 COMPONENTS · 10,000+ COMMITS',
 	info: [
 		{ label: 'ROLE', text: 'Lead UI Developer at On Page. I own the whole interface of a SaaS PIM.' },
-		{ label: 'BASE', text: 'Rimini, Italy · 44.06°N 12.57°E. Born in Moldova. RO · IT · EN.' },
+		{ label: 'BASE', text: 'Rimini, Italy · 44.06°N 12.57°E. RO · IT · EN.' },
 		{ label: 'STATUS', text: 'Open to full-time, fully remote roles as an employee.' },
 	],
 	intro:
@@ -282,8 +282,8 @@ export const STACK: { group: string; items: [string, string][] }[] = [
 export const ABOUT = {
 	note: 'Precise and analytical at work; away from the keyboard, mostly family.',
 	text: [
-		'Born in Moldova, raised in Italy, now in Rimini with my wife and our daughter, born in 2026. I speak Romanian, Italian and English.',
-		'I love travelling and seeing other places, and I photograph those trips: my wife, landscapes, architecture. I pick up the guitar now and then, I’ve assembled four mechanical keyboards and my own PC, and a good dinner with good wine is all I ask from an evening out.',
+		'I live in Rimini with my family, and I speak Romanian, Italian and English.',
+		'I love travelling and seeing other places, and I photograph those trips: my family, landscapes, architecture. I pick up the guitar now and then, I’ve assembled four mechanical keyboards and my own PC, and a good dinner with good wine is all I ask from an evening out.',
 	],
 	tiles: [
 		{ big: '04', label: 'KEYBOARDS BUILT' },
