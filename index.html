@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Andrian Leah · Lead UI Developer</title>
+		<meta name="description" content="Andrian Leah, Lead UI Developer at On Page: design systems, complex interfaces and an AI-assisted UI workflow. Open to full-time, fully remote roles." />
+		<meta name="theme-color" content="#ECECE7" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Andrian Leah · Lead UI Developer" />
+		<meta property="og:description" content="Design systems, complex interfaces and an AI-assisted UI workflow. Open to full-time, fully remote roles." />
+		<meta property="og:url" content="https://andrianleah.github.io/" />
+		<script>
+			// The theme and accent before the first paint, so a dark visit never flashes light.
+			try {
+				var p = JSON.parse(localStorage.getItem('al-params') || '{}')
+				var r = document.documentElement
+				r.dataset.theme = p.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+				r.dataset.accent = p.accent || 'blue'
+				r.dataset.radius = p.radius || '0'
+				r.dataset.grid = p.grid === false ? 'off' : 'on'
+				r.dataset.notes = p.notes === false ? 'off' : 'on'
+			} catch (e) {}
+		</script>
+	</head>
+	<body>
+		<div id="app"></div>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

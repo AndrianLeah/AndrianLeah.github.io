@@ -1,0 +1,15 @@
+import { createApp } from 'vue'
+import '@fontsource/big-shoulders-display/latin-800'
+import '@fontsource/big-shoulders-display/latin-900'
+import '@fontsource/geist-sans/latin-400'
+import '@fontsource/geist-sans/latin-500'
+import '@fontsource/geist-sans/latin-600'
+import '@fontsource/geist-mono/latin-400'
+import '@fontsource/geist-mono/latin-600'
+import '@fontsource/instrument-serif/latin-400'
+import '@fontsource/instrument-serif/latin-400-italic'
+import './styles/base.css'
+import App from './App.vue'
+import { vDecode } from './composables/motion'
+
+createApp(App).directive('decode', vDecode).mount('#app')
