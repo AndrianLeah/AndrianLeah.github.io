@@ -7,7 +7,14 @@
 		<meta name="description" content="Andrian Leah, Lead UI Developer at On Page: design systems, complex interfaces and an AI-assisted UI workflow. Open to full-time, fully remote roles." />
 		<meta name="theme-color" content="#ECECE7" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<!-- The same page in Italian lives at /it/ (it/index.html) -->
+		<link rel="canonical" href="https://andrianleah.github.io/" />
+		<link rel="alternate" hreflang="en" href="https://andrianleah.github.io/" />
+		<link rel="alternate" hreflang="it" href="https://andrianleah.github.io/it/" />
+		<link rel="alternate" hreflang="x-default" href="https://andrianleah.github.io/" />
 		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="en_GB" />
+		<meta property="og:locale:alternate" content="it_IT" />
 		<meta property="og:title" content="Andrian Leah · Lead UI Developer" />
 		<meta property="og:description" content="Design systems, complex interfaces and an AI-assisted UI workflow. Open to full-time, fully remote roles." />
 		<meta property="og:url" content="https://andrianleah.github.io/" />
@@ -16,6 +23,14 @@
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content="Andrian Leah, Lead UI Developer at On Page: the name in large condensed type, three book covers for his projects and a blue block with his role." />
 		<meta name="twitter:card" content="summary_large_image" />
+		<script>
+			// The language before anything draws: a choice made with the top bar's switch wins; otherwise an
+			// Italian browser opens /it/. Links to /it/ always stay Italian.
+			try {
+				var lang = localStorage.getItem('al-lang') || ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase()
+				if (lang === 'it') location.replace('/it/' + location.hash)
+			} catch (e) {}
+		</script>
 		<script>
 			// The theme and accent before the first paint, so a dark visit never flashes light.
 			try {

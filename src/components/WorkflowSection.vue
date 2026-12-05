@@ -30,11 +30,11 @@ function key(e: KeyboardEvent) {
 
 <template>
 	<section id="workflow" class="wrap section">
-		<SectionHeader num="02" title="The workflow" :note="WORKFLOW.note" />
+		<SectionHeader num="02" :title="WORKFLOW.title" :note="WORKFLOW.note" />
 		<div class="grid12 wf">
 			<div class="wf__toc">
-				<span class="label hide-m">CONTENTS</span>
-				<div role="tablist" aria-orientation="vertical" aria-label="Chapters of the workflow" @keydown="key">
+				<span class="label hide-m">{{ WORKFLOW.contents }}</span>
+				<div role="tablist" aria-orientation="vertical" :aria-label="WORKFLOW.tabsLabel" @keydown="key">
 					<template v-for="(c, i) in WORKFLOW.chapters" :key="c.title">
 						<button
 							ref="tabs"
@@ -42,25 +42,25 @@ function key(e: KeyboardEvent) {
 							:aria-selected="open === i" :aria-controls="`wf-panel`" :tabindex="open === i ? 0 : -1"
 							@click="select(i)"
 						>
-							<span class="wf__ch">CH. {{ i + 1 }}</span>
+							<span class="wf__ch">{{ WORKFLOW.ch }} {{ i + 1 }}</span>
 							<span class="wf__name">{{ c.title }}</span>
 							<span class="wf__dots" aria-hidden="true" />
 							<span class="wf__page">{{ String(i + 1).padStart(2, '0') }}</span>
 						</button>
 						<!-- Phones: the open chapter unfolds under its row, short text and the log's last two lines -->
 						<div v-if="open === i" class="wf__inline only-m" role="tabpanel" :aria-labelledby="`wf-tab-${i}`">
-							<p>{{ 'short' in c ? c.short : c.text }}</p>
+							<p>{{ c.short || c.text }}</p>
 							<pre class="wf__inline-log"><span v-for="(l, k) in lastTwo(c.log)" :key="k" :class="`log--${l[1]}`">{{ l[0] }}<template v-if="k === 1"> <i class="caret">▌</i></template>
 </span></pre>
 						</div>
 					</template>
 				</div>
-				<p class="margin-note wf__margin">NOTE — The chapters are tabs: arrow keys move between them, the panel follows.</p>
+				<p class="margin-note wf__margin">{{ WORKFLOW.margin }}</p>
 			</div>
 
 			<article id="wf-panel" class="wf__panel hide-m" role="tabpanel" :aria-labelledby="`wf-tab-${open}`">
 				<header class="wf__panel-head">
-					<span>CHAPTER {{ open + 1 }}</span>
+					<span>{{ WORKFLOW.chapter }} {{ open + 1 }}</span>
 					<span class="wf__nav">
 						<button type="button" :disabled="open === 0" @click="select(open - 1)">← {{ open }}</button>
 						<button type="button" :disabled="open === count - 1" @click="select(open + 1)">{{ open + 2 }} →</button>
@@ -94,7 +94,7 @@ function key(e: KeyboardEvent) {
 .wf__tab[aria-selected='true'] { background: var(--accent); color: var(--on-accent); border-bottom-color: transparent; }
 .wf__ch { font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); flex: none; }
 .wf__tab[aria-selected='true'] .wf__ch { color: inherit; opacity: 0.8; }
-.wf__name { font: var(--t-toc); flex: none; }
+.wf__name { font: var(--t-info); flex: none; }
 .wf__dots { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font: 400 13px/normal var(--sans); opacity: 0.33; }
 .wf__dots::before { content: '· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·'; }
 .wf__tab[aria-selected='true'] .wf__dots { opacity: 0.47; }
@@ -134,7 +134,7 @@ function key(e: KeyboardEvent) {
 	.wf__page { font: var(--t-m-page); }
 	.wf__ch, .wf__dots, .wf__margin { display: none; }
 	.wf__inline { display: flex; flex-direction: column; gap: 10px; padding: var(--space-16); background: var(--panel); color: #ececE7; }
-	.wf__inline p { font: var(--t-m-text); opacity: 0.85; }
+	.wf__inline p { font: var(--t-text); opacity: 0.85; }
 	.wf__inline-log { margin: 0; display: flex; flex-direction: column; font: var(--t-m-log); white-space: pre; overflow-x: auto; }
 }
 </style>

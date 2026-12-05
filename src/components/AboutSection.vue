@@ -5,7 +5,7 @@ import SectionHeader from './SectionHeader.vue'
 
 <template>
 	<section id="about" class="wrap section">
-		<SectionHeader num="05" :title="'Off\nthe grid'" :note="ABOUT.note" />
+		<SectionHeader num="05" :title="ABOUT.title" :note="ABOUT.note" />
 		<!-- Phones: one short paragraph, no tiles -->
 		<p class="short only-m">{{ ABOUT.short }}</p>
 		<div class="grid12 body hide-m">

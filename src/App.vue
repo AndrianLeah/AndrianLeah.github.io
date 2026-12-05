@@ -13,6 +13,7 @@ import Redlines from './components/Redlines.vue'
 import { initParams } from './composables/params'
 import { watchSections } from './composables/motion'
 import { loadLive } from './composables/github'
+import { UI } from './data/content'
 
 initParams()
 onMounted(() => {
@@ -22,7 +23,7 @@ onMounted(() => {
 </script>
 
 <template>
-	<a class="skip" href="#main">Skip to the content</a>
+	<a class="skip" href="#main">{{ UI.skip }}</a>
 	<TopBar />
 	<div class="page">
 		<GridOverlay />

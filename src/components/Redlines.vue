@@ -6,9 +6,10 @@
 // when there is no room beside it, and the tag moves up a row when the line is too short for both labels.
 import { computed, onBeforeUnmount, onMounted, reactive } from 'vue'
 import { params } from '../composables/params'
+import { UI } from '../data/content'
 
 const box = reactive({ on: false, x: 0, y: 0, w: 0, h: 0, font: '', cols: 0, hInside: false, stacked: false })
-const width = computed(() => `${box.w} · ${box.cols} ${box.cols === 1 ? 'COLUMN' : 'COLUMNS'}`)
+const width = computed(() => `${box.w} · ${box.cols} ${UI.columns(box.cols)}`)
 // Label Strong 11 with 8 % tracking is about 7.5 px a character; chips add 6 px padding a side
 const chip = (text: string) => text.length * 7.5 + 14
 

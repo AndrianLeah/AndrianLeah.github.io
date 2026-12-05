@@ -5,23 +5,23 @@ import SectionHeader from './SectionHeader.vue'
 
 <template>
 	<section id="work" class="wrap section">
-		<SectionHeader num="01" :title="'Work at\nOn Page'" :note="WORK.note" :mnote="WORK.shortNote" />
+		<SectionHeader num="01" :title="WORK.title" :note="WORK.note" :mnote="WORK.shortNote" />
 		<div class="grid12 cards">
 			<article v-for="card in WORK.cards" :key="card.key" class="card">
 				<div class="card__visual" :class="`card__visual--${card.key}`" aria-hidden="true">
 					<template v-if="card.key === 'ds'">
 						<div class="ds-row">
-							<span class="ds-btn">Save</span>
-							<span class="ds-btn ds-btn--ghost">Cancel</span>
+							<span class="ds-btn">{{ WORK.visual.save }}</span>
+							<span class="ds-btn ds-btn--ghost">{{ WORK.visual.cancel }}</span>
 							<span class="ds-toggle"><i /></span>
 						</div>
-						<div class="ds-select"><span>Status: In review</span><span>▾</span></div>
-						<div class="ds-seg"><b>List</b><span>Cards</span><span>Table</span><span>Pivot</span></div>
-						<p class="ds-note">{{ '← 8 →   ↕ 12   spacing from one scale: 2 4 8 12 16 24 32 40' }}</p>
+						<div class="ds-select"><span>{{ WORK.visual.status }}</span><span>▾</span></div>
+						<div class="ds-seg"><b>{{ WORK.visual.views[0] }}</b><span v-for="v in WORK.visual.views.slice(1)" :key="v">{{ v }}</span></div>
+						<p class="ds-note">{{ WORK.visual.spacing }}</p>
 					</template>
 					<template v-else-if="card.key === 'modules'">
 						<!-- Template text would collapse the spaces: the weeks are a string -->
-						<p class="gantt-weeks">{{ 'W49   W50   W51   W52   W01' }}</p>
+						<p class="gantt-weeks">{{ WORK.visual.weeks }}</p>
 						<!-- Bars at the mockup's offsets and widths, as shares of the 373 px chart -->
 						<div class="gantt">
 							<i style="--s: 5.36%; --w: 40.21%" class="a" />
@@ -29,7 +29,7 @@ import SectionHeader from './SectionHeader.vue'
 							<i style="--s: 40.21%; --w: 24.13%" class="a" />
 							<i style="--s: 16.09%; --w: 53.62%" class="d" />
 						</div>
-						<div class="gantt-ticket"><b>TICKET</b><span>Template builder · print layout</span></div>
+						<div class="gantt-ticket"><b>{{ WORK.visual.ticket }}</b><span>{{ WORK.visual.ticketText }}</span></div>
 					</template>
 					<template v-else>
 						<div class="mig">
@@ -37,7 +37,7 @@ import SectionHeader from './SectionHeader.vue'
 							<span class="mig__arrow">→</span>
 							<div class="mig__box mig__box--new"><b>TAURI + RUST</b><span>v2 · CLI · server · MCP</span></div>
 						</div>
-						<p class="mig__meta">200+ TESTS · SIGNED MACOS BUILDS · PROVENANCE</p>
+						<p class="mig__meta">{{ WORK.visual.migrationMeta }}</p>
 					</template>
 				</div>
 				<div class="card__body">
@@ -61,7 +61,7 @@ import SectionHeader from './SectionHeader.vue'
 .card__visual--modules { gap: var(--space-12); }
 .card__visual--opmd { justify-content: center; gap: 18px; }
 .card__body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
-.card__title { font: var(--t-card); }
+.card__title { font: var(--t-title); }
 .card__body p { font: var(--t-text); color: var(--ink-85); }
 .card__meta { font: var(--t-label); letter-spacing: var(--track-label); color: var(--accent-text); }
 .card__link { font-weight: 600; text-decoration: none; }
@@ -84,7 +84,7 @@ import SectionHeader from './SectionHeader.vue'
 .gantt .a { background: var(--accent); }
 .gantt .k { background: var(--ink); }
 .gantt .d { border: 1px dashed var(--ink); }
-.gantt-ticket { display: flex; gap: var(--space-8); align-items: center; font: 400 12px/normal var(--sans); }
+.gantt-ticket { display: flex; gap: var(--space-8); align-items: center; font: 400 13px/normal var(--sans); }
 .gantt-ticket b { padding: 4px 8px; font: var(--t-label); background: var(--ink); color: var(--paper); }
 
 .mig { display: flex; align-items: center; gap: 14px; }
@@ -102,6 +102,6 @@ import SectionHeader from './SectionHeader.vue'
 	.card__visual { display: none; }
 	.card__body { padding: var(--space-16); gap: var(--space-8); }
 	.card__title { font: var(--t-m-card); }
-	.card__body p { font: var(--t-m-text); }
+	.card__body p { font: var(--t-text); }
 }
 </style>

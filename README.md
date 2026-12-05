@@ -1,6 +1,6 @@
 # andrianleah.github.io
 
-My landing page: who I am, my work at On Page and my projects, at [andrianleah.github.io](https://andrianleah.github.io/).
+My landing page: who I am, my work at On Page and my projects, at [andrianleah.github.io](https://andrianleah.github.io/), in English and in Italian ([/it/](https://andrianleah.github.io/it/)).
 
 Vue 3, TypeScript and Vite, with no UI library. The design comes first from the FigCraft mockup in [`design/andrianleah-landing.figcraft`](design/andrianleah-landing.figcraft) (Git LFS), built as a design system: Foundations (tokens, type, grid), Components, Screens (desktop light and dark, mobile, the social cards and the CV) and States. The screens are the specification.
 
@@ -11,8 +11,9 @@ npm run build    # type-checks, then builds into dist/
 npm run data     # refreshes the stars and versions in src/data/github.json
 ```
 
-- The page's content (sections, projects, stack, numbers, links) is in [`src/data/content.ts`](src/data/content.ts), with the shorter copy phones show; short interface text (buttons, hints, margin notes) sits in the component that shows it.
-- [`src/styles/base.css`](src/styles/base.css) mirrors the mockup's design system: a variable for each colour, spacing step and text style (`--t-*`, one per FigCraft text style), and the components take their values from it.
+- Two pages, one app: [`index.html`](index.html) is English and [`it/index.html`](it/index.html) Italian, each with its own title, description and hreflang links; the app reads the language from `<html lang>`. Everything the page says, interface text and the shorter copy phones show included, is in [`src/data/text.en.ts`](src/data/text.en.ts) and [`src/data/text.it.ts`](src/data/text.it.ts), which have the same shape (the type check catches a missing translation). [`src/data/content.ts`](src/data/content.ts) adds what both share: links, covers, numbers, the terminal logs.
+- Language: `/` opens Italian when the browser's first language is Italian, English otherwise; the top bar's `[EN] IT` switch keeps the section you are on and is remembered in the browser, so `/` then opens the chosen one. Links to `/it/` always stay Italian.
+- [`src/styles/base.css`](src/styles/base.css) mirrors the mockup's design system: a variable for each colour, spacing step and text style (`--t-*`, one per FigCraft text style; no two sizes closer than 15 %), and the components take their values from it.
 - The parameters panel changes the page's tokens live ([`src/composables/params.ts`](src/composables/params.ts), [`src/styles/base.css`](src/styles/base.css)) and remembers them in the browser.
 - Stars and versions of the projects: the page starts from [`src/data/github.json`](src/data/github.json), refreshed at every deploy, then asks GitHub's API for the current numbers, kept for six hours in the browser.
 - The book covers are HTML measured on the 304 × 400 mockup; only the engravings are images, taken from each project's icon.

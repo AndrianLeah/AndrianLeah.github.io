@@ -28,11 +28,12 @@ function load(): Params {
 
 export const params = reactive<Params>(load())
 
-export const ACCENTS: { id: Accent; label: string; swatch: string }[] = [
-	{ id: 'blue', label: 'Electric blue', swatch: '#2337FF' },
-	{ id: 'red', label: 'Signal red', swatch: '#C42A10' },
-	{ id: 'lime', label: 'Lime', swatch: '#C6FF2E' },
-	{ id: 'ink', label: 'Ink', swatch: 'var(--ink)' },
+/** The swatches; their names are in the page's text (params.accents) */
+export const ACCENTS: { id: Accent; swatch: string }[] = [
+	{ id: 'blue', swatch: '#2337FF' },
+	{ id: 'red', swatch: '#C42A10' },
+	{ id: 'lime', swatch: '#C6FF2E' },
+	{ id: 'ink', swatch: 'var(--ink)' },
 ]
 export const RADII: Radius[] = ['0', '2', '8', '16']
 

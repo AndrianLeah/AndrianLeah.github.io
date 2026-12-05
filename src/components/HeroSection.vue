@@ -86,7 +86,7 @@ onBeforeUnmount(() => ro?.disconnect())
 			<p class="hero__counter only-m" aria-hidden="true">§ 01 {{ SECTIONS[0].label }} · P. 1/{{ SECTIONS.length }}</p>
 
 			<div class="grid12 hero__name">
-				<h1 class="sr-only">Andrian Leah, Lead UI Developer at On Page</h1>
+				<h1 class="sr-only">{{ HERO.heading }}</h1>
 				<span ref="line1" class="hero__l1 display" aria-hidden="true">ANDRIAN</span>
 				<span class="hero__l2 display" aria-hidden="true">LEAH</span>
 				<div class="hero__role">
@@ -100,11 +100,11 @@ onBeforeUnmount(() => ro?.disconnect())
 			</div>
 
 			<ul class="grid12 hero__info">
-				<li v-for="item in HERO.info" :key="item.label" :class="{ 'hide-m': item.label === 'ROLE' }">
+				<li v-for="item in HERO.info" :key="item.key" :class="{ 'hide-m': item.key === 'role' }">
 					<span class="label">{{ item.label }}</span>
-					<p v-if="item.label === 'BASE'"><span class="hide-m">{{ item.text }}</span><span class="only-m">{{ HERO.short.base }}</span></p>
+					<p v-if="item.key === 'base'"><span class="hide-m">{{ item.text }}</span><span class="only-m">{{ HERO.short.base }}</span></p>
 					<p v-else>{{ item.text }}</p>
-					<a v-if="item.label === 'STATUS'" class="btn" :href="LINKEDIN" target="_blank" rel="noopener">Hire me on LinkedIn ↗</a>
+					<a v-if="item.key === 'status'" class="btn" :href="LINKEDIN" target="_blank" rel="noopener">{{ HERO.hire }}</a>
 				</li>
 			</ul>
 
@@ -120,7 +120,7 @@ onBeforeUnmount(() => ro?.disconnect())
 				<span>CAP {{ dim.cap }}</span>
 			</div>
 			<p v-if="dim.fits" class="margin-note hud__note" :style="{ left: `${dim.left + 28}px`, top: `${dim.top + dim.height}px` }">
-				NOTE — Big Shoulders Display, 900. Condensed, so the name fills ten of twelve columns without a break.
+				{{ HERO.note }}
 			</p>
 			<template v-if="fine">
 				<div class="hud__h" :style="{ top: `${cross.y}px` }" />
@@ -150,7 +150,7 @@ onBeforeUnmount(() => ro?.disconnect())
 	padding: 28px 28px 24px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius);
 	position: relative; z-index: 2;
 }
-.hero__role-title { font: var(--t-role); font-size: clamp(17px, 1.8vw, 26px); line-height: calc(34 / 26); }
+.hero__role-title { font: var(--t-role); font-size: clamp(18px, 1.8vw, 26px); line-height: calc(34 / 26); }
 .hero__role-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-16); font: var(--t-ui); }
 .hero__role-foot > span:not(.hero__arrow) { opacity: 0.8; }
 .hero__arrow { font: 300 64px/56px var(--sans); }

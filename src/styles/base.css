@@ -38,40 +38,38 @@
 	--rule: 2px;
 	--border: 1.5px;
 
-	/* Text styles, one per FigCraft text style; "Auto" line height is the font's own, `normal` */
+	/* Text styles, one per FigCraft text style; "Auto" line height is the font's own, `normal`.
+	   No two sizes closer than 15 %: desktop 340 · 204 · 96 · 64 · 48 · 34 · 26 · 20 · 15 · 13 · 11,
+	   phones 102 · 84 · 56 · 28 · 22 · 18 · 15 · 13 · 11 (covers and icons keep their own sizes). */
 	--t-name: 900 340px/280px var(--display);
 	--t-contact: 900 204px/190px var(--display);
 	--t-section: 900 96px/88px var(--display);
 	--t-tile: 900 64px/60px var(--display);
 	--t-chapter: 900 48px/44px var(--display);
-	--t-row: 800 40px/40px var(--display);
-	--t-card: 800 34px/34px var(--display);
-	--t-page: 800 28px/normal var(--display);
-	--t-toc: 500 22px/normal var(--sans);
+	--t-title: 800 34px/34px var(--display);
+	--t-page: 800 26px/normal var(--display);
 	--t-info: 500 20px/28px var(--sans);
-	--t-lead: 400 19px/30px var(--sans);
+	--t-lead: 400 20px/30px var(--sans);
 	--t-text: 400 15px/23px var(--sans);
 	--t-role: 600 26px/34px var(--mono);
-	--t-contact-mono: 600 22px/32px var(--mono);
+	--t-contact-mono: 600 20px/28px var(--mono);
 	--t-ui-strong: 600 13px/normal var(--mono);
 	--t-ui: 400 13px/normal var(--mono);
-	--t-button: 600 12px/normal var(--mono);
-	--t-chip: 400 12px/normal var(--mono);
+	--t-button: 600 13px/normal var(--mono);
 	--t-label-strong: 600 11px/normal var(--mono);
 	--t-label: 400 11px/normal var(--mono);
 	--t-m-name: 900 102px/88px var(--display);
 	--t-m-section: 900 56px/52px var(--display);
-	--t-m-body: 500 17px/24px var(--sans);
-	--t-m-lead: 400 17px/27px var(--sans);
-	--t-m-text: 400 14px/21px var(--sans);
+	--t-m-body: 500 18px/26px var(--sans);
+	--t-m-lead: 400 18px/28px var(--sans);
 	--t-m-card: 800 28px/28px var(--display);
 	--t-m-page: 800 22px/normal var(--display);
 	--t-m-contact: 900 84px/76px var(--display);
-	--t-m-role: 600 17px/24px var(--mono);
-	--t-m-contact-mono: 600 14px/21px var(--mono);
+	--t-m-role: 600 18px/26px var(--mono);
+	--t-m-contact-mono: 600 15px/22px var(--mono);
 	--t-m-numbers: 400 11px/17px var(--mono);
 	--t-m-log: 400 11px/18px var(--mono);
-	--t-m-list: 400 12px/19px var(--mono);
+	--t-m-list: 400 13px/20px var(--mono);
 	--track-label: 0.08em;
 	--track-display: -0.01em;
 
@@ -135,7 +133,7 @@ ul, ol { padding: 0; list-style: none; }
 .label { font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); text-transform: uppercase; }
 .display { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: 0.92; }
 
-/* Button · Primary: 10/14 padding with the border inside it, Mono/Button 12 */
+/* Button · Primary: 10/14 padding with the border inside it, Mono/Button 13 */
 .btn {
 	display: inline-flex; align-items: center; gap: 8px;
 	padding: calc(10px - var(--border)) calc(14px - var(--border));

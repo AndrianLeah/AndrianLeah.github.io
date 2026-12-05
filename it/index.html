@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Andrian Leah · Lead UI Developer</title>
+		<meta name="description" content="Andrian Leah, Lead UI Developer presso On Page: design system, interfacce complesse e un workflow UI assistito dall’AI. Aperto a ruoli full-time, completamente da remoto." />
+		<meta name="theme-color" content="#ECECE7" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<!-- La stessa pagina in inglese è alla radice (index.html) -->
+		<link rel="canonical" href="https://andrianleah.github.io/it/" />
+		<link rel="alternate" hreflang="en" href="https://andrianleah.github.io/" />
+		<link rel="alternate" hreflang="it" href="https://andrianleah.github.io/it/" />
+		<link rel="alternate" hreflang="x-default" href="https://andrianleah.github.io/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="it_IT" />
+		<meta property="og:locale:alternate" content="en_GB" />
+		<meta property="og:title" content="Andrian Leah · Lead UI Developer" />
+		<meta property="og:description" content="Design system, interfacce complesse e un workflow UI assistito dall’AI. Aperto a ruoli full-time, completamente da remoto." />
+		<meta property="og:url" content="https://andrianleah.github.io/it/" />
+		<meta property="og:image" content="https://andrianleah.github.io/social-card.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Andrian Leah, Lead UI Developer presso On Page: il nome in grandi caratteri condensati, le copertine di tre libri per i suoi progetti e un blocco blu con il suo ruolo." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script>
+			// Tema e accento prima del primo frame, così una visita in scuro non lampeggia in chiaro.
+			try {
+				var p = JSON.parse(localStorage.getItem('al-params') || '{}')
+				var r = document.documentElement
+				r.dataset.theme = p.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+				r.dataset.accent = p.accent || 'blue'
+				r.dataset.radius = p.radius || '0'
+				r.dataset.grid = p.grid === false ? 'off' : 'on'
+				r.dataset.notes = p.notes === true ? 'on' : 'off'
+			} catch (e) {}
+		</script>
+	</head>
+	<body>
+		<div id="app"></div>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>

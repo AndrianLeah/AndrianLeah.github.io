@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ACCENTS, RADII, params, type Theme } from '../composables/params'
+import { PARAMS_TEXT as P, UI } from '../data/content'
 
 defineProps<{ closable?: boolean }>()
 defineEmits<{ close: [] }>()
@@ -9,51 +10,51 @@ const mark = (v: string, on: boolean) => (on ? `[${v}]` : ` ${v} `)
 </script>
 
 <template>
-	<section class="params" aria-label="Parameters: the page's design tokens">
+	<section class="params" :aria-label="P.label">
 		<header class="params__head">
-			<span>PARAMETERS</span>
-			<button v-if="closable" type="button" @click="$emit('close')">CLOSE ✕</button>
-			<span v-else class="params__live">TOKENS · LIVE</span>
+			<span>{{ P.title }}</span>
+			<button v-if="closable" type="button" @click="$emit('close')">{{ UI.close }}</button>
+			<span v-else class="params__live">{{ P.live }}</span>
 		</header>
 
-		<div class="params__row" role="group" aria-label="Accent">
-			<span>ACCENT</span>
+		<div class="params__row" role="group" :aria-label="P.accentLabel">
+			<span>{{ P.accent }}</span>
 			<div class="params__swatches">
 				<button
 					v-for="a in ACCENTS" :key="a.id" type="button" class="swatch"
-					:style="{ background: a.swatch }" :aria-label="a.label" :aria-pressed="params.accent === a.id"
+					:style="{ background: a.swatch }" :aria-label="P.accents[a.id]" :aria-pressed="params.accent === a.id"
 					@click="params.accent = a.id"
 				/>
 			</div>
 		</div>
 
-		<div class="params__row" role="group" aria-label="Corner radius">
-			<span>RADIUS</span>
+		<div class="params__row" role="group" :aria-label="P.radiusLabel">
+			<span>{{ P.radius }}</span>
 			<div class="params__options">
 				<button v-for="r in RADII" :key="r" type="button" :aria-pressed="params.radius === r" @click="params.radius = r">{{ mark(r, params.radius === r) }}</button>
 			</div>
 		</div>
 
-		<div class="params__row" role="group" aria-label="Grid overlay">
-			<span>GRID OVERLAY</span>
+		<div class="params__row" role="group" :aria-label="P.gridLabel">
+			<span>{{ P.grid }}</span>
 			<div class="params__options">
-				<button type="button" :aria-pressed="params.grid" @click="params.grid = true">{{ mark('ON', params.grid) }}</button>
-				<button type="button" :aria-pressed="!params.grid" @click="params.grid = false">{{ mark('OFF', !params.grid) }}</button>
+				<button type="button" :aria-pressed="params.grid" @click="params.grid = true">{{ mark(P.on, params.grid) }}</button>
+				<button type="button" :aria-pressed="!params.grid" @click="params.grid = false">{{ mark(P.off, !params.grid) }}</button>
 			</div>
 		</div>
 
-		<div class="params__row" role="group" aria-label="Margin notes">
-			<span>MARGIN NOTES</span>
+		<div class="params__row" role="group" :aria-label="P.notesLabel">
+			<span>{{ P.notes }}</span>
 			<div class="params__options">
-				<button type="button" :aria-pressed="params.notes" @click="params.notes = true">{{ mark('ON', params.notes) }}</button>
-				<button type="button" :aria-pressed="!params.notes" @click="params.notes = false">{{ mark('OFF', !params.notes) }}</button>
+				<button type="button" :aria-pressed="params.notes" @click="params.notes = true">{{ mark(P.on, params.notes) }}</button>
+				<button type="button" :aria-pressed="!params.notes" @click="params.notes = false">{{ mark(P.off, !params.notes) }}</button>
 			</div>
 		</div>
 
-		<div class="params__row" role="group" aria-label="Theme">
-			<span>THEME</span>
+		<div class="params__row" role="group" :aria-label="P.themeLabel">
+			<span>{{ P.theme }}</span>
 			<div class="params__options">
-				<button v-for="t in themes" :key="t" type="button" :aria-pressed="params.theme === t" @click="params.theme = t">{{ mark(t.toUpperCase(), params.theme === t) }}</button>
+				<button v-for="t in themes" :key="t" type="button" :aria-pressed="params.theme === t" @click="params.theme = t">{{ mark(P.themes[t], params.theme === t) }}</button>
 			</div>
 		</div>
 	</section>

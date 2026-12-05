@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { NAV, SECTIONS } from '../data/content'
+import { LANG, LANGS, NAV, SECTIONS, UI } from '../data/content'
 import { currentSection } from '../composables/motion'
 import ParametersPanel from './ParametersPanel.vue'
 
@@ -13,26 +13,43 @@ const activeId = computed(() => SECTIONS[currentSection.value].id)
 const menu = ref<HTMLDialogElement>()
 const sheet = ref<HTMLDialogElement>()
 const closeOnBackdrop = (e: MouseEvent, d?: HTMLDialogElement) => { if (e.target === d) d?.close() }
+
+// The other language opens on the section you are reading (both pages share the section ids), and the choice
+// is remembered: / then opens it, whatever the browser's language (see the script in index.html)
+function switchTo(e: MouseEvent, lang: string, href: string) {
+	try { localStorage.setItem('al-lang', lang) } catch {}
+	const id = SECTIONS[currentSection.value].id
+	if (id === 'top') return
+	e.preventDefault()
+	location.href = `${href}#${id}`
+}
 </script>
 
 <template>
 	<header class="bar no-print">
 		<div class="wrap bar__in">
 			<a class="bar__brand" href="#top"><b>AL—001</b><span class="hide-m">ANDRIAN LEAH</span></a>
-			<nav class="bar__nav hide-m" aria-label="Sections">
+			<nav class="bar__nav hide-m" :aria-label="UI.sectionsLabel">
 				<a v-for="n in NAV" :key="n.id" :href="`#${n.id}`" :aria-current="activeId === n.id ? 'location' : undefined">{{ n.label }} ↘</a>
 			</nav>
 			<div class="bar__right">
 				<span class="bar__counter hide-m" aria-live="off">{{ counter }}</span>
-				<a class="bar__badge" href="#contact">■ AVAILABLE</a>
-				<button class="bar__params show-m" type="button" aria-label="Parameters" title="Parameters" @click="sheet?.showModal()">⌘</button>
-				<button class="bar__menu show-m" type="button" @click="menu?.showModal()">MENU</button>
+				<!-- Language: the chosen one in brackets, as the parameters panel marks its values -->
+				<nav class="bar__lang" :aria-label="UI.language">
+					<template v-for="l in LANGS" :key="l.lang">
+						<span v-if="l.lang === LANG" aria-current="page">[{{ l.label }}]</span>
+						<a v-else :href="l.href" :hreflang="l.lang" :lang="l.lang" @click="switchTo($event, l.lang, l.href)">{{ l.label }}</a>
+					</template>
+				</nav>
+				<a class="bar__badge" href="#contact">{{ UI.available }}</a>
+				<button class="bar__params show-m" type="button" :aria-label="UI.parameters" :title="UI.parameters" @click="sheet?.showModal()">⌘</button>
+				<button class="bar__menu show-m" type="button" @click="menu?.showModal()">{{ UI.menu }}</button>
 			</div>
 		</div>
 	</header>
 
-	<dialog ref="menu" class="sheet" aria-label="Sections" @click="closeOnBackdrop($event, menu)">
-		<div class="sheet__head"><span>SECTIONS</span><button type="button" @click="menu?.close()">CLOSE ✕</button></div>
+	<dialog ref="menu" class="sheet" :aria-label="UI.sectionsLabel" @click="closeOnBackdrop($event, menu)">
+		<div class="sheet__head"><span>{{ UI.sheetSections }}</span><button type="button" @click="menu?.close()">{{ UI.close }}</button></div>
 		<nav class="sheet__nav">
 			<a v-for="(s, i) in SECTIONS" :key="s.id" :href="`#${s.id}`" @click="menu?.close()">
 				<span class="label">{{ String(i + 1).padStart(2, '0') }}</span>{{ s.label }}
@@ -40,7 +57,7 @@ const closeOnBackdrop = (e: MouseEvent, d?: HTMLDialogElement) => { if (e.target
 		</nav>
 	</dialog>
 
-	<dialog ref="sheet" class="sheet" aria-label="Parameters" @click="closeOnBackdrop($event, sheet)">
+	<dialog ref="sheet" class="sheet" :aria-label="UI.parameters" @click="closeOnBackdrop($event, sheet)">
 		<div class="sheet__handle" aria-hidden="true"></div>
 		<ParametersPanel @close="sheet?.close()" closable />
 	</dialog>
@@ -62,11 +79,15 @@ const closeOnBackdrop = (e: MouseEvent, d?: HTMLDialogElement) => { if (e.target
 .bar__nav a[aria-current] { color: var(--accent-text); font-weight: 600; }
 .bar__right { display: flex; align-items: center; gap: 16px; }
 .bar__counter { font: var(--t-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Mono/Button 13, the panel's "[ON]  OFF" pattern: the current language bracketed, the other a link */
+.bar__lang { display: flex; align-items: baseline; gap: 1ch; font: var(--t-button); }
+.bar__lang a { text-decoration: none; padding: 6px 0; }
+.bar__lang a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .bar__badge {
 	padding: 6px 12px; font: var(--t-button); text-decoration: none;
 	background: var(--accent); color: var(--on-accent); border-radius: var(--radius);
 }
-.bar__menu { font: 600 12px var(--mono); padding: 6px 0; }
+.bar__menu { font: var(--t-button); padding: 6px 0; }
 /* Parameters on phones: in the bar, so nothing floats over the content */
 .bar__params { min-width: 32px; height: 32px; align-items: center; justify-content: center; font: 400 15px/1 var(--mono); }
 
@@ -86,9 +107,11 @@ const closeOnBackdrop = (e: MouseEvent, d?: HTMLDialogElement) => { if (e.target
 	.hide-m { display: none; }
 	.show-m { display: inline-flex; }
 	/* Mobile top bar: 52 px, a smaller badge, ⌘ and MENU 10 px apart */
-	.bar__in { height: 52px; }
+	.bar__in { height: 52px; gap: 12px; }
 	.bar__right { gap: 10px; }
 	.bar__badge { padding: 6px 10px; font: var(--t-label-strong); letter-spacing: var(--track-label); }
+	/* The language goes down to Label Strong 11 beside the badge, so the bar keeps one line */
+	.bar__lang { font: var(--t-label-strong); letter-spacing: var(--track-label); gap: 0.6ch; }
 	/* The ⌘ is drawn as text, with a 32 px tap area around it */
 	.bar__params { min-width: 0; height: auto; padding: 6px 8px; margin: -6px -8px; }
 	.bar__menu { font: var(--t-button); }

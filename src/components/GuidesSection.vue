@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { GUIDES, MORE } from '../data/content'
+import { GUIDES, GUIDES_TEXT as G, MORE } from '../data/content'
 import { live } from '../composables/github'
 import SectionHeader from './SectionHeader.vue'
 import BookCover from './BookCover.vue'
@@ -63,7 +63,7 @@ onBeforeUnmount(() => {
 
 <template>
 	<section id="guides" class="wrap section">
-		<SectionHeader num="03" title="Field guides" note="Small tools for my own work and hobbies, AI-heavy by design: I set the workflow and the architecture, agents write the code, I review every choice." />
+		<SectionHeader num="03" :title="G.title" :note="G.note" />
 
 		<div ref="shelf" class="grid12 shelf" @scroll.passive="onScroll">
 			<BookCover
@@ -71,22 +71,22 @@ onBeforeUnmount(() => {
 				:flipped="!!flipped[g.repo]" @flip="flipped[g.repo] = !flipped[g.repo]"
 			/>
 		</div>
-		<p class="shelf__hint hide-m">{{ '← → / 1–3 select  ·  ENTER or click flips  ·  the crosshair snaps to the grid' }}</p>
+		<p class="shelf__hint hide-m">{{ G.hint }}</p>
 		<!-- Phones: which book is in view, and how to use the carousel -->
 		<p class="pager only-m" aria-hidden="true">
-			<span>{{ GUIDES.map((_, i) => (i === inViewBook ? '■' : '□')).join(' ') + '   SWIPE · TAP TO FLIP' }}</span>
+			<span>{{ GUIDES.map((_, i) => (i === inViewBook ? '■' : '□')).join(' ') + '   ' + G.pager }}</span>
 			<span class="pager__count">{{ String(inViewBook + 1).padStart(2, '0') }} / {{ String(GUIDES.length).padStart(2, '0') }}</span>
 		</p>
 
 		<div class="more hide-m">
-			<div class="more__head"><span class="label">ALSO ON GITHUB</span><span class="label hide-m">STARS AND RELEASES ARE LIVE FROM GITHUB</span></div>
+			<div class="more__head"><span class="label">{{ G.also }}</span><span class="label hide-m">{{ G.live }}</span></div>
 			<a v-for="m in MORE" :key="m.repo" class="more__row" :href="m.href" target="_blank" rel="noopener">
 				<span class="more__num">{{ m.number }}</span>
 				<img :src="m.icon" alt="" width="36" height="36" loading="lazy" />
 				<span class="more__name display">{{ m.name }}</span>
 				<span class="more__text">{{ m.text }}</span>
 				<span class="more__tags">{{ m.tags }}<template v-if="live[m.repo]?.stars"> · ★ {{ live[m.repo].stars }}</template></span>
-				<span class="more__go">DEMO ↗</span>
+				<span class="more__go">{{ G.demo }}</span>
 			</a>
 		</div>
 	</section>
@@ -108,9 +108,9 @@ onBeforeUnmount(() => {
 	transition: background-color 140ms, color 140ms;
 }
 .more__row:hover, .more__row:focus-visible { background: var(--accent); color: var(--on-accent); }
-.more__num { font: var(--t-chip); color: var(--muted); }
+.more__num { font: var(--t-ui); color: var(--muted); }
 .more__row:hover .more__num, .more__row:focus-visible .more__num { color: inherit; opacity: 0.8; }
-.more__name { font: var(--t-row); }
+.more__name { font: var(--t-title); }
 .more__text { font: var(--t-text); color: var(--ink-85); }
 .more__row:hover .more__text, .more__row:focus-visible .more__text { color: inherit; opacity: 0.9; }
 .more__tags { font: var(--t-label); letter-spacing: var(--track-label); }

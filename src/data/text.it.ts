@@ -1,0 +1,262 @@
+// Tutto quello che dice la pagina italiana (/it/): la stessa forma di text.en.ts, controllata dal tipo.
+
+import type { Text } from './text.en'
+
+const it: Text = {
+	sections: ['INTRO', 'LAVORO', 'METODO', 'GUIDE DA CAMPO', 'STACK', 'FUORI GRIGLIA', 'CONTATTI'],
+	nav: ['LAVORO', 'METODO', 'PROGETTI', 'CHI SONO'],
+
+	ui: {
+		skip: 'Vai al contenuto',
+		sectionsLabel: 'Sezioni',
+		available: '■ DISPONIBILE',
+		parameters: 'Parametri',
+		menu: 'MENU',
+		sheetSections: 'SEZIONI',
+		close: 'CHIUDI ✕',
+		language: 'Lingua',
+		columns: (n: number) => (n === 1 ? 'COLONNA' : 'COLONNE'),
+	},
+
+	params: {
+		label: 'Parametri: i token di design della pagina',
+		title: 'PARAMETRI',
+		live: 'TOKEN · LIVE',
+		accent: 'ACCENTO',
+		accentLabel: 'Accento',
+		accents: { blue: 'Blu elettrico', red: 'Rosso segnale', lime: 'Lime', ink: 'Inchiostro' },
+		radius: 'RAGGIO',
+		radiusLabel: 'Raggio degli angoli',
+		grid: 'GRIGLIA',
+		gridLabel: 'Griglia',
+		notes: 'NOTE A MARGINE',
+		notesLabel: 'Note a margine',
+		theme: 'TEMA',
+		themeLabel: 'Tema',
+		on: 'ON',
+		off: 'OFF',
+		themes: { light: 'CHIARO', dark: 'SCURO' },
+	},
+
+	hero: {
+		heading: 'Andrian Leah, Lead UI Developer presso On Page',
+		role: ['LEAD UI DEVELOPER', 'PRESSO ON PAGE — PIM SAAS'],
+		numbers: '3.000+ UTENTI · 99 COMPONENTI · 10.000+ COMMIT',
+		info: [
+			{ label: 'RUOLO', text: 'Lead UI Developer presso On Page. Sono responsabile di tutta l’interfaccia di un PIM SaaS.' },
+			{ label: 'SEDE', text: 'Rimini, Italia · 44.06°N 12.57°E. RO · IT · EN.' },
+			{ label: 'DISPONIBILITÀ', text: 'Aperto a ruoli full-time, completamente da remoto, come dipendente.' },
+		],
+		hire: 'Contattami su LinkedIn ↗',
+		intro:
+			'Progetto e sviluppo interfacce come funziona una griglia: ogni elemento ha un posto, una ragione e un token. Ho completato un design system di 99 componenti, ci ho ricostruito sopra un intero prodotto e ho ideato il workflow assistito dall’AI con cui oggi sviluppa il mio team.',
+		note: 'NOTA — Big Shoulders Display, 900. Condensato, così il nome riempie dieci colonne su dodici senza andare a capo.',
+		short: {
+			numbers: ['3.000+ UTENTI · 99 COMPONENTI', '10.000+ COMMIT'],
+			base: 'Rimini, Italia. RO · IT · EN.',
+			intro: 'Progetto e sviluppo interfacce come funziona una griglia: ogni elemento ha un posto, una ragione e un token.',
+		},
+	},
+
+	work: {
+		title: 'Lavoro in\nOn Page',
+		note: 'On Page è un PIM SaaS con oltre 3.000 utenti nelle aziende clienti. In un team R&D di quattro persone sono responsabile di tutta l’interfaccia: requisiti e UX, design system, codice e test.',
+		shortNote: 'Un PIM SaaS con oltre 3.000 utenti. In un team R&D di quattro persone, curo tutta l’interfaccia.',
+		cards: [
+			{
+				label: 'A / DESIGN SYSTEM',
+				title: '99 COMPONENTI, UN PRODOTTO',
+				text: 'Sono partito dalla base di un’agenzia, l’ho completata per ogni caso reale che mancava e ci ho ricostruito sopra l’app: circa 450k righe di Vue 3 e TypeScript. Ogni nuova pagina lo segue.',
+				short: 'Ho completato la base di un’agenzia per ogni caso reale e ci ho ricostruito sopra l’app.',
+				meta: '8 LINGUE · CHIARO + SCURO',
+			},
+			{
+				label: 'B / MODULI COMPLESSI',
+				title: 'OLTRE IL PIM',
+				text: 'Ticketing, pianificazione Gantt e un template builder no-code che impagina i dati del PIM con cicli e condizioni, su un motore di rendering PDF che ho scritto quasi tutto io.',
+				short: 'Ticketing, pianificazione Gantt e un template builder no-code che stampa in PDF.',
+				meta: 'TICKET · GANTT · TEMPLATE · PDF',
+			},
+			{
+				label: 'C / OPEN SOURCE',
+				title: 'ON PAGE MEDIA DOWNLOADER',
+				text: 'Tiene le cartelle sincronizzate con i media di un progetto, per le aziende clienti. L’ho sviluppato in Electron, poi ho guidato il passaggio a Tauri: il Rust l’hanno scritto gli agenti, sul mio progetto.',
+				short: 'Electron, poi Tauri con un core Rust scritto dagli agenti sul mio progetto.',
+				meta: 'GITHUB ↗',
+			},
+		],
+		visual: {
+			save: 'Salva',
+			cancel: 'Annulla',
+			status: 'Stato: In revisione',
+			views: ['Lista', 'Schede', 'Tabella', 'Pivot'],
+			spacing: '← 8 →   ↕ 12   spazi da una scala: 2 4 8 12 16 24 32 40',
+			weeks: 'S49   S50   S51   S52   S01',
+			ticket: 'TICKET',
+			ticketText: 'Template builder · layout di stampa',
+			migrationMeta: '200+ TEST · BUILD MACOS FIRMATE · PROVENANCE',
+		},
+	},
+
+	workflow: {
+		title: 'Il metodo',
+		note: 'Un modo di sviluppare UI assistito dall’AI che ho progettato io, così anche chi tocca il front end ogni tanto consegna pagine coerenti. Lavorano così tutti e tre i miei colleghi di R&D.',
+		contents: 'INDICE',
+		tabsLabel: 'Capitoli del metodo',
+		ch: 'CAP.',
+		chapter: 'CAPITOLO',
+		margin: 'NOTA — I capitoli sono schede: le frecce passano dall’una all’altra, il pannello segue.',
+		chapters: [
+			{
+				title: 'Fissa il comportamento',
+				heading: 'FISSA IL COMPORTAMENTO',
+				text: 'Prima di cambiare qualsiasi cosa, il comportamento attuale viene analizzato e fissato con test di caratterizzazione, unit ed end-to-end, così un redesign non può cambiare di nascosto quello che fa il prodotto.',
+				short: 'Test di caratterizzazione, unit ed end-to-end, fissano il comportamento attuale, così un redesign non può cambiarlo di nascosto.',
+			},
+			{
+				title: 'Mockup in FigCraft',
+				heading: 'IL MOCKUP',
+				text: 'L’AI abbozza i mockup in FigCraft su una copia del design system, che un generatore tiene allineata al codice; poi li rifinisco a mano. Il mockup approvato è la specifica.',
+				short: 'L’AI abbozza i mockup in FigCraft sul design system; li rifinisco a mano. Il mockup approvato è la specifica.',
+			},
+			{
+				title: 'Lo sviluppano gli agenti',
+				heading: 'LO SVILUPPANO GLI AGENTI',
+				text: 'Gli agenti AI implementano la nuova UI dal mockup approvato e dal design system. Skill di Claude Code, un agente dedicato e un controllo automatico del design system tengono ogni modifica dentro il sistema.',
+				short: 'Gli agenti implementano la UI dal mockup approvato e dal design system; skill, un agente e un controllo del design system tengono ogni modifica dentro il sistema.',
+			},
+			{
+				title: 'Test end-to-end',
+				heading: 'TEST END-TO-END',
+				text: 'I test end-to-end di Playwright girano sulla nuova UI e si aggiornano solo dove l’esperienza cambia di proposito.',
+				short: '',
+			},
+			{
+				title: 'Rivedi i casi limite',
+				heading: 'RIVEDI I CASI LIMITE',
+				text: 'Controllo a mano i progetti con dati insoliti, e il mockup si aggiorna con quello che l’implementazione ci ha insegnato.',
+				short: '',
+			},
+		],
+		footnote: 'Gli agenti lavorano su dati reali tramite il server MCP del prodotto, e usano anche gli strumenti di design via MCP.',
+	},
+
+	guides: {
+		title: 'Guide da campo',
+		note: 'Piccoli strumenti per il mio lavoro e i miei hobby, fatti soprattutto con l’AI, per scelta: io definisco workflow e architettura, gli agenti scrivono il codice, io rivedo ogni scelta.',
+		hint: '← → / 1–3 scegli  ·  INVIO o clic per girarlo  ·  il mirino si aggancia alla griglia',
+		pager: 'SCORRI · TOCCA PER GIRARE',
+		also: 'ANCHE SU GITHUB',
+		live: 'STELLE E RELEASE IN DIRETTA DA GITHUB',
+		demo: 'DEMO ↗',
+		books: [
+			{
+				tagline: 'Dillo a un’AI. Lo ricordano tutte.',
+				blurb: 'Una memoria condivisa per ogni assistente AI: note Markdown nel tuo GitHub privato, servite dal tuo account Cloudflare.',
+				why: 'Nato perché cinque account AI avevano ognuno le proprie regole. Ora seguono tutti le mie.',
+				built: 'Workers · TypeScript · React',
+				links: ['Sito', 'GitHub'],
+			},
+			{
+				tagline: 'Un server per app. Ogni client AI.',
+				blurb: 'Un hub MCP non ufficiale per le app ArtCraft: un server MCP condiviso e senza finestre per ogni app, per ogni sessione dei client AI.',
+				why: 'Nato per pilotare la suite ArtCraft dagli agenti; i colleghi installano tutto il workflow di design con un clic.',
+				built: 'Rust · MCP',
+				links: ['Release', 'GitHub'],
+			},
+			{
+				tagline: 'Toglilo. Tieni il RAW.',
+				blurb: 'Rimuove oggetti, persone e riflessi dalle foto con modelli AI locali, dentro LightCraft e Chromaforge o da solo, e riscrive il risultato in un RAW DNG.',
+				why: 'Nato per ritoccare le foto dei miei viaggi.',
+				built: 'Python · AI locale · DNG',
+				links: ['Release', 'GitHub'],
+			},
+		],
+		more: [
+			'Una lavagna per le call di team senza server e senza account, sincronizzata da browser a browser.',
+			'Un accordatore cromatico per web e Android, soprattutto un test di quanto lontano gli agenti possano portare un’app da soli.',
+		],
+	},
+
+	book: {
+		guide: 'guida da campo',
+		series: 'GUIDA DA CAMPO',
+		tag: (flipped: boolean) => (flipped ? 'FRONTE' : 'RETRO'),
+		showBack: 'mostra il retro',
+		showFront: 'mostra la copertina',
+		front: '↺ FRONTE',
+		stars: 'STELLE',
+		builtWith: 'FATTO CON',
+		latest: 'ULTIMA',
+	},
+
+	stack: {
+		title: 'Stack',
+		note: 'Con cosa sviluppo. Passa sopra una tecnologia, o raggiungila con Tab, per vedere dove l’ho usata.',
+		groups: { front: 'FRONT END', rich: 'INTERFACCE RICCHE', testing: 'TEST', desktop: 'DESKTOP E BACK END', ai: 'AI E DESIGN' },
+		where: {
+			'Vue 3': 'On Page · Media Downloader · String Tuner · questa pagina',
+			React: 'One AI Memory',
+			TypeScript: 'ovunque nel browser',
+			Vite: 'On Page · One AI Memory · Meshboard · questa pagina',
+			'Tailwind CSS': 'On Page',
+			Sass: 'On Page',
+			'Vue Router': 'On Page',
+			'vue-i18n': 'On Page, in otto lingue',
+			Angular: 'BCSoft, Mobimentum e Gruppo Euris, 2018–2021',
+			RxJS: 'Mobimentum e Gruppo Euris',
+			Ionic: 'app mobile ibride in Mobimentum e Gruppo Euris',
+			Konva: 'il canvas del template builder di On Page',
+			ECharts: 'le dashboard di On Page',
+			'Three.js': 'On Page',
+			Tiptap: 'il rich text di On Page',
+			'Monaco Editor': 'On Page',
+			'PDF.js': 'le anteprime PDF di On Page',
+			Vitest: 'On Page · Meshboard · String Tuner',
+			Playwright: 'On Page · Meshboard',
+			Electron: 'Media Downloader 1.x',
+			Tauri: 'Media Downloader 2.0',
+			'Cloudflare Workers': 'One AI Memory',
+			Yjs: 'Meshboard',
+			WebRTC: 'Meshboard',
+			'Claude Code': 'skill e agenti, al lavoro e a casa',
+			MCP: 'On Page · Craft MCP Hub · One AI Memory',
+			FigCraft: 'ogni mockup, questa pagina compresa',
+			'Design systems': 'On Page · Meshboard · questa pagina',
+		},
+	},
+
+	about: {
+		title: 'Fuori\ngriglia',
+		note: 'Preciso e analitico al lavoro; lontano dalla tastiera, soprattutto famiglia.',
+		short: 'Vivo a Rimini con la mia famiglia. Viaggi, foto, chitarra, quattro tastiere assemblate a mano, buon cibo e buon vino.',
+		text: [
+			'Vivo a Rimini con la mia famiglia, e parlo rumeno, italiano e inglese.',
+			'Amo viaggiare e scoprire posti nuovi, e fotografo quei viaggi: la mia famiglia, paesaggi, architettura. Ogni tanto riprendo la chitarra, ho assemblato quattro tastiere meccaniche e il mio PC, e da una serata fuori chiedo solo una buona cena con un buon vino.',
+		],
+		tiles: ['TASTIERE ASSEMBLATE', 'LINGUE · RO IT EN', 'PC ASSEMBLATO A MANO', 'VIAGGI · FOTO', 'ELETTRICA + ACUSTICA', 'BUON CIBO, BUON VINO'],
+	},
+
+	contact: {
+		label: '06 / CONTATTI',
+		big: 'Cercasi\nUI lead?',
+		block: ['Aperto a ruoli full-time, completamente da remoto, come dipendente.', 'Rimini, Italia — non mi trasferisco.'],
+		blockShort: 'Aperto a ruoli full-time da remoto. Rimini, non mi trasferisco.',
+		write: 'Scrivimi su LinkedIn ↗',
+		cvText: 'Scarica il mio CV in PDF, una pagina A4 nello stile di questo sito:',
+		ats: 'Versione ATS, a una colonna:',
+		source: 'CODICE ↗',
+		top: 'SU ↑',
+		sourceLong: 'CODICE SU GITHUB ↗',
+		topLong: 'TORNA SU ↑',
+	},
+
+	colophon: [
+		['CARATTERI', 'Big Shoulders Display, Geist, Geist Mono; Instrument Serif sulle copertine.'],
+		['GRIGLIA', '12 colonne da 90 px, gutter da 24 px, margini da 48 px.'],
+		['SVILUPPO', 'Vue 3, TypeScript e Vite. Progettato prima in FigCraft.'],
+		['COPERTINE', 'Incisioni ricavate dall’icona di ogni progetto.'],
+	],
+}
+
+export default it

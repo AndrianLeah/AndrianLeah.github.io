@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { STACK, STACK_SHORT } from '../data/content'
+import { STACK, STACK_SHORT, STACK_TEXT } from '../data/content'
 import SectionHeader from './SectionHeader.vue'
 
 const active = ref<string | null>(null)
@@ -8,7 +8,7 @@ const active = ref<string | null>(null)
 
 <template>
 	<section id="stack" class="wrap section">
-		<SectionHeader num="04" title="Stack" note="What I build with. Point at a technology, or tab to it, to see where I used it." />
+		<SectionHeader num="04" :title="STACK_TEXT.title" :note="STACK_TEXT.note" />
 		<!-- Phones: three groups as plain text -->
 		<div class="list only-m">
 			<p v-for="[group, items] in STACK_SHORT" :key="group">{{ group }}<br />{{ items }}</p>
@@ -41,7 +41,7 @@ const active = ref<string | null>(null)
 .row dd { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
 /* Chip component: 6/10 padding inside a 1 px border, Mono/Chip 12; the hover keeps the border */
-.chip { padding: 6px 10px; font: var(--t-chip); border: 1px solid var(--ink); border-radius: var(--radius); transition: background-color 120ms, color 120ms; }
+.chip { padding: 6px 10px; font: var(--t-ui); border: 1px solid var(--ink); border-radius: var(--radius); transition: background-color 120ms, color 120ms; }
 .chip:hover, .chip:focus-visible { background: var(--ink); color: var(--paper); }
 .tip { padding: 6px 10px; font: var(--t-label-strong); letter-spacing: var(--track-label); background: var(--accent); color: var(--on-accent); border-radius: var(--radius); }
 /* Mobile · Light: Mobile/List 12/19, an empty line between the groups */

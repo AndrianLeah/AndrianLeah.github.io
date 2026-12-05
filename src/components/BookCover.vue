@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import type { Guide } from '../data/content'
+import { BOOK, type Guide } from '../data/content'
 import { edition, live } from '../composables/github'
 
 const props = defineProps<{ guide: Guide; flipped: boolean; index: number; total: number }>()
@@ -25,18 +25,18 @@ const bars = computed(() => [...props.guide.repo].map((c) => 1 + (c.charCodeAt(0
 </script>
 
 <template>
-	<div ref="root" class="book" :class="{ 'is-flipped': flipped }" :style="{ '--c': guide.colour }" role="group" :aria-label="`${name}, field guide ${guide.number}`">
-		<span class="book__tag" aria-hidden="true">SEL {{ String(index + 1).padStart(2, '0') }}/{{ String(total).padStart(2, '0') }} · ENTER → {{ flipped ? 'FRONT' : 'BACK COVER' }}</span>
+	<div ref="root" class="book" :class="{ 'is-flipped': flipped }" :style="{ '--c': guide.colour }" role="group" :aria-label="`${name}, ${BOOK.guide} ${guide.number}`">
+		<span class="book__tag" aria-hidden="true">SEL {{ String(index + 1).padStart(2, '0') }}/{{ String(total).padStart(2, '0') }} · ENTER → {{ BOOK.tag(flipped) }}</span>
 		<div class="book__lift">
 			<div class="book__inner">
 				<!-- Front -->
-				<button class="face face--front" :class="{ 'is-ink': guide.ink }" type="button" :inert="flipped" :aria-label="`${name}: show the back cover`" @click="emit('flip')">
+				<button class="face face--front" :class="{ 'is-ink': guide.ink }" type="button" :inert="flipped" :aria-label="`${name}: ${BOOK.showBack}`" @click="emit('flip')">
 					<span class="f-strip" />
 					<span class="f-tagline">{{ guide.tagline }}</span>
 					<span class="f-band" />
 					<img class="f-art" :src="guide.art" alt="" :style="art" loading="lazy" decoding="async" />
 					<span class="f-title">{{ guide.title[0] }}<br />{{ guide.title[1] }}</span>
-					<span class="f-series">FIELD GUIDE Nº {{ guide.number }}<template v-if="ed"> · ED. {{ ed }}</template></span>
+					<span class="f-series">{{ BOOK.series }} Nº {{ guide.number }}<template v-if="ed"> · ED. {{ ed }}</template></span>
 					<span class="f-author">Andrian Leah</span>
 				</button>
 
@@ -52,16 +52,16 @@ const bars = computed(() => [...props.guide.repo].map((c) => 1 + (c.charCodeAt(0
 					<span class="f-strip" />
 					<div class="b-body">
 						<div class="b-top">
-							<span class="b-series">FIELD GUIDE Nº {{ guide.number }}</span>
-							<button type="button" class="b-turn" :aria-label="`${name}: show the front cover`" @click="emit('flip')">↺ FRONT</button>
+							<span class="b-series">{{ BOOK.series }} Nº {{ guide.number }}</span>
+							<button type="button" class="b-turn" :aria-label="`${name}: ${BOOK.showFront}`" @click="emit('flip')">{{ BOOK.front }}</button>
 						</div>
 						<h3 class="b-title">{{ name }}</h3>
 						<p class="b-blurb">{{ guide.blurb }}</p>
 						<p class="b-why">{{ guide.why }}</p>
 						<dl class="b-facts">
-							<div><dt>STARS</dt><dd>★ {{ info.stars }}</dd></div>
-							<div><dt>BUILT WITH</dt><dd>{{ guide.built }}</dd></div>
-							<div><dt>LATEST</dt><dd>{{ info.version || '—' }}</dd></div>
+							<div><dt>{{ BOOK.stars }}</dt><dd>★ {{ info.stars }}</dd></div>
+							<div><dt>{{ BOOK.builtWith }}</dt><dd>{{ guide.built }}</dd></div>
+							<div><dt>{{ BOOK.latest }}</dt><dd>{{ info.version || '—' }}</dd></div>
 						</dl>
 						<div class="b-links">
 							<a v-for="(l, i) in guide.links" :key="l.href" :href="l.href" target="_blank" rel="noopener" :class="{ 'is-main': i === 0, 'is-ink': guide.ink }">{{ l.label }} ↗</a>
