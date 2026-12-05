@@ -239,7 +239,7 @@ const it: Text = {
 
 	contact: {
 		label: '06 / CONTATTI',
-		big: 'Cercasi\nUI lead?',
+		big: 'Cerchi\nUI lead?',
 		block: ['Aperto a ruoli full-time, completamente da remoto, come dipendente.', 'Rimini, Italia — non mi trasferisco.'],
 		blockShort: 'Aperto a ruoli full-time da remoto. Rimini, non mi trasferisco.',
 		write: 'Scrivimi su LinkedIn ↗',
