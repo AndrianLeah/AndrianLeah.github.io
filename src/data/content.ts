@@ -10,7 +10,12 @@ export const OWNER = 'AndrianLeah'
 export const LINKEDIN = 'https://www.linkedin.com/in/andrian-leah/'
 export const GITHUB = `https://github.com/${OWNER}`
 export const SOURCE = `https://github.com/${OWNER}/${OWNER}.github.io`
-export const CV = { en: '/cv/Andrian_Leah_CV_EN.pdf', it: '/cv/Andrian_Leah_CV_IT.pdf' }
+// The designed CV (this site's design system, one A4 page) and the plain one-column version
+export const CV = {
+	en: '/cv/Andrian_Leah_CV_EN_Design.pdf',
+	it: '/cv/Andrian_Leah_CV_IT_Design.pdf',
+	plain: { en: '/cv/Andrian_Leah_CV_EN.pdf', it: '/cv/Andrian_Leah_CV_IT.pdf' },
+}
 
 /** The page's sections, in order: the top bar's counter reads "§ NN NAME · P. n/7" from them */
 export const SECTIONS = [

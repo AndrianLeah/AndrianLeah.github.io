@@ -16,11 +16,12 @@ import { COLOPHON, CV, GITHUB, LINKEDIN, SOURCE } from '../data/content'
 			</div>
 			<div class="cv">
 				<span class="label">CV</span>
-				<p>Download my CV as a PDF:</p>
+				<p>Download my CV as a PDF, one A4 page in this site's style:</p>
 				<p class="cv__links">
 					<a :href="CV.en" download>English ↓</a>
 					<a :href="CV.it" download hreflang="it">Italiano ↓</a>
 				</p>
+				<p class="cv__plain">Plain version, one column: <a :href="CV.plain.en" download>English</a> · <a :href="CV.plain.it" download hreflang="it">Italiano</a></p>
 			</div>
 		</div>
 
@@ -53,6 +54,9 @@ import { COLOPHON, CV, GITHUB, LINKEDIN, SOURCE } from '../data/content'
 .cv__links { display: flex; gap: 20px; font: 600 13px var(--mono); }
 .cv__links a { color: var(--accent-text); text-decoration: none; }
 .cv__links a:hover { text-decoration: underline; }
+.cv__plain { font: 400 11px/17px var(--mono); color: var(--muted); }
+.cv__plain a { color: inherit; }
+.cv__plain a:hover { color: var(--ink); }
 
 .colophon { margin-top: var(--section-gap); padding-bottom: 48px; }
 .colophon__grid { display: grid; grid-template-columns: 204px repeat(4, 1fr); gap: 24px; padding-top: 16px; border-top: 1.5px solid var(--ink); font: 400 11px/17px var(--mono); color: color-mix(in srgb, var(--ink) 70%, transparent); }
