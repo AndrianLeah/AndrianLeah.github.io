@@ -15,7 +15,7 @@ npm run data     # refreshes the stars and versions in src/data/github.json
 - Language: `/` opens Italian when the browser's first language is Italian, English otherwise; the top bar's `[EN] IT` switch keeps the section you are on and is remembered in the browser, so `/` then opens the chosen one. Links to `/it/` always stay Italian.
 - [`src/styles/base.css`](src/styles/base.css) mirrors the mockup's design system: a variable for each colour, spacing step and text style (`--t-*`, one per FigCraft text style; no two sizes closer than 15 %), and the components take their values from it.
 - The parameters panel changes the page's tokens live ([`src/composables/params.ts`](src/composables/params.ts), [`src/styles/base.css`](src/styles/base.css)) and remembers them in the browser.
-- Stars and versions of the projects: the page starts from [`src/data/github.json`](src/data/github.json), refreshed at every deploy, then asks GitHub's API for the current numbers, kept for six hours in the browser.
+- Stars and versions of the projects: the page starts from [`src/data/github.json`](src/data/github.json), refreshed at every deploy, then asks GitHub's API for the current numbers, kept for an hour in the browser.
 - The book covers are HTML measured on the 304 × 400 mockup; only the engravings are images, taken from each project's icon.
 - Every animation stops with the system's reduce-motion setting.
 - [`public/cv/`](public/cv/) holds the CV PDFs the contact section links, designed and ATS, in English and Italian, exported from documents kept outside this repository. [`public/social-card.jpg`](public/social-card.jpg) is the link preview, exported from the mockup.
