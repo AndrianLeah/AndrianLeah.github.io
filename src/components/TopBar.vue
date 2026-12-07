@@ -4,12 +4,14 @@ import { LANG, LANGS, NAV, SECTIONS, UI } from '../data/content'
 import { currentSection } from '../composables/motion'
 import ParametersPanel from './ParametersPanel.vue'
 
-// § is the section's own number, as its heading shows it (the intro is 00); P. counts the pages from 1
+// § is the section's own number, as its heading shows it (the intro is 00); P. counts the pages from 1.
+// Three parts, so narrow desktops can leave the name out ("§ 03 · P. 4/7"); the nav already marks the section
 const num = (i: number) => String(i).padStart(2, '0')
-const counter = computed(() => {
-	const i = currentSection.value
-	return `§ ${num(i)} ${SECTIONS[i].label} · P. ${i + 1}/${SECTIONS.length}`
-})
+const parts = (i: number) => ({ head: `§ ${num(i)} `, name: `${SECTIONS[i].label} `, tail: `· P. ${i + 1}/${SECTIONS.length}` })
+const counter = computed(() => parts(currentSection.value))
+// The counter keeps the width of its longest value (Geist Mono: one ch a character), so the nav, placed by the
+// space left between the bar's groups, stays put as you scroll
+const counterCh = Math.max(...SECTIONS.map((_, i) => Object.values(parts(i)).join('').length))
 const activeId = computed(() => SECTIONS[currentSection.value].id)
 
 const menu = ref<HTMLDialogElement>()
@@ -35,7 +37,7 @@ function switchTo(e: MouseEvent, lang: string, href: string) {
 				<a v-for="n in NAV" :key="n.id" :href="`#${n.id}`" :aria-current="activeId === n.id ? 'location' : undefined">{{ n.label }} ↘</a>
 			</nav>
 			<div class="bar__right">
-				<span class="bar__counter hide-m" aria-live="off">{{ counter }}</span>
+				<span class="bar__counter hide-m" aria-live="off" :style="{ '--counter-ch': counterCh }">{{ counter.head }}<span class="bar__counter-name">{{ counter.name }}</span>{{ counter.tail }}</span>
 				<!-- Language: the chosen one in brackets, as the parameters panel marks its values -->
 				<nav class="bar__lang" :aria-label="UI.language">
 					<template v-for="l in LANGS" :key="l.lang">
@@ -80,7 +82,13 @@ function switchTo(e: MouseEvent, lang: string, href: string) {
 .bar__nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .bar__nav a[aria-current] { color: var(--accent-text); font-weight: 600; }
 .bar__right { display: flex; align-items: center; gap: 16px; }
-.bar__counter { font: var(--t-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar__counter { min-width: calc(var(--counter-ch) * 1ch); text-align: right; font: var(--t-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Narrow desktops (S8 in the mockup): without the name, so the bar keeps one line in both languages. The short
+   form has the same length in every section, so it needs no fixed width */
+@media (min-width: 1024px) and (max-width: 1199px) {
+	.bar__counter { min-width: 0; }
+	.bar__counter-name { display: none; }
+}
 /* Mono/Button 13, the panel's "[ON]  OFF" pattern: the current language bracketed, the other a link */
 .bar__lang { display: flex; align-items: baseline; gap: 1ch; font: var(--t-button); }
 .bar__lang a { text-decoration: none; padding: 6px 0; }

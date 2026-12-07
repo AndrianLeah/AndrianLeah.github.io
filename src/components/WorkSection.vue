@@ -96,6 +96,11 @@ import SectionHeader from './SectionHeader.vue'
 .mig__arrow { font: 400 28px/normal var(--sans); }
 .mig__meta { font: var(--t-label); letter-spacing: var(--track-label); }
 
+/* Narrow desktops (S8 in the mockup): three views, as four (262 px in Italian) don't fit the 230 px card */
+@media (min-width: 1024px) and (max-width: 1199px) {
+	.ds-seg > :last-child { display: none; }
+}
+
 /* Mobile · Light: text-only cards, 16 padding and 8 gaps */
 @media (max-width: 1023px) {
 	.cards { margin-top: var(--space-16); }
