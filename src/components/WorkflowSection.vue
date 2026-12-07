@@ -103,7 +103,7 @@ function key(e: KeyboardEvent) {
 .wf__page { font: var(--t-page); flex: none; margin-left: auto; }
 .wf__margin { position: absolute; left: 0; top: calc(100% + 16px); width: 300px; }
 
-.wf__panel { grid-column: 7 / -1; padding: 28px; display: flex; flex-direction: column; gap: 18px; background: var(--panel); color: #ececE7; border-radius: var(--radius); min-height: 100%; }
+.wf__panel { grid-column: 7 / -1; padding: 28px; display: flex; flex-direction: column; gap: 18px; background: var(--panel); color: #ececE7; border-radius: var(--radius); min-height: 100%; --focus: #ececE7; }
 :root[data-theme='dark'] .wf__panel { outline: 1px solid var(--line); }
 .wf__panel-head { display: flex; justify-content: space-between; font: var(--t-label); letter-spacing: var(--track-label); opacity: 0.6; }
 .wf__nav { display: flex; gap: 3ch; }

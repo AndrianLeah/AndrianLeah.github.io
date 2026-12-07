@@ -76,7 +76,8 @@ import SectionHeader from './SectionHeader.vue'
 .ds-seg { display: flex; gap: 6px; font: var(--t-label); letter-spacing: var(--track-label); }
 .ds-seg > * { padding: 4px 8px; border: 1px solid var(--ink); border-radius: calc(var(--radius) / 2); font-weight: 400; }
 .ds-seg b { background: var(--ink); color: var(--paper); }
-.ds-note { font: var(--t-label); letter-spacing: var(--track-label); color: var(--red); white-space: pre; overflow: hidden; }
+/* Two short lines, so the scale fits the card down to 1024 px: nothing is clipped */
+.ds-note { font: var(--t-label); letter-spacing: var(--track-label); color: var(--red); white-space: pre; }
 
 .gantt-weeks { font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); white-space: pre; }
 .gantt { display: flex; flex-direction: column; gap: var(--space-12); }

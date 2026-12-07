@@ -19,6 +19,8 @@
 	--accent: #2337ff;
 	--accent-text: #2337ff;
 	--on-accent: #ffffff;
+	/* The keyboard focus ring (accent/focus): surfaces in the accent or in ink set it to the colour of their text */
+	--focus: var(--accent);
 	--radius: 0px;
 
 	--display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
@@ -124,7 +126,7 @@ h1, h2, h3, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--margin); }
 .grid12 { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }

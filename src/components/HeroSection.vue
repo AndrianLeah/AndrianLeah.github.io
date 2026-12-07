@@ -83,7 +83,7 @@ onBeforeUnmount(() => ro?.disconnect())
 				<span v-for="i in 12" :key="i">{{ String(i).padStart(2, '0') }}</span>
 			</div>
 			<!-- Phones show the section counter here instead of the column numbers -->
-			<p class="hero__counter only-m" aria-hidden="true">§ 01 {{ SECTIONS[0].label }} · P. 1/{{ SECTIONS.length }}</p>
+			<p class="hero__counter only-m" aria-hidden="true">§ 00 {{ SECTIONS[0].label }} · P. 1/{{ SECTIONS.length }}</p>
 
 			<div class="grid12 hero__name">
 				<h1 class="sr-only">{{ HERO.heading }}</h1>

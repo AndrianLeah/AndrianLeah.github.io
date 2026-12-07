@@ -3,7 +3,7 @@
 
 const en = {
 	/** The section names, in page order: the top bar's counter reads "§ NN NAME · P. n/7" from them */
-	sections: ['HERO', 'WORK', 'WORKFLOW', 'FIELD GUIDES', 'STACK', 'OFF THE GRID', 'CONTACT'],
+	sections: ['INTRO', 'WORK', 'WORKFLOW', 'FIELD GUIDES', 'STACK', 'OFF THE GRID', 'CONTACT'],
 	/** Top bar links: work, workflow, field guides, about */
 	nav: ['WORK', 'WORKFLOW', 'PROJECTS', 'ABOUT'],
 
@@ -97,7 +97,7 @@ const en = {
 			cancel: 'Cancel',
 			status: 'Status: In review',
 			views: ['List', 'Cards', 'Table', 'Pivot'],
-			spacing: '← 8 →   ↕ 12   spacing from one scale: 2 4 8 12 16 24 32 40',
+			spacing: '← 8 →   ↕ 12\nscale: 2 4 8 12 16 24 32 40',
 			weeks: 'W49   W50   W51   W52   W01',
 			ticket: 'TICKET',
 			ticketText: 'Template builder · print layout',

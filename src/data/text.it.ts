@@ -90,7 +90,7 @@ const it: Text = {
 			cancel: 'Annulla',
 			status: 'Stato: In revisione',
 			views: ['Lista', 'Schede', 'Tabella', 'Pivot'],
-			spacing: '← 8 →   ↕ 12   spazi da una scala: 2 4 8 12 16 24 32 40',
+			spacing: '← 8 →   ↕ 12\nscala: 2 4 8 12 16 24 32 40',
 			weeks: 'S49   S50   S51   S52   S01',
 			ticket: 'TICKET',
 			ticketText: 'Template builder · layout di stampa',

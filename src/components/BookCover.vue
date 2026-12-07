@@ -64,7 +64,7 @@ const bars = computed(() => [...props.guide.repo].map((c) => 1 + (c.charCodeAt(0
 							<div><dt>{{ BOOK.latest }}</dt><dd>{{ info.version || '—' }}</dd></div>
 						</dl>
 						<div class="b-links">
-							<a v-for="(l, i) in guide.links" :key="l.href" :href="l.href" target="_blank" rel="noopener" :class="{ 'is-main': i === 0, 'is-ink': guide.ink }">{{ l.label }} ↗</a>
+							<a v-for="(l, i) in guide.links" :key="l.href" :href="l.href" target="_blank" rel="noopener" :class="{ 'is-main': i === 0 }">{{ l.label }} ↗</a>
 						</div>
 					</div>
 					<div class="b-foot">
@@ -126,8 +126,8 @@ const bars = computed(() => [...props.guide.repo].map((c) => 1 + (c.charCodeAt(0
 .b-facts dd { margin: 0; font: 500 3.05cqw var(--mono); text-align: right; }
 .b-links { display: flex; gap: 2.6cqw; }
 .b-links a { flex: 1; text-align: center; padding: 2.6cqw 0; font: 600 3.3cqw var(--sans); text-decoration: none; border: 1px solid #0b0b0c; color: #0b0b0c; }
-.b-links a.is-main { background: var(--c); border-color: var(--c); color: #fff; }
-.b-links a.is-main.is-ink { color: #0b0b0c; }
+/* Ink on every cover colour: white on the blue and the green fell under 4.5:1 at this size */
+.b-links a.is-main { background: var(--c); border-color: var(--c); color: #0b0b0c; }
 .b-links a:hover { background: #0b0b0c; border-color: #0b0b0c; color: #fff; }
 .b-foot { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 6.58cqw 5.2cqw; font: 400 2.47cqw/1.45 var(--mono); color: #0b0b0c99; }
 .b-code { display: flex; gap: 1.5px; align-items: stretch; height: 10cqw; padding: 2cqw; background: #fff; }

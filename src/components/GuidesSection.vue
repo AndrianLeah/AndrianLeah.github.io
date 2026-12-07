@@ -35,13 +35,23 @@ function onKey(e: KeyboardEvent) {
 	}
 }
 
-// The carousel's page: the book nearest the shelf's centre
+// The carousel's page: on phones the book nearest the shelf's centre; from 600 px, where the covers snap to the
+// margin, the book nearest the margin, and the last one once the shelf is scrolled to its end
 const inViewBook = ref(0)
 function onScroll() {
 	const el = shelf.value
 	if (!el) return
-	const mid = el.scrollLeft + el.clientWidth / 2
 	const list = books()
+	if (!list.length) return
+	if (getComputedStyle(list[0]).scrollSnapAlign.includes('start')) {
+		if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 1) { inViewBook.value = list.length - 1; return }
+		const edge = el.scrollLeft + parseFloat(getComputedStyle(el).paddingLeft)
+		let best = 0
+		list.forEach((b, i) => { if (Math.abs(b.offsetLeft - edge) < Math.abs(list[best].offsetLeft - edge)) best = i })
+		inViewBook.value = best
+		return
+	}
+	const mid = el.scrollLeft + el.clientWidth / 2
 	let best = 0
 	list.forEach((b, i) => {
 		if (Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid) < Math.abs(list[best].offsetLeft + list[best].offsetWidth / 2 - mid)) best = i
@@ -126,5 +136,11 @@ onBeforeUnmount(() => {
 	.shelf__book { flex: 0 0 min(304px, 78vw); width: auto; scroll-snap-align: center; }
 	.pager { display: flex; justify-content: space-between; margin-top: var(--space-16); font: var(--t-label); letter-spacing: var(--track-label); white-space: pre; }
 	.pager__count { color: var(--muted); }
+}
+/* Tablets (S7 in the mockup): the first cover sits on the margin and the covers snap to it, so the second one
+   shows whole instead of a centred cover with an empty strip on its left */
+@media (min-width: 600px) and (max-width: 1023px) {
+	.shelf { padding-inline: var(--margin); scroll-padding-inline: var(--margin); }
+	.shelf__book { scroll-snap-align: start; }
 }
 </style>

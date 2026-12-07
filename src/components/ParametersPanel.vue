@@ -66,6 +66,7 @@ const mark = (v: string, on: boolean) => (on ? `[${v}]` : ` ${v} `)
 .params__head {
 	display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
 	background: var(--ink); color: var(--paper); font: var(--t-label-strong); letter-spacing: var(--track-label);
+	--focus: var(--paper);
 }
 .params__head button { font: var(--t-label); letter-spacing: var(--track-label); }
 .params__live { font-weight: 400; }

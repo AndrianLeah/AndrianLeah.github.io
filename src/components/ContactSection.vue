@@ -19,7 +19,7 @@ import { COLOPHON, CONTACT as C, CV, GITHUB, LANG, LINKEDIN, SOURCE } from '../d
 				<span class="label">CV</span>
 				<p>{{ C.cvText }}</p>
 				<p class="cv__links">
-					<a v-for="cv in CV" :key="cv.lang" :href="cv.design" download :hreflang="cv.lang === LANG ? undefined : cv.lang">{{ cv.name }} ↓</a>
+					<a v-for="cv in CV" :key="cv.lang" class="cta cta--ink" :href="cv.design" download :hreflang="cv.lang === LANG ? undefined : cv.lang">CV · {{ cv.name }} ↓</a>
 				</p>
 				<p class="cv__plain">{{ C.ats }} <template v-for="(cv, i) in CV" :key="cv.lang"><template v-if="i"> · </template><a :href="cv.ats" download :hreflang="cv.lang === LANG ? undefined : cv.lang">{{ cv.name }}</a></template></p>
 			</div>
@@ -48,21 +48,25 @@ import { COLOPHON, CONTACT as C, CV, GITHUB, LANG, LINKEDIN, SOURCE } from '../d
 .rule .label { display: block; }
 .big { font: var(--t-contact); font-size: min(14.2vw, 204px); line-height: calc(190 / 204); letter-spacing: var(--track-display); white-space: nowrap; }
 .lower { align-items: start; row-gap: var(--space-24); }
-.block { grid-column: 1 / 9; display: flex; flex-direction: column; gap: var(--space-24); padding: 28px 28px 24px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); }
+.block { grid-column: 1 / 9; display: flex; flex-direction: column; gap: var(--space-24); padding: 28px 28px 24px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); --focus: var(--on-accent); }
 .block__text { font: var(--t-contact-mono); font-size: clamp(15px, 1.4vw, 20px); line-height: calc(28 / 20); text-transform: uppercase; }
 .block__actions { display: flex; gap: var(--space-12); flex-wrap: wrap; }
-/* Button · On accent and its outline: 12/16 padding with the border inside it, so both are 41 px */
-.cta { padding: calc(12px - var(--border)) calc(16px - var(--border)); font: var(--t-ui-strong); text-transform: uppercase; text-decoration: none; background: var(--on-accent); color: var(--accent); border: var(--border) solid var(--on-accent); border-radius: var(--radius); }
+/* Button · On accent, its outline and Ghost: 12/16 padding with the border inside it and the mockup's 17 px text
+   box, so all are 41 px (with the font's own line the ↓ and ↗ arrows, drawn by a fallback font, gave 40 and 41) */
+.cta { padding: calc(12px - var(--border)) calc(16px - var(--border)); font: var(--t-ui-strong); line-height: 17px; text-transform: uppercase; text-decoration: none; background: var(--on-accent); color: var(--accent); border: var(--border) solid var(--on-accent); border-radius: var(--radius); }
 .cta--ghost { background: transparent; color: var(--on-accent); }
+/* Button · Ghost: the same 41 px button in ink, on paper */
+.cta--ink { background: transparent; color: var(--ink); border-color: var(--ink); }
 .cta:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.cv { grid-column: 9 / -1; display: flex; flex-direction: column; gap: var(--space-8); font: var(--t-text); color: var(--ink-85); }
+.cv { grid-column: 9 / -1; display: flex; flex-direction: column; gap: var(--space-12); font: var(--t-text); color: var(--ink-85); }
 .cv .label { color: var(--muted); }
-.cv__links { display: flex; gap: 20px; font: var(--t-ui-strong); }
-.cv__links a { color: var(--accent-text); text-decoration: none; }
-.cv__links a:hover { text-decoration: underline; }
+.cv__links { display: flex; flex-wrap: wrap; gap: var(--space-12); }
 .cv__plain { font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); }
 .cv__plain a { color: inherit; }
 .cv__plain a:hover { color: var(--ink); }
+/* Small text links get a taller tap area, the look unchanged */
+.cv__plain a, .colophon__line a { position: relative; }
+.cv__plain a::after, .colophon__line a::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 32px; transform: translateY(-50%); }
 
 .colophon { margin-top: var(--section-gap); padding-bottom: 48px; }
 .colophon__grid { padding-top: var(--space-16); border-top: var(--border) solid var(--ink); font: var(--t-label); letter-spacing: var(--track-label); color: var(--ink-70); }
@@ -84,7 +88,7 @@ import { COLOPHON, CONTACT as C, CV, GITHUB, LANG, LINKEDIN, SOURCE } from '../d
 	.block, .cv { grid-column: 1 / -1; }
 	.block { padding: 18px; gap: 14px; }
 	.block__text { font: var(--t-m-contact-mono); }
-	.block__actions .cta { flex: 1; text-align: center; padding: calc(12px - var(--border)) calc(14px - var(--border)); font: var(--t-button); }
+	.block__actions .cta { flex: 1; text-align: center; padding: calc(12px - var(--border)) calc(14px - var(--border)); font: var(--t-button); line-height: 17px; }
 	.colophon { margin-top: var(--section-gap); padding-bottom: 40px; }
 	.colophon__line { font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); }
 	.colophon__line a { color: inherit; text-decoration: none; }

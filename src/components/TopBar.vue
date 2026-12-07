@@ -4,9 +4,11 @@ import { LANG, LANGS, NAV, SECTIONS, UI } from '../data/content'
 import { currentSection } from '../composables/motion'
 import ParametersPanel from './ParametersPanel.vue'
 
+// § is the section's own number, as its heading shows it (the intro is 00); P. counts the pages from 1
+const num = (i: number) => String(i).padStart(2, '0')
 const counter = computed(() => {
 	const i = currentSection.value
-	return `§ ${String(i + 1).padStart(2, '0')} ${SECTIONS[i].label} · P. ${i + 1}/${SECTIONS.length}`
+	return `§ ${num(i)} ${SECTIONS[i].label} · P. ${i + 1}/${SECTIONS.length}`
 })
 const activeId = computed(() => SECTIONS[currentSection.value].id)
 
@@ -52,7 +54,7 @@ function switchTo(e: MouseEvent, lang: string, href: string) {
 		<div class="sheet__head"><span>{{ UI.sheetSections }}</span><button type="button" @click="menu?.close()">{{ UI.close }}</button></div>
 		<nav class="sheet__nav">
 			<a v-for="(s, i) in SECTIONS" :key="s.id" :href="`#${s.id}`" @click="menu?.close()">
-				<span class="label">{{ String(i + 1).padStart(2, '0') }}</span>{{ s.label }}
+				<span class="label">{{ num(i) }}</span>{{ s.label }}
 			</a>
 		</nav>
 	</dialog>
@@ -98,7 +100,7 @@ function switchTo(e: MouseEvent, lang: string, href: string) {
 }
 .sheet::backdrop { background: color-mix(in srgb, var(--ink) 40%, transparent); }
 .sheet__handle { width: 40px; height: 4px; margin: 0 auto 10px; background: var(--ink); }
-.sheet__head { display: flex; justify-content: space-between; padding: 10px 20px; background: var(--ink); color: var(--paper); font: 600 11px var(--mono); letter-spacing: 0.08em; }
+.sheet__head { display: flex; justify-content: space-between; padding: 10px 20px; background: var(--ink); color: var(--paper); font: 600 11px var(--mono); letter-spacing: 0.08em; --focus: var(--paper); }
 .sheet__head button { font: 400 11px var(--mono); }
 .sheet__nav a { display: flex; gap: 16px; align-items: baseline; padding: 14px 20px; border-bottom: 1px solid var(--hair); font: 900 34px/1 var(--display); text-decoration: none; }
 
@@ -115,5 +117,12 @@ function switchTo(e: MouseEvent, lang: string, href: string) {
 	/* The ⌘ is drawn as text, with a 32 px tap area around it */
 	.bar__params { min-width: 0; height: auto; padding: 6px 8px; margin: -6px -8px; }
 	.bar__menu { font: var(--t-button); }
+	/* Tap areas 44 px tall, the look unchanged; the brand, the language and the badge also take half the 10 px gap
+	   on each side (the ⌘ already reaches 8 px out through its padding, so it and MENU keep their width) */
+	.bar__brand, .bar__lang a, .bar__badge, .bar__params, .bar__menu { position: relative; }
+	.bar__brand::after, .bar__lang a::after, .bar__badge::after, .bar__params::after, .bar__menu::after {
+		content: ''; position: absolute; left: -5px; right: -5px; top: 50%; height: 44px; transform: translateY(-50%);
+	}
+	.bar__params::after, .bar__menu::after { left: 0; right: 0; }
 }
 </style>
