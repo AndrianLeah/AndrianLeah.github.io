@@ -1,6 +1,6 @@
 // Stars and latest release of my repositories. The page starts from src/data/github.json, refreshed at
 // every build and once a day (scripts/github-data.mjs), then asks GitHub's API for the current numbers,
-// kept for an hour in the browser (8 requests a visit, well inside the 60 an hour GitHub allows a
+// kept for an hour in the browser (14 requests a visit, well inside the 60 an hour GitHub allows a
 // visitor). If GitHub refuses, the build's values stay, and nothing is kept, so the next visit asks again.
 
 import { reactive } from 'vue'

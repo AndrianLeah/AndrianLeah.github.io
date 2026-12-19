@@ -178,6 +178,30 @@ const it: Text = {
 		],
 	},
 
+	tv: {
+		head: 'INSTALLATE SULLA MIA TV',
+		headLong: 'ANDROID TV · VERSIONI IN DIRETTA DA GITHUB',
+		headShort: 'ANDROID TV',
+		hint: '← → sposta  ·  OK o clic apre un’app  ·  BACK torna alla home  ·  ⏻ rifà l’avvio',
+		tap: 'TOCCA UN’APP SULLA TV PER APRIRLA',
+		tapBack: 'TOCCA LO SCHERMO PER TORNARE INDIETRO',
+		open: 'OK → APRI',
+		screen: 'La mia TV, sulla home di Lanternfish Launcher',
+		openApp: (name: string) => `Apri ${name}`,
+		back: 'Torna alla home',
+		shown: (name: string | null) => (name ? `${name} è aperta` : 'La home'),
+		starting: 'La TV si sta avviando',
+		remote: 'Telecomando',
+		keys: { left: 'Sinistra', right: 'Destra', ok: 'OK', back: 'BACK', power: 'Rifai l’avvio' },
+		apk: 'APK ↓',
+		site: 'SITO ↗',
+		apps: [
+			{ text: 'La home stessa: un launcher che riempio io, con nomi grandi, forme Material e un salvaschermo di foto.', tags: 'KOTLIN · COMPOSE PER TV' },
+			{ text: 'Ogni icona di quella home: icone a un colore per le app TV che uso, e una schermata per chiederne di nuove.', tags: 'KOTLIN · ICONE VETTORIALI' },
+			{ text: 'Twitch per il telecomando, senza pubblicità: canali in diretta, trasmissioni passate e la chat con le sue emote.', tags: 'KOTLIN · COMPOSE · MEDIA3' },
+		],
+	},
+
 	book: {
 		guide: 'guida da campo',
 		series: 'GUIDA DA CAMPO',

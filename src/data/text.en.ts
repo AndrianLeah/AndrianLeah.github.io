@@ -187,6 +187,32 @@ const en = {
 		],
 	},
 
+	/** The TV in 03: my Android TV apps on Lanternfish Launcher's home */
+	tv: {
+		head: 'INSTALLED ON MY TV',
+		headLong: 'ANDROID TV · VERSIONS ARE LIVE FROM GITHUB',
+		headShort: 'ANDROID TV',
+		hint: '← → move  ·  OK or click opens an app  ·  BACK goes home  ·  ⏻ plays the start again',
+		tap: 'TAP AN APP ON THE TV TO OPEN IT',
+		tapBack: 'TAP THE SCREEN TO GO BACK',
+		open: 'OK → OPEN',
+		screen: 'My TV, on Lanternfish Launcher’s home',
+		openApp: (name: string): string => `Open ${name}`,
+		back: 'Back to the home',
+		shown: (name: string | null): string => (name ? `${name} is open` : 'The home'),
+		starting: 'The TV is starting',
+		remote: 'Remote',
+		keys: { left: 'Left', right: 'Right', ok: 'OK', back: 'BACK', power: 'Play the start again' },
+		apk: 'APK ↓',
+		site: 'SITE ↗',
+		/** Lanternfish Launcher, Lanternfish Icon Pack, Xtra TV */
+		apps: [
+			{ text: 'The home itself: a launcher I fill myself, with big names, Material shapes and a photo screensaver.', tags: 'KOTLIN · COMPOSE FOR TV' },
+			{ text: 'Every icon on that home: one-colour icons for the TV apps I use, and a screen to ask for new ones.', tags: 'KOTLIN · VECTOR ICONS' },
+			{ text: 'Twitch for the remote, with no ads: live channels, past broadcasts and the chat with its custom emotes.', tags: 'KOTLIN · COMPOSE · MEDIA3' },
+		],
+	},
+
 	book: {
 		guide: 'field guide',
 		series: 'FIELD GUIDE',

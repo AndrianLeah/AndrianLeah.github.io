@@ -17,7 +17,8 @@ npm run data     # refreshes the stars and versions in src/data/github.json
 - The parameters panel changes the page's tokens live ([`src/composables/params.ts`](src/composables/params.ts), [`src/styles/base.css`](src/styles/base.css)) and remembers them in the browser.
 - Stars and versions of the projects: the page starts from [`src/data/github.json`](src/data/github.json), refreshed at every deploy, then asks GitHub's API for the current numbers, kept for an hour in the browser.
 - The book covers are HTML measured on the 304 × 400 mockup; only the engravings are images, taken from each project's icon.
-- Every animation stops with the system's reduce-motion setting.
+- The TV under the books holds my Android TV apps ([`src/components/TvSet.vue`](src/components/TvSet.vue)): Lanternfish Launcher's home, with the Icon Pack's icons and Xtra TV on it. Its screens are pictures from the mockup's TV screen component, in [`src/assets/tv/`](src/assets/tv/). The starts are the apps' own, ported from their repositories and changed together with them: the launcher's Confluenza ([`src/tv/confluenza.ts`](src/tv/confluenza.ts), from its `design/marea/confluenza.js`) and Xtra TV's opening ([`src/tv/xtra-opening.ts`](src/tv/xtra-opening.ts), from its `Opening.kt`, with its own light pictures).
+- Every animation stops with the system's reduce-motion setting; the TV then shows each screen as it ends.
 - [`public/cv/`](public/cv/) holds the CV PDFs the contact section links, designed and ATS, in English and Italian, exported from documents kept outside this repository. [`public/social-card.jpg`](public/social-card.jpg) is the link preview, exported from the mockup.
 
 Every push to `main` deploys to GitHub Pages, and so does a daily run that keeps the stars and versions current ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).

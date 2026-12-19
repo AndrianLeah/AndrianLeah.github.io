@@ -4,6 +4,7 @@ import { GUIDES, GUIDES_TEXT as G, MORE } from '../data/content'
 import { live } from '../composables/github'
 import SectionHeader from './SectionHeader.vue'
 import BookCover from './BookCover.vue'
+import TvSet from './TvSet.vue'
 
 const flipped = reactive<Record<string, boolean>>({})
 const shelf = ref<HTMLElement>()
@@ -87,6 +88,9 @@ onBeforeUnmount(() => {
 			<span>{{ GUIDES.map((_, i) => (i === inViewBook ? '■' : '□')).join(' ') + '   ' + G.pager }}</span>
 			<span class="pager__count">{{ String(inViewBook + 1).padStart(2, '0') }} / {{ String(GUIDES.length).padStart(2, '0') }}</span>
 		</p>
+
+		<!-- My Android TV apps, on the TV they live on -->
+		<TvSet />
 
 		<div class="more hide-m">
 			<div class="more__head"><span class="label">{{ G.also }}</span><span class="label hide-m">{{ G.live }}</span></div>
