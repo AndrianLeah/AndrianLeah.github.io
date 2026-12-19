@@ -476,13 +476,15 @@ onBeforeUnmount(() => {
 @media (max-width: 1023px) {
 	.tv-set { margin-top: var(--space-24); }
 	.tv-set__body { display: flex; flex-direction: column; margin-top: var(--space-16); }
-	.tv-col { order: 1; width: 100%; max-width: 560px; }
+	/* The TV fills the column, centred, whatever the width; its bezel and stand keep the phone mockup's proportions
+	   (5 px bezel, 16 × 23 neck and 120 × 4 base on a 350 px TV) */
+	.tv-col { order: 1; align-self: stretch; width: 100%; }
 	.tv-hint { order: 2; white-space: normal; }
 	.tv-legend { order: 3; padding-top: var(--space-16); }
-	.tv { padding-inline: 5px; }
-	.tv__screen { margin-inline: -5px; border-width: 5px; }
-	.tv__neck { width: 16px; height: 23px; }
-	.tv__base { width: 120px; height: 4px; }
+	.tv { --bezel: clamp(5px, 1.4vw, 12px); padding-inline: var(--bezel); }
+	.tv__screen { margin-inline: calc(-1 * var(--bezel)); border-width: var(--bezel); }
+	.tv__neck { width: 4.6%; height: auto; aspect-ratio: 16 / 23; }
+	.tv__base { width: 34%; height: auto; aspect-ratio: 30; }
 	.tv-app__name { font: var(--t-m-card); }
 	/* The phone's tiles are small: the finger gets a few pixels more round each */
 	.tv-dock::before { content: ''; position: absolute; inset: -6px; }

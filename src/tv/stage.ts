@@ -149,7 +149,7 @@ export class Stage {
 		this.ground = el('rect', { width: 1920, height: 1080 }, svg)
 		this.back = el('path', {}, svg)
 		this.front = el('path', {}, svg)
-		this.marks = { xtra: el('path', { d: GLYPHS.xtra.d }, svg), pack: el('path', { d: GLYPHS.pack.d, 'fill-rule': 'evenodd' }, svg) }
+		this.marks = { xtra: el('path', { d: GLYPHS.xtra.d }, svg), pack: el('path', { d: GLYPHS.pack.d }, svg) }
 		this.time = words(TEXT.time, svg)
 		this.date = words(TEXT.date, svg)
 		el('rect', { x: 1670, y: 84, width: 74, height: 74, rx: 26, fill: TOOL }, svg)
@@ -167,7 +167,7 @@ export class Stage {
 			open: new Spring(item === at ? 1 : 0),
 			blob: new Blob(SHAPE[item]),
 			plate: el<SVGPathElement>('path', {}, svg),
-			mark: el<SVGPathElement>('path', { d: GLYPHS[item].d, ...(item === 'pack' ? { 'fill-rule': 'evenodd' } : {}) }, svg),
+			mark: el<SVGPathElement>('path', { d: GLYPHS[item].d }, svg),
 		}])) as Dock
 		this.draw()
 	}
