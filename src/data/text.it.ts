@@ -182,7 +182,7 @@ const it: Text = {
 		head: 'INSTALLATE SULLA MIA TV',
 		headLong: 'ANDROID TV · VERSIONI IN DIRETTA DA GITHUB',
 		headShort: 'ANDROID TV',
-		hint: '← → sposta  ·  OK o clic apre un’app  ·  BACK torna alla home  ·  ⏻ rifà l’avvio',
+		hint: ['← → sposta', 'OK o clic apre un’app', 'BACK torna alla home', '⏻ rifà l’avvio'],
 		tap: 'TOCCA UN’APP SULLA TV PER APRIRLA',
 		tapBack: 'TOCCA LO SCHERMO PER TORNARE INDIETRO',
 		open: 'OK → APRI',

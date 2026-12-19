@@ -192,7 +192,8 @@ const en = {
 		head: 'INSTALLED ON MY TV',
 		headLong: 'ANDROID TV · VERSIONS ARE LIVE FROM GITHUB',
 		headShort: 'ANDROID TV',
-		hint: '← → move  ·  OK or click opens an app  ·  BACK goes home  ·  ⏻ plays the start again',
+		/** The keys, on one line under the TV or listed beside the remote */
+		hint: ['← → move', 'OK or click opens an app', 'BACK goes home', '⏻ plays the start again'],
 		tap: 'TAP AN APP ON THE TV TO OPEN IT',
 		tapBack: 'TAP THE SCREEN TO GO BACK',
 		open: 'OK → OPEN',

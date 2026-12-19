@@ -2,14 +2,14 @@
 // The TV in 03: my three Android TV apps as they live together. The screen runs Lanternfish Launcher's home, its icons
 // come from the Icon Pack, and Xtra TV is one of its apps. The launcher's start plays when the TV first comes into
 // view (⏻ plays it again), each app opens with its own opening, BACK goes home. Every motion is cut to its last
-// frame with reduced motion. The screens are the apps' own pictures, from the mockup's TV screen component.
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+// frame with reduced motion. The home is drawn live, as the launcher draws it (tv/stage.ts); the apps' screens are
+// their own pictures, from the mockup's TV screen component.
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { TV_APPS, TV_TEXT as T, type TvAppId } from '../data/content'
 import { live } from '../composables/github'
 import { confluenza, startAt, START_MS } from '../tv/confluenza'
 import { LEAVE_MS, LIGHT_BOX, NAME_BOX, openingAt } from '../tv/xtra-opening'
-import homeXtra from '../assets/tv/home-xtra.svg'
-import homePack from '../assets/tv/home-pack.svg'
+import type { Stage } from '../tv/stage'
 import following from '../assets/tv/xtra-following.webp'
 import packIcons from '../assets/tv/pack-icons.webp'
 import lightSteep from '../assets/tv/xtra-light-steep.webp'
@@ -21,7 +21,6 @@ type Dock = 'xtra' | 'pack'
 type State = 'off' | 'start' | 'home' | 'xtra' | 'pack'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-const HOMES: Record<Dock, string> = { xtra: homeXtra, pack: homePack }
 const NAMES: Record<Dock, string> = { xtra: 'Xtra TV', pack: 'Lanternfish Icon Pack' }
 
 const state = ref<State>(reduced() ? 'home' : 'off')
@@ -31,7 +30,7 @@ const current = computed<TvAppId>(() => (state.value === 'xtra' || state.value =
 const announce = computed(() => (state.value === 'start' || state.value === 'off' ? T.starting : T.shown(state.value === 'home' ? null : NAMES[state.value])))
 
 // The dock as the launcher lays it out on its 1920 × 1080 screen: the app in focus is a 232 wide pill, the others
-// 132 wide shapes, 16 apart. The buttons sit over the picture's tiles.
+// 132 wide shapes, 16 apart. The buttons sit over the drawn tiles.
 const pct = (v: number, of: number) => `${(v / of) * 100}%`
 const tile = (x: number, w: number) => ({ left: pct(x, 1920), top: pct(852, 1080), width: pct(w, 1920), height: pct(132, 1080) })
 const DOCK: Record<Dock, Record<Dock, ReturnType<typeof tile>>> = {
@@ -52,16 +51,63 @@ const pack = ref<HTMLElement>()
 const dockButtons = reactive<Partial<Record<Dock, HTMLButtonElement>>>({})
 const backButton = ref<HTMLButtonElement>()
 
-// ---- Pictures: the homes are needed by the start; the apps' screens are fetched once the TV is near
-const homeImages: Partial<Record<Dock, HTMLImageElement>> = {}
-function picture(src: string) {
-	const img = new Image()
-	img.src = src
-	return img
-}
+// ---- The apps' screens are fetched once the TV is near
+let preloaded = false
 function preload() {
-	for (const d of ['xtra', 'pack'] as Dock[]) homeImages[d] ??= picture(HOMES[d])
-	for (const src of [following, packIcons, lightSteep, lightFlat, lightCross, xtraName]) picture(src)
+	if (preloaded) return
+	preloaded = true
+	for (const src of [following, packIcons, lightSteep, lightFlat, lightCross, xtraName]) new Image().src = src
+}
+
+// ---- The launcher's home, drawn live: its shapes turn while it is on screen, and a new focus springs in
+const stageSvg = ref<SVGSVGElement>()
+let stage: Stage | undefined
+let loading: Promise<void> | undefined
+/** The home's code and drawings come in their own file, once the TV is near */
+function loadStage() {
+	loading ??= import('../tv/stage').then(({ Stage }) => {
+		stage = new Stage(stageSvg.value!, focus.value)
+		run()
+	})
+	return loading
+}
+let inView = false
+let stageFrame = 0
+let last = 0
+const running = () => !reduced() && inView && state.value === 'home' && document.visibilityState === 'visible'
+function tick(now: number) {
+	stage!.step(Math.min(0.05, (now - last) / 1000))
+	last = now
+	stage!.draw()
+	stageFrame = running() ? requestAnimationFrame(tick) : 0
+}
+function run() {
+	if (!stage || stageFrame || !running()) return
+	last = performance.now()
+	stageFrame = requestAnimationFrame(tick)
+}
+watch(focus, (to) => {
+	if (!stage) return
+	stage.go(to)
+	if (reduced()) {
+		stage.settle(false)
+		stage.draw()
+	}
+	run()
+})
+watch(state, run)
+
+/** The home as a picture, settled and not yet turned, for the start to open onto */
+async function snapshot() {
+	stage!.settle()
+	stage!.draw()
+	const copy = stageSvg.value!.cloneNode(true) as SVGSVGElement
+	copy.setAttribute('width', '1920')
+	copy.setAttribute('height', '1080')
+	const img = new Image()
+	img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`
+	try { await img.decode() } catch { /* a picture that won't decode leaves the start's last frames black */ }
+	return img
 }
 
 // ---- The launcher's start, on a canvas over the screen
@@ -79,8 +125,8 @@ async function playStart() {
 	if (reduced()) { state.value = 'home'; return }
 	state.value = 'start'
 	preload()
-	const home = homeImages[focus.value]!
-	try { await home.decode() } catch { /* an image that won't decode leaves the home as it is */ }
+	await loadStage()
+	const home = await snapshot()
 	await nextTick()
 	const el = canvas.value
 	const ctx = el?.getContext('2d')
@@ -189,18 +235,29 @@ function onKey(e: KeyboardEvent) {
 // ---- The start plays the first time half the TV is on screen; before that the TV is off
 let io: IntersectionObserver | undefined
 onMounted(() => {
-	if (state.value !== 'off') return
-	if (!('IntersectionObserver' in window) || !screen.value) { state.value = 'home'; return }
+	document.addEventListener('visibilitychange', run)
+	if (!('IntersectionObserver' in window) || !screen.value) {
+		inView = true
+		if (state.value === 'off') state.value = 'home'
+		loadStage()
+		return
+	}
 	io = new IntersectionObserver((entries) => {
-		if (entries.some((e) => e.intersectionRatio >= 0.5) && state.value === 'off') {
-			io?.disconnect()
-			playStart()
-		} else if (entries.some((e) => e.isIntersecting)) preload()
+		const entry = entries[entries.length - 1]
+		inView = entry.isIntersecting
+		if (inView) {
+			preload()
+			loadStage()
+		}
+		if (entry.intersectionRatio >= 0.5 && state.value === 'off') playStart()
+		run()
 	}, { threshold: [0, 0.5] })
 	io.observe(screen.value)
 })
 onBeforeUnmount(() => {
 	io?.disconnect()
+	document.removeEventListener('visibilitychange', run)
+	cancelAnimationFrame(stageFrame)
 	stopMotion()
 })
 </script>
@@ -219,8 +276,8 @@ onBeforeUnmount(() => {
 				<div class="tv-dim hide-m" aria-hidden="true"><span>OLED · 3840 × 2160</span></div>
 				<div class="tv">
 					<div ref="screen" class="tv__screen" :class="`is-${state}`" role="group" :aria-label="T.screen">
-						<!-- The home: one picture for each app in focus, the colour moving with the focus -->
-						<img v-for="d in (['xtra', 'pack'] as const)" :key="d" class="scr scr--home" :class="{ 'is-on': focus === d }" :src="HOMES[d]" alt="" loading="lazy" decoding="async" />
+						<!-- The launcher's home, drawn by tv/stage.ts -->
+						<svg ref="stageSvg" class="scr" viewBox="0 0 1920 1080" aria-hidden="true" />
 						<button
 							v-for="d in (['xtra', 'pack'] as const)" :key="`b-${d}`" :ref="(el) => { dockButtons[d] = (el as HTMLButtonElement) ?? undefined }"
 							class="tv-dock" type="button" :style="DOCK[focus][d]" :tabindex="state === 'home' && focus === d ? 0 : -1"
@@ -293,7 +350,9 @@ onBeforeUnmount(() => {
 			</div>
 
 			<span class="tv-table hide-m" aria-hidden="true" />
-			<p class="tv-hint hide-m">{{ T.hint }}</p>
+			<p class="tv-hint tv-keys hide-m">
+				<template v-for="(key, i) in T.hint" :key="key"><span v-if="i" class="tv-keys__dot" aria-hidden="true">  ·  </span><span class="tv-keys__key">{{ key }}</span></template>
+			</p>
 			<p class="tv-hint only-m">{{ state === 'xtra' || state === 'pack' ? T.tapBack : T.tap }}</p>
 		</div>
 	</div>
@@ -301,7 +360,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 /* The TV block (mockup 03 · "On my TV"): a head over the 12 columns, the TV on columns 1–8 standing on the table rule,
-   the legend on 9–12 with the remote lying at its foot, the hint under the rule */
+   the legend on 9–12 with the remote lying at its foot, the keys under the rule */
 .tv-set { margin-top: var(--space-40); }
 .tv-set__head { display: flex; justify-content: space-between; gap: var(--space-24); padding-bottom: 12px; border-bottom: var(--border) solid var(--ink); }
 .tv-set__body {
@@ -335,8 +394,6 @@ onBeforeUnmount(() => {
 .tv__base { width: 280px; height: 6px; background: var(--ink); }
 
 .scr { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.scr--home { opacity: 0; transition: opacity 250ms cubic-bezier(0.2, 0, 0, 1); }
-.scr--home.is-on { opacity: 1; }
 .tv__off { background: #000; }
 .app { overflow: hidden; background: #000; }
 .app--pack { transform-origin: 18.75% 85%; }
@@ -402,6 +459,18 @@ onBeforeUnmount(() => {
 .remote button:hover { background-color: color-mix(in srgb, var(--ink) 8%, transparent); }
 .remote__ok:hover { background: var(--accent); }
 .remote button:active { transform: translateY(1px); }
+
+/* From 1024 to 1279 px (States S11): four columns on the right outgrow the TV, so the legend goes under the table,
+   three across, and the keys stand by the remote, listed */
+@media (min-width: 1024px) and (max-width: 1279px) {
+	.tv-legend { display: contents; }
+	.tv-col { grid-row: 1; }
+	.remote { grid-row: 1; grid-column: 9 / -1; align-self: end; justify-self: end; margin-top: 0; }
+	.tv-keys { grid-row: 1; grid-column: 9 / -1; align-self: end; display: flex; flex-direction: column; margin: 0 0 calc(44px + var(--space-24)); white-space: normal; }
+	.tv-keys__dot { display: none; }
+	.tv-table { grid-row: 2; }
+	.tv-app { grid-row: 3; grid-column: span 4; margin-top: var(--space-24); }
+}
 
 /* Phones and tablets (Mobile · Light): the head, the TV, the hint, then the legend; no remote, no measurement */
 @media (max-width: 1023px) {
