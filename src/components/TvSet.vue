@@ -7,6 +7,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { TV_APPS, TV_TEXT as T, type TvAppId } from '../data/content'
 import { live } from '../composables/github'
+import { useKeyPart } from '../composables/keys'
 import { confluenza, startAt, START_MS } from '../tv/confluenza'
 import { LEAVE_MS, LIGHT_BOX, NAME_BOX, openingAt } from '../tv/xtra-opening'
 import type { Stage } from '../tv/stage'
@@ -219,6 +220,26 @@ function ok() {
 	if (state.value === 'home') open(focus.value)
 	else if (state.value === 'xtra' || state.value === 'pack') back()
 }
+
+// While the TV is the most on screen and focus is elsewhere, its keys work at once: focus comes onto the screen, then
+// moves as it does from the remote (Enter only when focus is on nothing that answers it, such as a link)
+useKeyPart({
+	el: screen,
+	root,
+	take(e, idle) {
+		const home = state.value === 'home'
+		const app = state.value === 'xtra' || state.value === 'pack'
+		const arrow = e.key === 'ArrowLeft' || e.key === 'ArrowRight'
+		const enter = e.key === 'Enter' && idle
+		const leave = e.key === 'Escape' || e.key === 'Backspace'
+		if (!(home && (arrow || enter)) && !(app && (leave || enter))) return false
+		;(home ? dockButtons[focus.value] : backButton.value)?.focus({ preventScroll: true })
+		if (arrow) move(e.key === 'ArrowLeft' ? -1 : 1)
+		else if (enter) ok()
+		else back()
+		return true
+	},
+})
 
 function onKey(e: KeyboardEvent) {
 	if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return

@@ -2,13 +2,13 @@
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { GUIDES, GUIDES_TEXT as G, MORE } from '../data/content'
 import { live } from '../composables/github'
+import { useKeyPart } from '../composables/keys'
 import SectionHeader from './SectionHeader.vue'
 import BookCover from './BookCover.vue'
 import TvSet from './TvSet.vue'
 
 const flipped = reactive<Record<string, boolean>>({})
 const shelf = ref<HTMLElement>()
-let inView = false
 
 const books = () => [...(shelf.value?.querySelectorAll<HTMLElement>('.book') ?? [])]
 
@@ -21,16 +21,17 @@ function focusBook(i: number) {
 	target.scrollIntoView({ block: 'nearest', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 }
 
-// 1–3 pick a book while the shelf is on screen; ← → move along it once a book has focus
+const pick = (key: string) => (/^[1-9]$/.test(key) && Number(key) <= GUIDES.length ? Number(key) - 1 : -1)
+
+// Once a book has focus: 1–3 pick a book, ← → move along the shelf
 function onKey(e: KeyboardEvent) {
 	if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return
-	const el = e.target as HTMLElement
-	if (el.closest('input, textarea, select, [contenteditable]')) return
 	const current = books().findIndex((b) => b.contains(document.activeElement))
-	if (/^[1-9]$/.test(e.key) && Number(e.key) <= GUIDES.length && (inView || current >= 0)) {
+	if (current < 0) return
+	if (pick(e.key) >= 0) {
 		e.preventDefault()
-		focusBook(Number(e.key) - 1)
-	} else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && current >= 0) {
+		focusBook(pick(e.key))
+	} else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
 		e.preventDefault()
 		focusBook((current + (e.key === 'ArrowRight' ? 1 : -1) + GUIDES.length) % GUIDES.length)
 	}
@@ -60,16 +61,19 @@ function onScroll() {
 	inViewBook.value = best
 }
 
-let io: IntersectionObserver | undefined
-onMounted(() => {
-	io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting }, { threshold: 0.25 })
-	if (shelf.value) io.observe(shelf.value)
-	window.addEventListener('keydown', onKey)
+// While the shelf is the most on screen and no book has focus: 1–3 pick a book, ← → bring focus onto the one in view
+useKeyPart({
+	el: shelf,
+	take(e) {
+		if (pick(e.key) >= 0) focusBook(pick(e.key))
+		else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') focusBook(inViewBook.value)
+		else return false
+		return true
+	},
 })
-onBeforeUnmount(() => {
-	io?.disconnect()
-	window.removeEventListener('keydown', onKey)
-})
+
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>

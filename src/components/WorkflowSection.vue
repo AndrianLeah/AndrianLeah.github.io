@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 import { WORKFLOW } from '../data/content'
+import { useKeyPart } from '../composables/keys'
 import SectionHeader from './SectionHeader.vue'
 
 const open = ref(2)
@@ -8,9 +9,9 @@ const chapter = computed(() => WORKFLOW.chapters[open.value])
 const tabs = ref<HTMLButtonElement[]>([])
 const count = WORKFLOW.chapters.length
 
-function select(i: number, focus = false) {
+function select(i: number, focus = false, preventScroll = false) {
 	open.value = (i + count) % count
-	if (focus) nextTick(() => tabs.value[open.value]?.focus())
+	if (focus) nextTick(() => tabs.value[open.value]?.focus({ preventScroll }))
 }
 
 /** The two log lines phones show: the first check that passed, then where it ends */
@@ -19,6 +20,17 @@ function lastTwo(log: readonly (readonly string[])[]) {
 	const ok = log.find((l) => l[1] === 'ok')
 	return ok && ok !== last ? [ok, last] : log.slice(-2)
 }
+
+// While the chapters are the most on screen and focus is elsewhere, ← → turn them and bring focus onto the tabs
+const wf = ref<HTMLElement>()
+useKeyPart({
+	el: wf,
+	take(e) {
+		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return false
+		select(open.value + (e.key === 'ArrowRight' ? 1 : -1), true, true)
+		return true
+	},
+})
 
 function key(e: KeyboardEvent) {
 	const moves: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
@@ -31,7 +43,7 @@ function key(e: KeyboardEvent) {
 <template>
 	<section id="workflow" class="wrap section">
 		<SectionHeader num="02" :title="WORKFLOW.title" :note="WORKFLOW.note" />
-		<div class="grid12 wf">
+		<div ref="wf" class="grid12 wf">
 			<div class="wf__toc">
 				<span class="label hide-m">{{ WORKFLOW.contents }}</span>
 				<div role="tablist" aria-orientation="vertical" :aria-label="WORKFLOW.tabsLabel" @keydown="key">
