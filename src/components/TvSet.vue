@@ -38,12 +38,13 @@ const DOCK: Record<Dock, Record<Dock, ReturnType<typeof tile>>> = {
 	xtra: { xtra: tile(96, 232), pack: tile(344, 132) },
 	pack: { xtra: tile(96, 132), pack: tile(244, 232) },
 }
-// The numbers on the home (margin notes, desktop only): 04 the home, the focused app's in blue above its pill, the
-// other one under its tile. Measured on the mockup's 864 × 486 screen.
+// The apps' numbers on the home (margin notes, desktop only): the launcher's under the clock, the focused app's in blue
+// above its pill, the other one under its tile. Measured on the mockup's 864 × 486 screen.
 const at = (x: number, y: number) => ({ left: pct(x, 864), top: pct(y, 486) })
+const NUM = Object.fromEntries(TV_APPS.map((a) => [a.id, a.number])) as Record<TvAppId, string>
 const NOTES = computed(() => focus.value === 'xtra'
-	? [{ n: '04', s: at(52, 88) }, { n: `06 · ${T.open}`, s: at(43, 356), on: true }, { n: '05', s: at(166, 452) }]
-	: [{ n: '04', s: at(52, 88) }, { n: `05 · ${T.open}`, s: at(110, 356), on: true }, { n: '06', s: at(50, 452) }])
+	? [{ n: NUM.launcher, s: at(52, 88) }, { n: `${NUM.xtra} · ${T.open}`, s: at(43, 356), on: true }, { n: NUM.pack, s: at(166, 452) }]
+	: [{ n: NUM.launcher, s: at(52, 88) }, { n: `${NUM.pack} · ${T.open}`, s: at(110, 356), on: true }, { n: NUM.xtra, s: at(50, 452) }])
 
 const root = ref<HTMLElement>()
 const screen = ref<HTMLElement>()

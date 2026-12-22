@@ -4,6 +4,7 @@
 import squirrel from '../assets/covers/squirrel.webp'
 import octopus from '../assets/covers/octopus.webp'
 import raccoon from '../assets/covers/raccoon.webp'
+import hermitCrab from '../assets/covers/hermit-crab.webp'
 import meshboardIcon from '../assets/icons/meshboard.webp'
 import stringTunerIcon from '../assets/icons/string-tuner.webp'
 import en, { type Text } from './text.en'
@@ -115,6 +116,11 @@ const BOOKS = [
 		art: raccoon, artBox: { x: 37, y: 136, size: 230 },
 		links: [`${GITHUB}/ai-remove-lightcraft/releases`, `${GITHUB}/ai-remove-lightcraft`],
 	},
+	{
+		repo: 'ai-account-manager', number: '04', title: ['AI Account', 'Manager'] as [string, string], colour: '#F95761', ink: false,
+		art: hermitCrab, artBox: { x: 13, y: 132, size: 278 },
+		links: [`${GITHUB}/ai-account-manager/releases`, `${GITHUB}/ai-account-manager`],
+	},
 ]
 export const GUIDES: Guide[] = BOOKS.map((b, i) => {
 	const t = T.guides.books[i]
@@ -124,12 +130,12 @@ export const GUIDES_TEXT = T.guides
 
 export type TvAppId = 'launcher' | 'pack' | 'xtra'
 
-/** My Android TV apps, 04–06 after the books: the TV in 03 runs the launcher, with the pack's icons and Xtra TV on it */
+/** My Android TV apps, 05–07 after the books: the TV in 03 runs the launcher, with the pack's icons and Xtra TV on it */
 export const TV_APPS = (
 	[
-		{ id: 'launcher', repo: 'lanternfish-launcher', number: '04', name: 'Lanternfish Launcher', apk: 'lanternfish-launcher.apk' },
-		{ id: 'pack', repo: 'lanternfish-icon-pack', number: '05', name: 'Lanternfish Icon Pack', apk: 'lanternfish-icon-pack.apk' },
-		{ id: 'xtra', repo: 'xtra-tv', number: '06', name: 'Xtra TV', apk: 'xtra-tv.apk' },
+		{ id: 'launcher', repo: 'lanternfish-launcher', number: '05', name: 'Lanternfish Launcher', apk: 'lanternfish-launcher.apk' },
+		{ id: 'pack', repo: 'lanternfish-icon-pack', number: '06', name: 'Lanternfish Icon Pack', apk: 'lanternfish-icon-pack.apk' },
+		{ id: 'xtra', repo: 'xtra-tv', number: '07', name: 'Xtra TV', apk: 'xtra-tv.apk' },
 	] as const
 ).map((a, i) => ({
 	...a,
@@ -140,8 +146,8 @@ export const TV_APPS = (
 export const TV_TEXT = T.tv
 
 export const MORE = [
-	{ repo: 'meshboard', number: '07', name: 'MESHBOARD', icon: meshboardIcon, tags: 'YJS · WEBRTC · TS', href: 'https://andrianleah.github.io/meshboard/' },
-	{ repo: 'String-Tuner', number: '08', name: 'STRING TUNER', icon: stringTunerIcon, tags: 'VUE · CAPACITOR', href: 'https://andrianleah.github.io/String-Tuner/' },
+	{ repo: 'meshboard', number: '08', name: 'MESHBOARD', icon: meshboardIcon, tags: 'YJS · WEBRTC · TS', href: 'https://andrianleah.github.io/meshboard/' },
+	{ repo: 'String-Tuner', number: '09', name: 'STRING TUNER', icon: stringTunerIcon, tags: 'VUE · CAPACITOR', href: 'https://andrianleah.github.io/String-Tuner/' },
 ].map((m, i) => ({ ...m, text: T.guides.more[i] }))
 
 type StackGroup = keyof Text['stack']['groups']

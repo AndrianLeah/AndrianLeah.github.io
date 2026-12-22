@@ -23,7 +23,7 @@ function focusBook(i: number) {
 
 const pick = (key: string) => (/^[1-9]$/.test(key) && Number(key) <= GUIDES.length ? Number(key) - 1 : -1)
 
-// Once a book has focus: 1–3 pick a book, ← → move along the shelf
+// Once a book has focus: 1–4 pick a book, ← → move along the shelf
 function onKey(e: KeyboardEvent) {
 	if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return
 	const current = books().findIndex((b) => b.contains(document.activeElement))
@@ -61,7 +61,7 @@ function onScroll() {
 	inViewBook.value = best
 }
 
-// While the shelf is the most on screen and no book has focus: 1–3 pick a book, ← → bring focus onto the one in view
+// While the shelf is the most on screen and no book has focus: 1–4 pick a book, ← → bring focus onto the one in view
 useKeyPart({
 	el: shelf,
 	take(e) {
@@ -112,7 +112,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 <style scoped>
 .section { padding-top: var(--section-gap); }
-/* The covers keep their 304 × 400 size and start on columns 1, 4 and 7 */
+/* The covers keep their 304 × 400 size and start on columns 1, 4, 7 and 10 */
 .shelf { margin-top: var(--space-64); align-items: start; }
 .shelf__book { grid-column: span 3; width: calc(100% * 304 / 318); }
 .shelf__hint { margin-top: var(--space-32); font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); white-space: pre; }

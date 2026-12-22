@@ -151,12 +151,12 @@ const en = {
 	guides: {
 		title: 'Field guides',
 		note: 'Small tools for my own work and hobbies, AI-heavy by design: I set the workflow and the architecture, agents write the code, I review every choice.',
-		hint: '← → / 1–3 select  ·  ENTER or click flips  ·  the crosshair snaps to the grid',
+		hint: '← → / 1–4 select  ·  ENTER or click flips  ·  the crosshair snaps to the grid',
 		pager: 'SWIPE · TAP TO FLIP',
 		also: 'ALSO ON GITHUB',
 		live: 'STARS AND RELEASES ARE LIVE FROM GITHUB',
 		demo: 'DEMO ↗',
-		/** One AI Memory, Craft MCP Hub, AI Remove; `links` names the cover's two buttons */
+		/** One AI Memory, Craft MCP Hub, AI Remove, AI Account Manager; `links` names the cover's two buttons */
 		books: [
 			{
 				tagline: 'Tell one AI. They all remember.',
@@ -177,6 +177,13 @@ const en = {
 				blurb: 'Removes objects, people and reflections from photos with local AI models, inside LightCraft and Chromaforge or on its own, written back into a RAW DNG.',
 				why: 'Built for editing my own travel photos.',
 				built: 'Python · local AI · DNG',
+				links: ['Releases', 'GitHub'],
+			},
+			{
+				tagline: 'Every account open. No signing out.',
+				blurb: 'An unofficial desktop app that keeps several Claude, Codex or VS Code accounts open at the same time, each signed in just once.',
+				why: 'Built to keep work and personal open side by side, without signing out of either.',
+				built: 'Rust · Tauri · TypeScript',
 				links: ['Releases', 'GitHub'],
 			},
 		],
@@ -250,9 +257,9 @@ const en = {
 			'Monaco Editor': 'On Page',
 			'PDF.js': 'On Page’s PDF previews',
 			Vitest: 'On Page · Meshboard · String Tuner',
-			Playwright: 'On Page · Meshboard',
+			Playwright: 'On Page · Meshboard · AI Account Manager',
 			Electron: 'Media Downloader 1.x',
-			Tauri: 'Media Downloader 2.0',
+			Tauri: 'Media Downloader 2.0 · AI Account Manager',
 			'Cloudflare Workers': 'One AI Memory',
 			Yjs: 'Meshboard',
 			WebRTC: 'Meshboard',
