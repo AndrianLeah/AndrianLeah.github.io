@@ -17,6 +17,7 @@ const headers = {
 	...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }),
 }
 
+/** @param {string} path */
 async function api(path) {
 	const response = await fetch(`https://api.github.com${path}`, { headers })
 	if (!response.ok) throw new Error(`${path}: ${response.status}`)
@@ -34,7 +35,7 @@ for (const [repo, entry] of Object.entries(data.repos)) {
 		data.repos[repo] = next
 		console.log(`${repo}: ★ ${next.stars}${next.version ? ` · ${next.version}` : ''}`)
 	} catch (error) {
-		console.warn(`${repo}: kept the previous values (${error.message})`)
+		console.warn(`${repo}: kept the previous values (${error instanceof Error ? error.message : error})`)
 	}
 }
 if (changed) {

@@ -1,155 +1,63 @@
-/* Tokens, from the FigCraft mockup (design/andrianleah-landing.figcraft). */
-:root {
-	--paper: #ececE7;
-	--paper-2: #f3f3ef;
-	--paper-3: #e4e4de;
-	--ink: #0a0a0a;
-	--muted: #63635d;
-	--line: #d4d4cd;
-	--hair: color-mix(in srgb, var(--ink) 20%, transparent);
-	--red: #c42a10;
-	--panel: #0a0a0a;
-	--panel-2: #161616;
-	--on-ink: #ececE7;
-	--ink-85: color-mix(in srgb, var(--ink) 85%, transparent);
-	--ink-70: color-mix(in srgb, var(--ink) 70%, transparent);
-	--cover-paper: #faf8f3;
-	--cover-ink: #0b0b0c;
-
-	--accent: #2337ff;
-	--accent-text: #2337ff;
-	--on-accent: #ffffff;
-	/* The keyboard focus ring (accent/focus): surfaces in the accent or in ink set it to the colour of their text */
-	--focus: var(--accent);
-	--radius: 0px;
-
-	--display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-	--sans: 'Geist', system-ui, sans-serif;
-	--mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', monospace;
-	--serif: 'Instrument Serif', Georgia, serif;
-
-	--maxw: 1440px;
-	--margin: 48px;
-	--gutter: 24px;
-	--cols: 12;
-	--section-gap: 112px;
-
-	/* Spacing scale (Dimension collection) */
-	--space-2: 2px; --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-24: 24px;
-	--space-32: 32px; --space-40: 40px; --space-56: 56px; --space-64: 64px; --space-112: 112px;
-	--rule: 2px;
-	--border: 1.5px;
-
-	/* Text styles, one per FigCraft text style; "Auto" line height is the font's own, `normal`.
-	   No two sizes closer than 15 %: desktop 340 · 204 · 96 · 64 · 48 · 34 · 26 · 20 · 15 · 13 · 11,
-	   phones 102 · 84 · 56 · 28 · 22 · 18 · 15 · 13 · 11 (covers and icons keep their own sizes). */
-	--t-name: 900 340px/280px var(--display);
-	--t-contact: 900 204px/190px var(--display);
-	--t-section: 900 96px/88px var(--display);
-	--t-tile: 900 64px/60px var(--display);
-	--t-chapter: 900 48px/44px var(--display);
-	--t-title: 800 34px/34px var(--display);
-	--t-page: 800 26px/normal var(--display);
-	--t-info: 500 20px/28px var(--sans);
-	--t-lead: 400 20px/30px var(--sans);
-	--t-text: 400 15px/23px var(--sans);
-	--t-role: 600 26px/34px var(--mono);
-	--t-contact-mono: 600 20px/28px var(--mono);
-	--t-ui-strong: 600 13px/normal var(--mono);
-	--t-ui: 400 13px/normal var(--mono);
-	--t-button: 600 13px/normal var(--mono);
-	--t-label-strong: 600 11px/normal var(--mono);
-	--t-label: 400 11px/normal var(--mono);
-	--t-m-name: 900 102px/88px var(--display);
-	--t-m-section: 900 56px/52px var(--display);
-	--t-m-body: 500 18px/26px var(--sans);
-	--t-m-lead: 400 18px/28px var(--sans);
-	--t-m-card: 800 28px/28px var(--display);
-	--t-m-page: 800 22px/normal var(--display);
-	--t-m-contact: 900 84px/76px var(--display);
-	--t-m-role: 600 18px/26px var(--mono);
-	--t-m-contact-mono: 600 15px/22px var(--mono);
-	--t-m-numbers: 400 11px/17px var(--mono);
-	--t-m-log: 400 11px/18px var(--mono);
-	--t-m-list: 400 13px/20px var(--mono);
-	--track-label: 0.08em;
-	--track-display: -0.01em;
-
-	color-scheme: light;
-}
-
-[data-theme='dark'] {
-	--paper: #0c0c0c;
-	--paper-2: #151515;
-	--paper-3: #1c1c1b;
-	--ink: #ececE7;
-	--muted: #9a9a93;
-	--line: #232321;
-	--red: #ff6a4c;
-	--panel: #161616;
-	--panel-2: #1c1c1c;
-	--on-ink: #0c0c0c;
-	--accent: #4a5bff;
-	--accent-text: #8c97ff;
-	color-scheme: dark;
-}
-
-[data-accent='red'] { --accent: #c42a10; --accent-text: #c42a10; }
-[data-theme='dark'][data-accent='red'] { --accent: #ff5a3c; --accent-text: #ff6a4c; --on-accent: #0c0c0c; }
-[data-accent='lime'] { --accent: #c6ff2e; --accent-text: #4a6400; --on-accent: #0a0a0a; }
-[data-theme='dark'][data-accent='lime'] { --accent-text: #c6ff2e; }
-[data-accent='ink'] { --accent: var(--ink); --accent-text: var(--ink); --on-accent: var(--paper); }
-
-[data-radius='2'] { --radius: 2px; }
-[data-radius='8'] { --radius: 8px; }
-[data-radius='16'] { --radius: 16px; }
-
-@media (max-width: 1023px) {
-	:root { --margin: 20px; --gutter: 16px; --cols: 4; --section-gap: 40px; }
-}
-
-/* Base */
+/* What every component starts from: the reset, the page's grid and the few classes more than one component uses. */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+html { scroll-padding-top: 72px; }
+/* Once the page has loaded (composables/sections.ts) */
+@media (prefers-reduced-motion: no-preference) {
+	html[data-smooth] { scroll-behavior: smooth; }
+}
+/* The room kept for the bar isn't for what is in it: the keyboard goes along the bar and the page stays where it is */
+.bar :is(a, button) { scroll-margin-block: -72px 72px; }
+/* A sheet is open: the page under it stays where it is, until the sheet goes, perhaps for a link that moves the page. Where
+   a scrollbar takes room (composables/sheet.ts) the page keeps it empty, and doesn't widen */
+html:has(dialog[open]:not(.is-leaving)) { overflow: hidden; padding-right: var(--scrollbar, 0); }
 body {
 	margin: 0;
 	background: var(--paper);
 	color: var(--ink);
 	font: 400 15px/1.55 var(--sans);
 	-webkit-font-smoothing: antialiased;
-	text-rendering: optimizeLegibility;
+	/* Letters as wide as they are drawn: Chrome on Linux rounds each to a whole pixel, and lines come out longer */
+	text-rendering: geometricPrecision;
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-h1, h2, h3, p, ul, ol, figure { margin: 0; }
+button { font: inherit; text-rendering: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--margin); }
+.section { padding-top: var(--section-gap); }
 .grid12 { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
 
-.mono { font-family: var(--mono); }
 .label { font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); text-transform: uppercase; }
 .display { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: 0.92; }
+/* A layer over the whole of its box */
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* A part's head inside a section: what it is and what is live in it, at the two ends of a rule */
+.part-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-24); padding-bottom: 12px; border-bottom: var(--border) solid var(--ink); }
 
-/* Button · Primary: 10/14 padding with the border inside it, Mono/Button 13 */
+/* A row over a hairline of its own: straight from end to end whatever the radius, which rounds only the row's fill */
+.ruled { position: relative; border-bottom: 1px solid transparent; }
+.ruled::after { content: ''; position: absolute; inset: auto 0 -1px; height: 1px; background: var(--hair); }
+
+/* Button · Primary: 10/14 padding with the border inside it */
 .btn {
 	display: inline-flex; align-items: center; gap: 8px;
 	padding: calc(10px - var(--border)) calc(14px - var(--border));
-	font: var(--t-button); text-decoration: none; text-transform: uppercase;
+	font: var(--t-ui-strong); text-decoration: none; text-transform: uppercase;
 	background: var(--accent); color: var(--on-accent);
 	border: var(--border) solid var(--accent);
 	border-radius: var(--radius);
 	transition: background-color 120ms, color 120ms;
 }
-.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn--ghost:hover { background: var(--ink); color: var(--paper); }
+@media (hover: hover) {
+	.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+}
 
-.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 8px 12px; background: var(--ink); color: var(--paper); }
 .skip:focus { left: 8px; }
 
 /* Desktop-only and phone-only pieces */
@@ -162,18 +70,30 @@ ul, ol { padding: 0; list-style: none; }
 .margin-note { font: var(--t-label); letter-spacing: var(--track-label); color: var(--red); }
 :root:not([data-notes='on']) .margin-note { display: none; }
 
-/* A new accent or theme repaints the page from the top down */
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: repaint 300ms cubic-bezier(0.2, 0, 0, 1); }
-@keyframes repaint { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+/* A new accent or theme crosses the page column by column, and a press during it ends it (composables/repaint.ts) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+/* The other language is another page: it crosses over the one you leave in the same way, and only through the switch. The
+   top bar has a layer of its own for it: it stays where it is and changes its words at once, as the first column opens */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition { navigation: auto; }
+}
+:root:active-view-transition-type(language) .bar { view-transition-name: bar; }
+::view-transition-group(bar), ::view-transition-old(bar), ::view-transition-new(bar) { animation: none; }
+/* Until it has settled (src/boot/place.js) the page you left stays over it, for this long at most */
+:root:active-view-transition-type(language):not(:active-view-transition-type(crossing))::view-transition-new(*) { animation: settle 500ms; }
+@keyframes settle { from, to { visibility: hidden; } }
 
+/* Every animation and transition at its last frame, at once: no delay, and an endless one runs a single time */
 @media (prefers-reduced-motion: reduce) {
-	html { scroll-behavior: auto; }
-	*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-	::view-transition-new(root) { animation: none; }
+	*, *::before, *::after, *::backdrop {
+		animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important; transition-delay: 0ms !important;
+	}
 }
 
+/* On paper: white, in the light theme (tokens.css keeps the dark one to the screen), the accent's blocks printed solid */
 @media print {
-	body { background: #fff; color: #000; }
+	:root { --paper: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 	.no-print { display: none !important; }
+	h2, h3 { break-after: avoid; }
 }

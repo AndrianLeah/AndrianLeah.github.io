@@ -46,8 +46,8 @@ function chain(x: number, y: number, ...segments: Segment[]): Point[] {
 				points.push([v * v * v * x + 3 * v * v * u * a + 3 * v * u * u * c + u * u * u * e, v * v * v * y + 3 * v * v * u * b + 3 * v * u * u * d + u * u * u * f])
 			}
 		}
-		x = seg[seg.length - 2]
-		y = seg[seg.length - 1]
+		x = seg[seg.length - 2]!
+		y = seg[seg.length - 1]!
 	}
 	return points
 }
@@ -55,13 +55,13 @@ function chain(x: number, y: number, ...segments: Segment[]): Point[] {
 /** The line sampled at 201 points evenly along its length */
 function sample(line: Point[], n = 200): Point[] {
 	const arc = [0]
-	for (let i = 1; i < line.length; i++) arc.push(arc[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]))
+	for (let i = 1; i < line.length; i++) arc.push(arc[i - 1]! + Math.hypot(line[i]![0] - line[i - 1]![0], line[i]![1] - line[i - 1]![1]))
 	let j = 0
 	return Array.from({ length: n + 1 }, (_, i) => {
-		const pos = (i / n) * arc[arc.length - 1]
-		while (j < line.length - 2 && arc[j + 1] < pos) j++
-		const q = (pos - arc[j]) / (arc[j + 1] - arc[j])
-		return [mix(line[j][0], line[j + 1][0], q), mix(line[j][1], line[j + 1][1], q)] as Point
+		const pos = (i / n) * arc[arc.length - 1]!
+		while (j < line.length - 2 && arc[j + 1]! < pos) j++
+		const q = (pos - arc[j]!) / (arc[j + 1]! - arc[j]!)
+		return [mix(line[j]![0], line[j + 1]![0], q), mix(line[j]![1], line[j + 1]![1], q)] as Point
 	})
 }
 
@@ -130,14 +130,14 @@ export function confluenza(ctx: CanvasRenderingContext2D, home: CanvasImageSourc
 					const n = side ? Math.min(tip, Math.ceil(tip) - j) : Math.min(tip, j)
 					const at = (line: Point[]): Point => {
 						const lo = Math.floor(n), hi = Math.min(lo + 1, 200)
-						return [mix(line[lo][0], line[hi][0], n - lo), mix(line[lo][1], line[hi][1], n - lo)]
+						return [mix(line[lo]![0], line[hi]![0], n - lo), mix(line[lo]![1], line[hi]![1], n - lo)]
 					}
-					const [x, y] = at(LARGE[k]), [a, b] = at(CROSS[k])
+					const [x, y] = at(LARGE[k]!), [a, b] = at(CROSS[k]!)
 					let px = mix(a, X(x, y), form), py = mix(b, Y(x, y), form)
 					// The tip is pointed as it travels, and rounds off once the fish has formed
 					const head = (1 - Math.sin(Math.min(1, (tip - n) / 32) * Math.PI * 0.5)) * (1 - smooth((t - 1.26) / 0.2))
 					if (head > 0) {
-						const [xt, yt] = at(LARGE[i + 1 - side]), [ap, bp] = at(CROSS[i + 1 - side])
+						const [xt, yt] = at(LARGE[i + 1 - side]!), [ap, bp] = at(CROSS[i + 1 - side]!)
 						px = mix(px, mix(ap, X(xt, yt), form), head * 0.5)
 						py = mix(py, mix(bp, Y(xt, yt), form), head * 0.5)
 					}
@@ -166,10 +166,10 @@ export function confluenza(ctx: CanvasRenderingContext2D, home: CanvasImageSourc
 		const to = (x0: number, y0: number, u: number, v: number): Point => [mix(x0, X(u, v), form), mix(y0, Y(u, v), form)]
 		const beam = (start: Point, end: Point, tones: string[]) => {
 			const g = ctx.createLinearGradient(start[0], start[1], end[0], end[1])
-			g.addColorStop(0, tones[0])
-			g.addColorStop(mix(0.5, 1 / 3, form), tones[1])
-			g.addColorStop(mix(1, 2 / 3, form), tones[2])
-			if (form > 0) g.addColorStop(1, between(tones[2], tones[3], form))
+			g.addColorStop(0, tones[0]!)
+			g.addColorStop(mix(0.5, 1 / 3, form), tones[1]!)
+			g.addColorStop(mix(1, 2 / 3, form), tones[2]!)
+			if (form > 0) g.addColorStop(1, between(tones[2]!, tones[3]!, form))
 			return g
 		}
 		paint(a, beam(to(1690, 24, 76, 15), to(140, 979, -128, 148), ['#ffdf8a', '#ffab36', '#ff6229', '#96123c']))

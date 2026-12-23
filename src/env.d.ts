@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
-declare module '*.vue' {
-	import type { DefineComponent } from 'vue'
-	const component: DefineComponent<object, object, unknown>
-	export default component
-}
 declare module '@fontsource/*'
+
+interface WindowEventMap {
+	/** The page of the other language has settled, still under the one you left: src/boot/place.js says so, once */
+	arrive: CustomEvent<ViewTransition>
+}

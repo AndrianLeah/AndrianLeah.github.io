@@ -1,0 +1,159 @@
+/* Tokens, from the FigCraft mockup (design/andrianleah-landing.figcraft): the only place a colour, a type size or a
+   spacing of the page is decided. Breakpoints are the exception, as media queries can't read them: they are listed in
+   src/lib/media.ts. tests/unit/styles.test.ts holds the components to both, and checks every theme and accent for contrast. */
+:root {
+	--paper: #ecece7;
+	--paper-2: #f3f3ef;
+	--paper-3: #e4e4de;
+	--ink: #0a0a0a;
+	--muted: #63635d;
+	--line: #d4d4cd;
+	--red: #bf290f; --on-red: #fff;
+	--hair: color-mix(in srgb, var(--ink) 20%, transparent);
+	--ink-85: color-mix(in srgb, var(--ink) 85%, transparent);
+	--ink-70: color-mix(in srgb, var(--ink) 70%, transparent);
+	/* The outline of what holds something: a card, a tile, a chip, the parameters, the remote. In the dark it is quieter
+	   than the rules between sections, which stay in ink */
+	--edge: var(--ink);
+	/* Under the words of a tile and of a chip, so no grid line passes through them */
+	--tile-paper: var(--paper);
+	/* Over the page while a sheet is open */
+	--backdrop: color-mix(in srgb, var(--ink) 40%, transparent);
+
+	/* The book covers and the numbers on the TV: print, the same in both themes */
+	--cover-paper: #faf8f3;
+	--cover-ink: #0b0b0c;
+	--cover-ink-75: color-mix(in srgb, var(--cover-ink) 75%, transparent);
+	--cover-ink-80: color-mix(in srgb, var(--cover-ink) 80%, transparent);
+	--cover-ink-60: color-mix(in srgb, var(--cover-ink) 60%, transparent);
+	--cover-ink-20: color-mix(in srgb, var(--cover-ink) 20%, transparent);
+	--cover-edge: var(--ink);
+
+	/* The TV, a dark object in both themes: the bezel, the rim around it, the neck and the base */
+	--tv-bezel: #000;
+	--tv-rim: var(--ink);
+	--tv-stand: var(--ink);
+
+	/* The workflow's panel, a dark surface in both themes, and the terminal on it */
+	--panel: #0a0a0a;
+	--panel-edge: var(--panel);
+	--on-panel: #ecece7;
+	--log: #161616;
+	--log-line: #ffffff22;
+	--log-cmd: #fff;
+	--log-dim: #ffffff99;
+	--log-ok: #7cff9b;
+
+	/* The accents: each theme gives a surface, its text on paper and the text on it, and how far that text may fade
+	   on a second line while it keeps 4.5:1 */
+	--blue: #2337ff; --blue-text: #2337ff; --on-blue: #fff; --soft-blue: 0.8;
+	--signal: #bf290f; --signal-text: #bf290f; --on-signal: #fff; --soft-signal: 0.86;
+	--lime: #c6ff2e; --lime-text: #4a6400; --on-lime: #0a0a0a; --soft-lime: 0.8;
+	/* The same accents as text on the terminal, dark in both themes */
+	--log-blue: #8c97ff; --log-signal: #ff6a4c; --log-lime: #c6ff2e;
+
+	/* Spacing scale (Dimension collection) */
+	--space-2: 2px; --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-24: 24px;
+	--space-32: 32px; --space-40: 40px; --space-64: 64px;
+	--rule: 2px;
+	--border: 1.5px;
+	--radius: 0px;
+
+	/* The grid */
+	--maxw: 1440px;
+	--margin: 48px;
+	--gutter: 24px;
+	--cols: 12;
+	--section-gap: 112px;
+
+	/* A spring without a bounce: fast off the mark, then it settles */
+	--spring: linear(0, 0.06 4%, 0.2 9%, 0.47 18%, 0.68 27%, 0.82 36%, 0.91 46%, 0.96 57%, 0.985 70%, 1);
+
+	--display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+	--sans: 'Geist', system-ui, sans-serif;
+	--mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', monospace;
+	--serif: 'Instrument Serif', Georgia, serif;
+
+	/* Text styles, one per FigCraft text style; "Auto" line height is the font's own, `normal`.
+	   No two sizes closer than 15 %: desktop 340 · 204 · 96 · 64 · 48 · 34 · 26 · 20 · 15 · 13 · 11,
+	   phones 112 · 92 · 56 · 28 · 22 · 18 · 15 · 13 · 11 (covers and icons keep their own sizes).
+	   The name and the closing headline are parts of the grid's width, measured by the container they are in (cqw), so
+	   they end on the same column in every window; their line height, and what stands beside the name, scale with them. */
+	--name: calc(100cqw * 340 / 1344);
+	--t-name: 900 var(--name) / calc(280 / 340) var(--display);
+	--t-figure: 900 calc(var(--name) * 48 / 340) / calc(40 / 48) var(--display);
+	--t-contact: 900 calc(100cqw * 204 / 1344) / calc(190 / 204) var(--display);
+	--t-section: 900 clamp(56px, 6.7vw, 96px) / calc(88 / 96) var(--display);
+	--t-head: 900 48px/44px var(--display);
+	--t-title: 800 34px/34px var(--display);
+	--t-page: 800 26px/normal var(--display);
+	--t-statement: 500 34px/42px var(--sans);
+	--t-statement-medium: 500 26px/34px var(--sans);
+	--t-info: 500 20px/28px var(--sans);
+	--t-lead: 400 20px/30px var(--sans);
+	--t-text: 400 15px/23px var(--sans);
+	--t-role: 600 clamp(18px, 1.8vw, 26px) / calc(34 / 26) var(--mono);
+	--t-contact-mono: 600 clamp(15px, 1.4vw, 20px) / calc(28 / 20) var(--mono);
+	--t-ui: 400 13px/normal var(--mono);
+	--t-ui-strong: 600 13px/normal var(--mono);
+	--t-label: 400 11px/normal var(--mono);
+	--t-label-strong: 600 11px/normal var(--mono);
+	--t-m-name: 900 var(--name) / calc(88 / 102) var(--display);
+	--t-m-contact: 900 calc(100cqw * 92 / 350) / calc(83 / 92) var(--display);
+	--t-m-section: 900 56px/60px var(--display);
+	--t-m-head: 900 28px/28px var(--display);
+	--t-m-card: 800 28px/28px var(--display);
+	--t-m-page: 800 22px/normal var(--display);
+	--t-m-body: 500 18px/26px var(--sans);
+	--t-m-lead: 400 18px/28px var(--sans);
+	--t-m-role: 600 18px/26px var(--mono);
+	--t-m-contact-mono: 600 15px/22px var(--mono);
+	--t-m-log: 400 11px/18px var(--mono);
+	--track-label: 0.08em;
+	--track-display: -0.01em;
+	/* What makes the two giant lines end on the grid's edge */
+	--track-name: 0.0155em;
+	--track-contact: 0.0065em;
+	--track-statement: -0.015em;
+
+	color-scheme: light;
+}
+
+/* On screen only: paper prints light */
+@media screen {
+	[data-theme='dark'] {
+		--paper: #0c0c0c;
+		--paper-2: #181817;
+		--paper-3: #21211f;
+		--ink: #ecece7;
+		--muted: #9a9a93;
+		--line: #232321;
+		--red: #ff6a4c; --on-red: #0c0c0c;
+		--edge: #7c7c7a;
+		--tile-paper: var(--paper-2);
+		--backdrop: rgb(0 0 0 / 72%);
+		--cover-edge: transparent;
+		--tv-bezel: #161615; --tv-rim: #55554f; --tv-stand: #3a3a37;
+		--panel: #1f1f1d; --panel-edge: #3a3a37;
+		--log: #2a2a27;
+		--blue: #4a5bff; --blue-text: #7684ff; --soft-blue: 0.93;
+		--signal: #ff5a3c; --signal-text: #ff6a4c; --on-signal: #0c0c0c; --soft-signal: 0.8;
+		--lime-text: #c6ff2e;
+		color-scheme: dark;
+	}
+}
+
+/* The chosen accent. --focus is the keyboard ring, 3:1 on what is around it: a surface in the accent, in ink or in a
+   fixed colour sets its own */
+:root { --accent: var(--blue); --accent-text: var(--blue-text); --on-accent: var(--on-blue); --soft: var(--soft-blue); --focus: var(--accent); --log-accent: var(--log-blue); }
+[data-accent='red'] { --accent: var(--signal); --accent-text: var(--signal-text); --on-accent: var(--on-signal); --soft: var(--soft-signal); --log-accent: var(--log-signal); }
+[data-accent='lime'] { --accent: var(--lime); --accent-text: var(--lime-text); --on-accent: var(--on-lime); --soft: var(--soft-lime); --focus: var(--lime-text); --log-accent: var(--log-lime); }
+[data-accent='ink'] { --accent: var(--ink); --accent-text: var(--ink); --on-accent: var(--paper); --soft: 0.8; --log-accent: var(--on-panel); }
+
+[data-radius='2'] { --radius: 2px; }
+[data-radius='8'] { --radius: 8px; }
+[data-radius='16'] { --radius: 16px; }
+
+@media (max-width: 1023px) {
+	:root { --margin: 20px; --gutter: 16px; --cols: 4; --section-gap: 40px; --name: calc(100cqw * 112 / 350); --track-contact: -0.006em; }
+}
