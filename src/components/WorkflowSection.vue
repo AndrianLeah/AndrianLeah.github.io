@@ -177,11 +177,12 @@ function shortLog(log: readonly LogLine[]): readonly LogLine[] {
 	.wf__block, .wf__list .wf__tab.is-open { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
 
-/* Mobile · Light: 14/16 rows, the words of the open chapter right under its name */
+/* Mobile · Light: 14/16 rows, the words of the open chapter right under its name. The height is the row's own, with a
+   pixel to spare: Chrome on Linux and Android lifts the name's baseline by one, and the words would push the row */
 @media (max-width: 1023px) {
 	.wf { margin-top: var(--space-16); }
 	.wf__toc { grid-column: 1 / -1; }
-	.wf__tab, .wf__marked { gap: var(--space-12); padding: 14px 16px; }
+	.wf__tab, .wf__marked { gap: var(--space-12); min-height: 58px; padding: 14px 16px 13px; }
 	/* Only on its way: one row tall, with the rows passing inside it */
 	.wf__block { display: none; }
 	.is-turning .wf__block { display: block; bottom: auto; clip-path: none; overflow: clip; }
