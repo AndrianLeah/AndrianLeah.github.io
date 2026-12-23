@@ -68,6 +68,19 @@ const ink = (line: Element) => {
 		top: box.top + size * 0.184, height: size * 0.8,
 	}
 }
+test('letters keep their own width, which every measure on the grid counts on', async ({ page }) => {
+	await page.goto('/')
+	await page.evaluate(() => document.fonts.ready)
+	// A character of Geist Mono is 0.6 em: 6.6 px at 11, and 7 where Chrome on Linux rounds it. Buttons don't inherit by themselves
+	const widths = await page.evaluate(() => [document.querySelector('.hero')!, document.querySelector('.hero button')!].map((el) => {
+		const text = el.appendChild(document.createElement('span'))
+		text.style.cssText = "position: absolute; font: 400 11px 'Geist Mono'; letter-spacing: 0"
+		text.textContent = '0'.repeat(10)
+		return text.getBoundingClientRect().width
+	}))
+	for (const width of widths) expect(Math.abs(width - 66)).toBeLessThan(0.5)
+})
+
 for (const width of [320, 390, 768, 1023, 1024, 1280, 1440]) test(`big words stand on the grid at ${width} px`, async ({ page }) => {
 	await page.setViewportSize({ width, height: 900 })
 	const margin = width < 1024 ? 20 : 48

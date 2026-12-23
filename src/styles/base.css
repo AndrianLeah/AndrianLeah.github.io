@@ -16,11 +16,12 @@ body {
 	color: var(--ink);
 	font: 400 15px/1.55 var(--sans);
 	-webkit-font-smoothing: antialiased;
-	text-rendering: optimizeLegibility;
+	/* Letters as wide as they are drawn: Chrome on Linux rounds each to a whole pixel, and lines come out longer */
+	text-rendering: geometricPrecision;
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button { font: inherit; text-rendering: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 ::selection { background: var(--accent); color: var(--on-accent); }
