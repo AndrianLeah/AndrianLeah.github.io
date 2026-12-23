@@ -1,25 +1,45 @@
-# Builds the site and publishes it on GitHub Pages at every push to main, and once a day so the
-# stars and versions the page starts from (src/data/github.json) stay current.
+# Checks the site at every push to main and every pull request; from main, also publishes it on GitHub Pages. Once a day it is
+# checked, built and published again, so the stars and versions the page starts from (src/data/github.json) stay current.
+# Nothing is published unchecked: the daily run takes the tip of main, which may be a push whose checks failed.
+# GitHub turns the daily run off after 60 days without a push: Actions → Deploy → Enable workflow turns it back on.
 name: Deploy
 
 on:
   push:
     branches: [main]
+  pull_request:
   schedule:
     - cron: '37 4 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Runs on main wait for each other and are never cut short halfway through publishing
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: ${{ github.ref == 'refs/heads/main' && 'pages' || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
   build:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,9 +55,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

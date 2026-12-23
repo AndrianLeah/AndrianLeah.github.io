@@ -1,154 +1,199 @@
 <script setup lang="ts">
+// Tabs beside their panel on desktop; on phones an accordion, each chapter unfolding under its own row. Both are in the
+// page and the styles show one, so the layout never waits for the script; `phone` only turns the roles.
+// One block marks the open tab and slides to the next (States S12), and the panel turns with it (composables/chapters.ts);
+// from the keyboard they are there at once. The block is a second drawing of the rows, in its colours, cut to one of them:
+// so each word changes colour exactly where its edge passes. The panel holds every chapter, one over the other: it is as
+// tall as the longest, so what is below never moves, and only the open one is read, found or focused.
 import { computed, nextTick, ref } from 'vue'
-import { WORKFLOW } from '../data/content'
-import { useKeyPart } from '../composables/keys'
-import SectionHeader from './SectionHeader.vue'
+import { useAwake } from '../composables/awake'
+import { useChapters } from '../composables/chapters'
+import { useContent } from '../composables/content'
+import { isPlainKey, useKeyPart } from '../composables/keys'
+import { useMedia } from '../composables/media'
+import type { LogLine } from '../data/content'
+import { QUERY } from '../lib/media'
+import SectionBlock from './SectionBlock.vue'
+import ChapterRow from './workflow/ChapterRow.vue'
 
-const open = ref(2)
-const chapter = computed(() => WORKFLOW.chapters[open.value])
+const { workflow } = useContent()
+const { chapters } = workflow
+const last = chapters.length - 1
+
+const phone = useMedia(QUERY.phone)
+const part = ref<HTMLElement>()
 const tabs = ref<HTMLButtonElement[]>([])
-const count = WORKFLOW.chapters.length
+const pages = ref<HTMLElement[]>([])
+const block = ref<HTMLElement>()
+/** The page opens on "Agents build it", the chapter the workflow is about */
+const { open, under, select } = useChapters(chapters.length, chapters.findIndex(({ id }) => id === 'build'), { phone, rows: tabs, pages, block })
+/** While the block is on its way, no row is marked but by it */
+const turning = computed(() => under.value !== undefined)
+/** The cursor blinks while the chapters are used, then rests */
+const awake = useAwake(part, [open])
 
-function select(i: number, focus = false, preventScroll = false) {
-	open.value = (i + count) % count
-	if (focus) nextTick(() => tabs.value[open.value]?.focus({ preventScroll }))
+/** Opens a chapter from the keyboard, with focus on its tab */
+async function go(i: number, options?: FocusOptions) {
+	void select(i, false)
+	await nextTick()
+	tabs.value[open.value]?.focus(options)
 }
 
-/** The two log lines phones show: the first check that passed, then where it ends */
-function lastTwo(log: readonly (readonly string[])[]) {
-	const last = log[log.length - 1]
-	const ok = log.find((l) => l[1] === 'ok')
-	return ok && ok !== last ? [ok, last] : log.slice(-2)
+const STEPS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 }
+/** While focus is on the tabs, also the keys that would scroll the page */
+const TAB_STEPS: Record<string, number> = { ...STEPS, ArrowDown: 1, ArrowUp: -1 }
+
+function onKey(e: KeyboardEvent) {
+	if (!isPlainKey(e)) return
+	const onTab = tabs.value.some((tab) => tab === e.target)
+	const step = (onTab ? TAB_STEPS : STEPS)[e.key]
+	const to = step ? open.value + step : onTab && e.key === 'Home' ? 0 : onTab && e.key === 'End' ? last : null
+	if (to === null) return
+	e.preventDefault()
+	void go(to)
 }
 
 // While the chapters are the most on screen and focus is elsewhere, ← → turn them and bring focus onto the tabs
-const wf = ref<HTMLElement>()
 useKeyPart({
-	el: wf,
+	el: part,
 	take(e) {
-		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return false
-		select(open.value + (e.key === 'ArrowRight' ? 1 : -1), true, true)
+		const step = STEPS[e.key]
+		if (!step) return false
+		void go(open.value + step, { preventScroll: true })
 		return true
 	},
 })
 
-function key(e: KeyboardEvent) {
-	const moves: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
-	if (e.key in moves) { e.preventDefault(); select(open.value + moves[e.key], true) }
-	if (e.key === 'Home') { e.preventDefault(); select(0, true) }
-	if (e.key === 'End') { e.preventDefault(); select(count - 1, true) }
+/** The two log lines phones show: the first check that passed, then where it ends */
+function shortLog(log: readonly LogLine[]): readonly LogLine[] {
+	const end = log.at(-1)
+	const ok = log.find(([, tone]) => tone === 'ok')
+	return ok && end && ok !== end ? [ok, end] : log.slice(-2)
 }
 </script>
 
 <template>
-	<section id="workflow" class="wrap section">
-		<SectionHeader num="02" :title="WORKFLOW.title" :note="WORKFLOW.note" />
-		<div ref="wf" class="grid12 wf">
+	<SectionBlock id="workflow" :title="workflow.title" :note="workflow.note">
+		<div ref="part" class="grid12 wf" :class="{ 'is-awake': awake }" @keydown="onKey">
 			<div class="wf__toc">
-				<span class="label hide-m">{{ WORKFLOW.contents }}</span>
-				<div role="tablist" aria-orientation="vertical" :aria-label="WORKFLOW.tabsLabel" @keydown="key">
-					<template v-for="(c, i) in WORKFLOW.chapters" :key="c.title">
+				<span class="label hide-m">{{ workflow.contents }}</span>
+				<div class="wf__list" :class="{ 'is-turning': turning }" :style="{ '--at': open, '--of': chapters.length }" :role="phone ? undefined : 'tablist'" :aria-orientation="phone ? undefined : 'vertical'" :aria-label="phone ? undefined : workflow.tabsLabel">
+					<template v-for="(c, i) in chapters" :key="c.id">
 						<button
-							ref="tabs"
-							:id="`wf-tab-${i}`" type="button" role="tab" class="wf__tab"
-							:aria-selected="open === i" :aria-controls="`wf-panel`" :tabindex="open === i ? 0 : -1"
+							:id="`wf-tab-${c.id}`" ref="tabs" type="button" class="ruled wf__tab" :class="{ 'is-open': open === i }"
+							v-bind="phone ? { 'aria-expanded': open === i, 'aria-controls': `wf-fold-${c.id}` } : { role: 'tab', 'aria-selected': open === i, 'aria-controls': 'wf-panel', tabindex: open === i ? 0 : -1 }"
 							@click="select(i)"
 						>
-							<span class="wf__ch">{{ WORKFLOW.ch }} {{ i + 1 }}</span>
-							<span class="wf__name">{{ c.title }}</span>
-							<span class="wf__dots" aria-hidden="true" />
-							<span class="wf__page">{{ String(i + 1).padStart(2, '0') }}</span>
+							<ChapterRow :title="c.title" :number="i + 1" :marked="open === i && !turning" />
 						</button>
-						<!-- Phones: the open chapter unfolds under its row, short text and the log's last two lines -->
-						<div v-if="open === i" class="wf__inline only-m" role="tabpanel" :aria-labelledby="`wf-tab-${i}`">
+						<!-- Phones: the open chapter unfolds under its row, short text and the log's last two lines; the one before it
+						     stays until the rows have closed over it -->
+						<div v-if="open === i || under === i" :id="`wf-fold-${c.id}`" class="wf__fold only-m" :class="{ 'is-closing': under === i }" :inert="under === i">
 							<p>{{ c.short || c.text }}</p>
-							<pre class="wf__inline-log"><span v-for="(l, k) in lastTwo(c.log)" :key="k" :class="`log--${l[1]}`">{{ l[0] }}<template v-if="k === 1"> <i class="caret">▌</i></template>
+							<pre class="wf__fold-log"><span v-for="([line, tone], k) in shortLog(c.log)" :key="k" :class="`log--${tone}`">{{ line }}<template v-if="k === 1"> <i class="caret">▌</i></template>
 </span></pre>
 						</div>
 					</template>
+					<div ref="block" class="wf__block no-print" aria-hidden="true">
+						<div v-for="(c, i) in chapters" :key="c.id" class="wf__marked" :class="{ 'is-open': open === i }"><ChapterRow :title="c.title" :number="i + 1" marked /></div>
+					</div>
 				</div>
-				<p class="margin-note wf__margin">{{ WORKFLOW.margin }}</p>
+				<p class="margin-note wf__margin">{{ workflow.margin }}</p>
 			</div>
 
-			<article id="wf-panel" class="wf__panel hide-m" role="tabpanel" :aria-labelledby="`wf-tab-${open}`">
+			<div id="wf-panel" class="wf__panel hide-m" role="tabpanel" :aria-labelledby="`wf-tab-${chapters[open]!.id}`">
 				<header class="wf__panel-head">
-					<span>{{ WORKFLOW.chapter }} {{ open + 1 }}</span>
+					<span>{{ workflow.chapter }} {{ open + 1 }}</span>
+					<!-- aria-disabled, not disabled: the button keeps focus when it reaches the end -->
 					<span class="wf__nav">
-						<button type="button" :disabled="open === 0" @click="select(open - 1)">← {{ open }}</button>
-						<button type="button" :disabled="open === count - 1" @click="select(open + 1)">{{ open + 2 }} →</button>
+						<button type="button" :aria-disabled="open === 0" @click="open > 0 && select(open - 1)">{{ open > 0 ? `← ${open}` : '←' }}<span class="sr-only">{{ ` ${chapters[open - 1]?.title ?? ''}` }}</span></button>
+						<button type="button" :aria-disabled="open === last" @click="open < last && select(open + 1)">{{ open < last ? `${open + 2} →` : '→' }}<span class="sr-only">{{ ` ${chapters[open + 1]?.title ?? ''}` }}</span></button>
 					</span>
 				</header>
-				<Transition name="chapter" mode="out-in">
-					<div :key="open" class="wf__content">
-						<h3 class="display wf__heading">{{ chapter.heading }}</h3>
-						<p class="wf__text">{{ chapter.text }}</p>
-						<pre class="wf__log"><span v-for="(l, i) in chapter.log" :key="i" :class="`log--${l[1]}`" :style="{ '--d': `${i * 90}ms` }">{{ l[0] }}<template v-if="i === chapter.log.length - 1"><i class="caret">▌</i></template>
+				<div class="wf__pages">
+					<div v-for="(c, i) in chapters" :key="c.id" ref="pages" class="wf__page" :class="{ 'is-open': open === i, 'is-under': under === i }" :inert="open !== i">
+						<div class="wf__words">
+							<h3 class="display wf__heading">{{ c.heading }}</h3>
+							<p class="wf__text">{{ c.text }}</p>
+						</div>
+						<pre class="wf__log"><span v-for="([line, tone], k) in c.log" :key="k" :class="`log--${tone}`">{{ line }}<template v-if="k === c.log.length - 1"><i class="caret">▌</i></template>
 </span></pre>
 					</div>
-				</Transition>
-				<p class="wf__foot">{{ WORKFLOW.footnote }}</p>
-			</article>
+				</div>
+				<p class="wf__foot">{{ workflow.footnote }}</p>
+			</div>
 		</div>
-	</section>
+	</SectionBlock>
 </template>
 
 <style scoped>
-.section { padding-top: var(--section-gap); }
 .wf { margin-top: var(--space-32); row-gap: var(--space-24); align-items: start; }
 .wf__toc { grid-column: 1 / 7; position: relative; }
 .wf__toc > .label { display: block; }
-/* Chapter row component: 18/12 padding, baseline-aligned, a dotted leader in text */
-.wf__tab {
-	width: 100%; display: flex; align-items: baseline; gap: var(--space-16); padding: 18px 12px; text-align: left;
-	border-bottom: 1px solid var(--hair); border-radius: var(--radius);
+/* Chapter row component: 18/12 padding, baseline-aligned */
+.wf__list { position: relative; }
+.wf__tab, .wf__marked { width: 100%; display: flex; align-items: baseline; gap: var(--space-16); padding: 18px 12px; text-align: left; border-radius: var(--radius); }
+.wf__marked { border-bottom: 1px solid transparent; }
+/* The open row takes the block's colours once it has landed: its edges fall on whole pixels, a cut's may not */
+.wf__list:not(.is-turning) .wf__tab.is-open { background: var(--accent); color: var(--on-accent); }
+.wf__list:not(.is-turning) .wf__tab.is-open::after { display: none; }
+/* The rows are all as tall as each other, so the cut moves by rows. The script moves it, and the panel with it, on the
+   spring it finds here */
+.wf__block {
+	--row: calc(100% / var(--of));
+	position: absolute; inset: 0; background: var(--accent); color: var(--on-accent); pointer-events: none;
+	clip-path: inset(calc(var(--at) * var(--row) + 0.5px) 0 calc((var(--of) - 1 - var(--at)) * var(--row) + 0.5px) round var(--radius));
+	transition-timing-function: var(--spring);
 }
-.wf__tab:hover .wf__name { text-decoration: underline; text-underline-offset: 5px; }
-.wf__tab[aria-selected='true'] { background: var(--accent); color: var(--on-accent); border-bottom-color: transparent; }
-.wf__ch { font: var(--t-label); letter-spacing: var(--track-label); color: var(--muted); flex: none; }
-.wf__tab[aria-selected='true'] .wf__ch { color: inherit; opacity: 0.8; }
-.wf__name { font: var(--t-info); flex: none; }
-/* Leader dots in Geist Mono, longer than any row and aligned right: the box clips them on the left, so they
-   always run up to the page number and line up from row to row (the Chapter row's Leader frame in the mockup) */
-.wf__dots { flex: 1; min-width: 0; display: flex; justify-content: flex-end; overflow: hidden; white-space: nowrap; font: var(--t-ui); opacity: 0.33; }
-.wf__dots::before { flex: none; content: '· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·'; }
-.wf__tab[aria-selected='true'] .wf__dots { opacity: 0.47; }
-.wf__page { font: var(--t-page); flex: none; margin-left: auto; }
+@media (hover: hover) { .wf__tab:hover :deep(.row__name), .wf__tab.is-open:hover ~ .wf__block :deep(.row__name) { text-decoration: underline; text-underline-offset: 5px; } }
 .wf__margin { position: absolute; left: 0; top: calc(100% + 16px); width: 300px; }
 
-.wf__panel { grid-column: 7 / -1; padding: 28px; display: flex; flex-direction: column; gap: 18px; background: var(--panel); color: #ececE7; border-radius: var(--radius); min-height: 100%; --focus: #ececE7; }
-:root[data-theme='dark'] .wf__panel { outline: 1px solid var(--line); }
+.wf__panel { grid-column: 7 / -1; padding: 28px; display: flex; flex-direction: column; gap: 18px; background: var(--panel); color: var(--on-panel); border-radius: var(--radius); min-height: 100%; outline: 1px solid var(--panel-edge); outline-offset: -1px; --focus: var(--on-panel); }
 .wf__panel-head { display: flex; justify-content: space-between; font: var(--t-label); letter-spacing: var(--track-label); opacity: 0.6; }
 .wf__nav { display: flex; gap: 3ch; }
 .wf__nav button { font: inherit; letter-spacing: inherit; }
-.wf__nav button:disabled { opacity: 0.35; cursor: default; }
-.wf__content { display: flex; flex-direction: column; gap: 18px; }
-.wf__heading { font: var(--t-chapter); }
+.wf__nav button[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+/* Every chapter in the same place, words over words and terminal over terminal, each row as tall as the longest one's */
+.wf__pages { display: grid; grid-template: auto 1fr / minmax(0, 1fr); row-gap: 18px; }
+.wf__page { grid-area: 1 / 1 / 3 / 2; display: grid; grid-template-rows: auto 1fr; grid-template-rows: subgrid; background: var(--panel); visibility: hidden; }
+.wf__page.is-under { visibility: visible; }
+.wf__page.is-open { visibility: visible; z-index: 1; }
+.wf__words { display: flex; flex-direction: column; gap: 18px; }
+.wf__heading { font: var(--t-head); }
 .wf__text { font: var(--t-text); opacity: 0.85; }
-.wf__log { margin: 0; padding: var(--space-16); display: flex; flex-direction: column; gap: 6px; background: #161616; border: 1px solid #ffffff22; font: var(--t-ui); white-space: pre-wrap; }
-.wf__log span { opacity: 0; animation: line 240ms ease-out forwards; animation-delay: var(--d); }
-.log--cmd { color: #fff; }
-.log--dim { color: #ffffff99; }
-.log--ok { color: #7cff9b; }
-.log--accent { color: #8c97ff; }
-.caret { font-style: normal; animation: blink 1s steps(1) infinite; }
+.wf__log { margin: 0; padding: var(--space-16); display: flex; flex-direction: column; gap: 6px; background: var(--log); border: 1px solid var(--log-line); font: var(--t-ui); white-space: pre-wrap; }
+.log--cmd { color: var(--log-cmd); }
+.log--dim { color: var(--log-dim); }
+.log--ok { color: var(--log-ok); }
+.log--accent { color: var(--log-accent); }
+.caret { font-style: normal; }
+.is-awake :is(.wf__page.is-open, .wf__fold) .caret { animation: blink 1s steps(1) infinite; }
 .wf__foot { font: var(--t-label); letter-spacing: var(--track-label); opacity: 0.53; margin-top: auto; }
 
-@keyframes line { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes blink { 50% { opacity: 0; } }
-.chapter-enter-active, .chapter-leave-active { transition: opacity 160ms, transform 160ms; }
-.chapter-enter-from { opacity: 0; transform: translateY(6px); }
-.chapter-leave-to { opacity: 0; }
 
-/* Mobile · Light: 14/8 rows, Mobile/Body 17 and Page 22; the open chapter's panel sits right under it */
+/* Windows' contrast themes drop fills: the open chapter keeps one, in the theme's own colours */
+@media (forced-colors: active) {
+	.wf__block, .wf__list .wf__tab.is-open { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+
+/* Mobile · Light: 14/16 rows, the words of the open chapter right under its name */
 @media (max-width: 1023px) {
 	.wf { margin-top: var(--space-16); }
 	.wf__toc { grid-column: 1 / -1; }
-	.wf__tab { gap: var(--space-12); padding: 14px 8px; }
-	.wf__name { font: var(--t-m-body); flex: 1; }
-	.wf__page { font: var(--t-m-page); }
-	.wf__ch, .wf__dots, .wf__margin { display: none; }
-	.wf__inline { display: flex; flex-direction: column; gap: 10px; padding: var(--space-16); background: var(--panel); color: #ececE7; }
-	.wf__inline p { font: var(--t-text); opacity: 0.85; }
-	.wf__inline-log { margin: 0; display: flex; flex-direction: column; font: var(--t-m-log); white-space: pre; overflow-x: auto; }
+	.wf__tab, .wf__marked { gap: var(--space-12); padding: 14px 16px; }
+	/* Only on its way: one row tall, with the rows passing inside it */
+	.wf__block { display: none; }
+	.is-turning .wf__block { display: block; bottom: auto; clip-path: none; overflow: clip; }
+	/* The open row and its words are one shape: the radius rounds it outside, not between the two */
+	.wf__tab.is-open, .is-turning .wf__block { border-radius: var(--radius) var(--radius) 0 0; }
+	.wf__marked { position: absolute; top: 0; }
+	.wf__marked.is-open { position: relative; }
+	.wf__margin { display: none; }
+	.wf__fold { display: flex; flex-direction: column; gap: 10px; padding: var(--space-16); background: var(--panel); color: var(--on-panel); border-radius: 0 0 var(--radius) var(--radius); }
+	/* Out of the way of the new layout, up from the row that closes over it */
+	.wf__fold.is-closing { position: absolute; left: 0; right: 0; translate: 0 -100%; }
+	.wf__fold p { font: var(--t-text); opacity: 0.85; }
+	.wf__fold-log { margin: 0; display: flex; flex-direction: column; font: var(--t-m-log); white-space: pre; overflow-x: auto; }
 }
 </style>

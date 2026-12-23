@@ -1,0 +1,11 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"allowJs": true,
+		"allowImportingTsExtensions": true,
+		"checkJs": true,
+		"types": ["vite/client", "node"]
+	},
+	"include": ["src/entry-server.ts", "src/env.d.ts", "build/**/*.ts", "scripts/**/*.mjs", "tests/**/*.ts", "*.config.ts", "*.config.js"],
+	"exclude": []
+}

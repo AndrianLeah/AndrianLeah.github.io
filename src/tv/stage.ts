@@ -3,9 +3,9 @@
 // turning; on a new focus the colour springs to the app's, the shape becomes the app's and bounces, its glyph pops in,
 // its name slides in and the dock's pill rolls to it. Measures are the launcher's, on its 1920 × 1080 screen; the
 // colours are the mockup's for each app, sprung from one to the other in OKLab as the launcher's Hue does.
+import { DOCK as TILES, type DockId as StageApp } from './layout'
 import { CHIP, GLYPHS, SHAPES, TEXT, type Glyph, type Words } from './stage-art'
 
-export type StageApp = 'xtra' | 'pack'
 type DockItem = StageApp | 'plus'
 
 const N = 256
@@ -20,8 +20,8 @@ const K = 1920 / 864
 /** An outline as a path, through the middle of each pair of points, so that no straight side shows */
 function outline(radii: Float32Array, size: number, x: number, y: number, turn = 0) {
 	const c = Math.cos(turn) * size, s = Math.sin(turn) * size
-	const px = (i: number) => x + radii[i] * (COS[i] * c - SIN[i] * s)
-	const py = (i: number) => y + radii[i] * (COS[i] * s + SIN[i] * c)
+	const px = (i: number) => x + radii[i]! * (COS[i]! * c - SIN[i]! * s)
+	const py = (i: number) => y + radii[i]! * (COS[i]! * s + SIN[i]! * c)
 	let path = `M${((px(N - 1) + px(0)) / 2).toFixed(1)} ${((py(N - 1) + py(0)) / 2).toFixed(1)}`
 	for (let i = 0; i < N; i++) {
 		const next = (i + 1) % N
@@ -63,8 +63,8 @@ class Blob {
 	step(seconds: number) {
 		this.turn += this.pace * seconds
 		for (let i = 0; i < N; i++) {
-			this.speed[i] += ((this.target[i] - this.radii[i]) * 120 - this.speed[i] * 12) * seconds
-			this.radii[i] += this.speed[i] * seconds
+			this.speed[i]! += ((this.target[i]! - this.radii[i]!) * 120 - this.speed[i]! * 12) * seconds
+			this.radii[i]! += this.speed[i]! * seconds
 		}
 	}
 	settle() {
@@ -82,28 +82,30 @@ const PALETTE: Record<StageApp, Record<Tone, string>> = {
 const TONES = Object.keys(PALETTE.xtra) as Tone[]
 const TOOL = '#141416', TOOL_GLYPH = '#D9D9E0', PILL = '#EEEEF2'
 
+/** Red, green, blue; or OKLab's L, a, b */
+type Triple = [number, number, number]
 const linear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
 const gamma = (x: number) => Math.round(255 * Math.min(1, Math.max(0, x <= 0.0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - 0.055)))
-const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Triple
 const hex = (c: number[]) => `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`
-function lab(color: string) {
-	const [r, g, b] = rgb(color).map((v) => linear(v / 255))
+function lab(color: string): Triple {
+	const [r, g, b] = rgb(color).map((v) => linear(v / 255)) as Triple
 	const l = Math.cbrt(0.4122215 * r + 0.5363325 * g + 0.051446 * b)
 	const m = Math.cbrt(0.2119035 * r + 0.6806995 * g + 0.107397 * b)
 	const s = Math.cbrt(0.0883025 * r + 0.2817188 * g + 0.6299787 * b)
 	return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779985 * l - 2.4285922 * m + 0.4505937 * s, 0.025904 * l + 0.7827718 * m - 0.8086758 * s]
 }
-function fromLab([L, a, b]: number[]) {
+function fromLab([L, a, b]: Triple) {
 	const l = (L + 0.3963378 * a + 0.2158038 * b) ** 3
 	const m = (L - 0.1055613 * a - 0.0638542 * b) ** 3
 	const s = (L - 0.0894842 * a - 1.2914855 * b) ** 3
 	return hex([4.0767417 * l - 3.3077116 * m + 0.2309699 * s, -1.268438 * l + 2.6097574 * m - 0.3413194 * s, -0.0041961 * l - 0.7034186 * m + 1.7076147 * s].map(gamma))
 }
-const LAB = Object.fromEntries((Object.keys(PALETTE) as StageApp[]).map((app) => [app, Object.fromEntries(Object.entries(PALETTE[app]).map(([k, v]) => [k, lab(v)]))])) as Record<StageApp, Record<Tone, number[]>>
+const LAB = Object.fromEntries((Object.keys(PALETTE) as StageApp[]).map((app) => [app, Object.fromEntries(Object.entries(PALETTE[app]).map(([k, v]) => [k, lab(v)]))])) as Record<StageApp, Record<Tone, Triple>>
 /** The way from [from] to [to], both #rrggbb, through sRGB, as the landing's colour-mix */
 const blend = (from: string, to: string, t: number) => {
 	const a = rgb(from), b = rgb(to), k = Math.min(1, Math.max(0, t))
-	return hex(a.map((v, i) => Math.round(v + (b[i] - v) * k)))
+	return hex(a.map((v, i) => Math.round(v + (b[i]! - v) * k)))
 }
 
 const NS = 'http://www.w3.org/2000/svg'
@@ -124,7 +126,7 @@ type Dock = Record<DockItem, { open: Spring; blob: Blob; plate: SVGPathElement; 
 export class Stage {
 	private hue = new Spring(1, 60)
 	/** Each tone where it set off from, in OKLab: the colour on screen when the focus last moved */
-	private start: Record<Tone, number[]>
+	private start: Record<Tone, Triple>
 	private blob: Blob
 	private grown = new Spring(1, 150, 0.5)
 	private icons: Record<StageApp, Spring>
@@ -177,7 +179,7 @@ export class Stage {
 		if (to === this.at) return
 		const last = this.at
 		// The colour sets off from where it is now, as the launcher's Hue does
-		this.start = Object.fromEntries(TONES.map((name) => [name, this.lab(name)])) as Record<Tone, number[]>
+		this.start = Object.fromEntries(TONES.map((name) => [name, this.lab(name)])) as Record<Tone, Triple>
 		this.at = to
 		Object.assign(this.hue, { at: 0, to: 1, speed: 0 })
 		this.blob.target = SHAPE[to]
@@ -208,7 +210,7 @@ export class Stage {
 
 	private lab(name: Tone) {
 		const t = Math.min(1, Math.max(0, this.hue.at)), a = this.start[name], b = LAB[this.at][name]
-		return a.map((v, i) => v + (b[i] - v) * t)
+		return a.map((v, i) => v + (b[i]! - v) * t) as Triple
 	}
 
 	private tone(name: Tone) {
@@ -240,18 +242,20 @@ export class Stage {
 		this.chip.setAttribute('width', String(CHIP[this.at]))
 		this.chip.setAttribute('fill', tone('chip'))
 		this.used[this.at].setAttribute('fill', tone('sub'))
-		let x = 96
+		const { size, top, grow, gap } = TILES
+		const r = size / 2, middle = top + r
+		let x = TILES.left
 		for (const item of DOCK) {
 			const { open, blob, plate, mark } = this.dock[item]
 			const p = Math.min(1, Math.max(0, open.at))
-			const width = 132 + 100 * open.at
+			const width = size + grow * open.at
 			plate.setAttribute('d', p > 0.12
-				? `M${(x + 66).toFixed(2)} 852h${(width - 132).toFixed(2)}a66 66 0 0 1 0 132h${(132 - width).toFixed(2)}a66 66 0 0 1 0-132z`
-				: outline(blob.radii, 66, x + width / 2, 918))
+				? `M${(x + r).toFixed(2)} ${top}h${(width - size).toFixed(2)}a${r} ${r} 0 0 1 0 ${size}h${(size - width).toFixed(2)}a${r} ${r} 0 0 1 0-${size}z`
+				: outline(blob.radii, r, x + width / 2, middle))
 			plate.setAttribute('fill', blend(tone('chip'), PILL, p))
-			mark.setAttribute('transform', place(GLYPHS[item], x + width / 2, 918, 56 + 12 * p))
+			mark.setAttribute('transform', place(GLYPHS[item], x + width / 2, middle, 56 + 12 * p))
 			mark.setAttribute('fill', blend(tone('sub'), tone('glyph'), p))
-			x += width + 16
+			x += width + gap
 		}
 	}
 }

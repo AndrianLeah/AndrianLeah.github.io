@@ -1,5 +1,9 @@
 node_modules/
 dist/
+.prerender/
+coverage/
+test-results/
+playwright-report/
 *.png
 design/previews/
 .claude/

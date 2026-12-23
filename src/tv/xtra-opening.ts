@@ -8,14 +8,15 @@ export const LEAVE_MS = 900
 // The lights' pictures reach 320 units past every edge of the 1920 × 1080 screen, and each beam comes from one point
 // there (design/opening/light.py)
 const W = 1920, H = 1080, PAD = 320
-const STEEP_SOURCE = [146, -197]
-const FLAT_SOURCE = [2111, -317]
+type Point = [number, number]
+const STEEP_SOURCE: Point = [146, -197]
+const FLAT_SOURCE: Point = [2111, -317]
 /** How far each beam has swung aside when it is gone, in degrees */
 const STEEP_SWING = 48
 const FLAT_SWING = -44
 
 /** Where a light's picture sits on the screen, and the point it turns around, in its own box */
-const box = (source?: number[]) => ({
+const box = (source?: Point) => ({
 	left: `${(-PAD / W) * 100}%`,
 	top: `${(-PAD / H) * 100}%`,
 	width: `${((W + 2 * PAD) / W) * 100}%`,
