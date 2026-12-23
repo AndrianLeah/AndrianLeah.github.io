@@ -87,7 +87,9 @@ test("a phone's chapter rows are 58 px, also where the browser lifts a name's ba
 	await page.evaluate(() => document.fonts.ready)
 	const heights = () => page.locator('.wf__tab').evaluateAll((all) => all.map((el) => el.getBoundingClientRect().height))
 	await expect.poll(heights).toEqual(Array(5).fill(58))
-	// As Chrome does on Linux and Android with letters at their own width: a pixel less above the baseline, one more under it
+	// Chrome lifts it on Linux and Android, with letters at their own width: a pixel less above the baseline, one more under
+	// it. So on Linux the check above is the test; elsewhere the lift is added here
+	if (process.platform === 'linux') return
 	await page.addStyleTag({ content: '.row__name { margin: -1px 0 1px !important }' })
 	await expect(page.locator('.row__name').first()).toHaveCSS('margin-bottom', '1px')
 	expect(await heights()).toEqual(Array(5).fill(58))
