@@ -38,7 +38,7 @@ export interface BookSource {
 export const BOOKS: Record<BookId & RepoId, BookSource> = {
 	'one-ai-memory': { title: ['One AI', 'Memory'], colour: '#6875E8', ink: false, art: squirrel, artBox: { x: 50, y: 108, size: 253 }, main: 'site' },
 	'craft-mcp-hub': { title: ['Craft', 'MCP Hub'], colour: '#1BA572', ink: false, art: octopus, artBox: { x: 30, y: 106, size: 252 }, main: 'site' },
-	'ai-remove-lightcraft': { title: ['AI', 'Remove'], colour: '#F5C518', ink: true, art: raccoon, artBox: { x: 37, y: 136, size: 230 }, main: 'releases' },
+	'ai-remove-lightcraft': { title: ['AI', 'Remove'], colour: '#F5C518', ink: true, art: raccoon, artBox: { x: 37, y: 136, size: 230 }, main: 'site' },
 	'ai-account-manager': { title: ['AI Account', 'Manager'], colour: '#F95761', ink: false, art: hermitCrab, artBox: { x: 13, y: 132, size: 278 }, main: 'releases' },
 }
 
