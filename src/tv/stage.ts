@@ -3,17 +3,19 @@
 // turning; on a new focus the colour springs to the app's, the shape becomes the app's and bounces, its glyph pops in,
 // its name slides in and the dock's pill rolls to it. Measures are the launcher's, on its 1920 × 1080 screen; the
 // colours are the mockup's for each app, sprung from one to the other in OKLab as the launcher's Hue does.
-import { DOCK as TILES, type DockId as StageApp } from './layout'
+import { DOCK as TILES, DOCK_APPS as APPS, type DockId as StageApp } from './layout'
 import { CHIP, GLYPHS, SHAPES, TEXT, type Glyph, type Words } from './stage-art'
 
 type DockItem = StageApp | 'plus'
 
 const N = 256
 const decode = (hex: string) => Float32Array.from(hex.match(/.{3}/g)!, (h) => parseInt(h, 16) / 4000)
-const SHAPE: Record<DockItem, Float32Array> = { xtra: decode(SHAPES.puffy), pack: decode(SHAPES.cookie4), plus: decode(SHAPES.cookie9) }
+const SHAPE: Record<DockItem, Float32Array> = { xtra: decode(SHAPES.puffy), pack: decode(SHAPES.cookie4), cathode: decode(SHAPES.cookie12), plus: decode(SHAPES.cookie9) }
 const COS = Float32Array.from({ length: N }, (_, i) => Math.cos((i / N) * 2 * Math.PI))
 const SIN = Float32Array.from({ length: N }, (_, i) => Math.sin((i / N) * 2 * Math.PI))
-const DOCK: DockItem[] = ['xtra', 'pack', 'plus']
+const DOCK: DockItem[] = [...APPS, 'plus']
+/** One of each app's own, by app */
+const each = <T>(make: (app: StageApp) => T) => Object.fromEntries(APPS.map((app) => [app, make(app)])) as Record<StageApp, T>
 /** The mockup's 864 × 486 screen, where the words were outlined, to the launcher's 1920 × 1080 */
 const K = 1920 / 864
 
@@ -78,6 +80,7 @@ type Tone = 'bg' | 'back' | 'front' | 'glyph' | 'text' | 'sub' | 'chip'
 const PALETTE: Record<StageApp, Record<Tone, string>> = {
 	xtra: { bg: '#12002E', back: '#22005A', front: '#CFB6FF', glyph: '#1C0049', text: '#F3EBFF', sub: '#E2D3FF', chip: '#3A1490' },
 	pack: { bg: '#1E1300', back: '#382400', front: '#FFC56B', glyph: '#261800', text: '#FFF3E2', sub: '#FFE3BC', chip: '#573A00' },
+	cathode: { bg: '#250103', back: '#3D050A', front: '#FF9997', glyph: '#330003', text: '#FFE6E4', sub: '#FFD9D6', chip: '#621C1E' },
 }
 const TONES = Object.keys(PALETTE.xtra) as Tone[]
 const TOOL = '#141416', TOOL_GLYPH = '#D9D9E0', PILL = '#EEEEF2'
@@ -101,7 +104,7 @@ function fromLab([L, a, b]: Triple) {
 	const s = (L - 0.0894842 * a - 1.2914855 * b) ** 3
 	return hex([4.0767417 * l - 3.3077116 * m + 0.2309699 * s, -1.268438 * l + 2.6097574 * m - 0.3413194 * s, -0.0041961 * l - 0.7034186 * m + 1.7076147 * s].map(gamma))
 }
-const LAB = Object.fromEntries((Object.keys(PALETTE) as StageApp[]).map((app) => [app, Object.fromEntries(Object.entries(PALETTE[app]).map(([k, v]) => [k, lab(v)]))])) as Record<StageApp, Record<Tone, Triple>>
+const LAB = each((app) => Object.fromEntries(TONES.map((name) => [name, lab(PALETTE[app][name])])) as Record<Tone, Triple>)
 /** The way from [from] to [to], both #rrggbb, through sRGB, as the landing's colour-mix */
 const blend = (from: string, to: string, t: number) => {
 	const a = rgb(from), b = rgb(to), k = Math.min(1, Math.max(0, t))
@@ -146,25 +149,25 @@ export class Stage {
 	constructor(svg: SVGSVGElement, public at: StageApp) {
 		this.start = LAB[at]
 		this.blob = new Blob(SHAPE[at], 0.07)
-		this.icons = { xtra: new Spring(at === 'xtra' ? 1 : 0, 260, 0.55), pack: new Spring(at === 'pack' ? 1 : 0, 260, 0.55) }
+		this.icons = each((app) => new Spring(app === at ? 1 : 0, 260, 0.55))
 		svg.replaceChildren()
 		this.ground = el('rect', { width: 1920, height: 1080 }, svg)
 		this.back = el('path', {}, svg)
 		this.front = el('path', {}, svg)
-		this.marks = { xtra: el('path', { d: GLYPHS.xtra.d }, svg), pack: el('path', { d: GLYPHS.pack.d }, svg) }
+		this.marks = each((app) => el('path', { d: GLYPHS[app].d }, svg))
 		this.time = words(TEXT.time, svg)
 		this.date = words(TEXT.date, svg)
 		el('rect', { x: 1670, y: 84, width: 74, height: 74, rx: 26, fill: TOOL }, svg)
 		el('rect', { x: 1750, y: 84, width: 74, height: 74, rx: 26, fill: TOOL }, svg)
 		el('path', { d: GLYPHS.apps.d, fill: TOOL_GLYPH, transform: place(GLYPHS.apps, 1707, 121, 30) }, svg)
 		el('path', { d: GLYPHS.settings.d, fill: TOOL_GLYPH, transform: place(GLYPHS.settings, 1787, 121, 30) }, svg)
-		this.names = {
-			xtra: el('g', {}, svg),
-			pack: el('g', {}, svg),
-		}
-		for (const app of ['xtra', 'pack'] as StageApp[]) TEXT.name[app].forEach((line) => words(line, this.names[app]))
+		this.names = each((app) => {
+			const name = el<SVGGElement>('g', {}, svg)
+			TEXT.name[app].forEach((line) => words(line, name))
+			return name
+		})
 		this.chip = el('rect', { x: 116, y: 722, height: 60, rx: 30 }, svg)
-		this.used = { xtra: words(TEXT.used.xtra, svg), pack: words(TEXT.used.pack, svg) }
+		this.used = each((app) => words(TEXT.used[app], svg))
 		this.dock = Object.fromEntries(DOCK.map((item) => [item, {
 			open: new Spring(item === at ? 1 : 0),
 			blob: new Blob(SHAPE[item]),
@@ -184,7 +187,7 @@ export class Stage {
 		Object.assign(this.hue, { at: 0, to: 1, speed: 0 })
 		this.blob.target = SHAPE[to]
 		Object.assign(this.grown, { at: 0.92, speed: 1.5 })
-		for (const app of ['xtra', 'pack'] as StageApp[]) {
+		for (const app of APPS) {
 			this.icons[app].to = app === to ? 1 : 0
 			if (app !== to) this.icons[app].settle()
 		}
@@ -225,7 +228,7 @@ export class Stage {
 		this.back.setAttribute('fill', tone('back'))
 		this.front.setAttribute('d', outline(this.blob.radii, 440 * grown, 1400, 430, this.blob.turn))
 		this.front.setAttribute('fill', tone('front'))
-		for (const app of ['xtra', 'pack'] as StageApp[]) {
+		for (const app of APPS) {
 			const size = this.icons[app].at
 			this.marks[app].setAttribute('display', size > 0.005 ? 'inline' : 'none')
 			this.marks[app].setAttribute('transform', place(GLYPHS[app], 1400, 430, Math.max(0.01, 390 * size)))

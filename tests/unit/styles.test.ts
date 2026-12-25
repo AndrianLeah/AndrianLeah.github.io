@@ -40,8 +40,8 @@ describe('tokens', () => {
 		for (const [name, px] of spaces) expect(px).toBe(name)
 		expect(createContent('en').work.visual.scale).toEqual(spaces.map(([, px]) => px).filter((px) => px <= 40))
 	})
-	/** A colour that stays where it is used: the covers' titles are white print */
-	const own: Record<string, string[]> = { 'src/components/guides/BookCover.vue': ['#fff'] }
+	/** A colour that stays where it is used: the covers' titles are white print, Cathode's light is the app's own */
+	const own: Record<string, string[]> = { 'src/components/guides/BookCover.vue': ['#fff'], 'src/components/tv/CathodeScreen.vue': ['#fff8ed'] }
 	it('hold every colour of the page', () => {
 		// Not the page's palette: black behind a screen, white paper in print, light and shade on the covers
 		const allowed = /^(#000|rgba?\((0,\s*0,\s*0|0 0 0|255,\s*255,\s*255|255 255 255).*)$/

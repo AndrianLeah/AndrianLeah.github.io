@@ -20,7 +20,7 @@ const notes = computed(() => [
 	{ id: 'launcher', text: app('launcher')?.number, on: false, box: LAUNCHER_NOTE },
 	...DOCK_APPS.map((id) => {
 		const on = props.tv.focus === id
-		return { id, text: `${app(id)?.number}${on ? ` · ${t.open}` : ''}`, on, box: dockNote(id, on) }
+		return { id, text: `${app(id)?.number}${on ? ` · ${t.open}` : ''}`, on, box: dockNote(id, props.tv.focus) }
 	}),
 ])
 

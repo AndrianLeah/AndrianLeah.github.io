@@ -332,4 +332,7 @@ test('the TV\'s shapes rest once nobody uses it, and turn again', async ({ page 
 	await page.keyboard.press('Escape')
 	await expect(screen).toHaveClass(/is-home/)
 	await expect(screen.locator('.app')).toHaveCount(0)
+	// The pack, which has no opening of its own, grows out of its tile
+	await screen.getByRole('button', { name: 'Open Lanternfish Icon Pack' }).click()
+	expect(await screen.locator('.pack').evaluate((el) => parseFloat(getComputedStyle(el).transformOrigin) / el.clientWidth)).toBeCloseTo((392 + 232 / 2) / 1920, 3)
 })

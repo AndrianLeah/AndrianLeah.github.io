@@ -237,6 +237,7 @@ const en = {
 			launcher: { text: 'The home itself: a launcher I fill myself, with big names, Material shapes and a photo screensaver.', tags: 'KOTLIN · COMPOSE FOR TV' },
 			pack: { text: 'Every icon on that home: one-colour icons for the TV apps I use, and a screen to ask for new ones.', tags: 'KOTLIN · VECTOR ICONS' },
 			xtra: { text: 'Twitch for the remote, with no ads: live channels, past broadcasts and the chat with its custom emotes.', tags: 'KOTLIN · COMPOSE · MEDIA3' },
+			cathode: { text: 'A video client for the sofa: comments and live chat open beside the video, never over it.', tags: 'KOTLIN · COMPOSE · HILT' },
 		},
 	},
 

@@ -226,6 +226,7 @@ const it: Text = {
 			launcher: { text: 'La home stessa: un launcher che riempio io, con nomi grandi, forme Material e un salvaschermo di foto.', tags: 'KOTLIN · COMPOSE PER TV' },
 			pack: { text: 'Ogni icona di quella home: icone a un colore per le app TV che uso, e una schermata per chiederne di nuove.', tags: 'KOTLIN · ICONE VETTORIALI' },
 			xtra: { text: 'Twitch per il telecomando, senza pubblicità: canali in diretta, trasmissioni passate e la chat con le sue emote.', tags: 'KOTLIN · COMPOSE · MEDIA3' },
+			cathode: { text: 'Un client video per il divano: commenti e chat dal vivo si aprono di fianco al video, mai sopra.', tags: 'KOTLIN · COMPOSE · HILT' },
 		},
 	},
 

@@ -42,11 +42,14 @@ export const BOOKS: Record<BookId & RepoId, BookSource> = {
 	'ai-account-manager': { title: ['AI Account', 'Manager'], colour: '#F95761', ink: false, art: hermitCrab, artBox: { x: 13, y: 132, size: 278 }, main: 'releases' },
 }
 
-/** My Android TV apps: the TV in 03 runs the launcher, with the pack's icons and Xtra TV on it */
-export const TV_APPS: Record<TvAppId, { repo: RepoId; name: string }> = {
+/** My Android TV apps: the TV in 03 runs the launcher, with the pack's icons, Xtra TV and Cathode on it. `apk` is the
+    release's file, when it isn't named after the repository */
+export const TV_APPS: Record<TvAppId, { repo: RepoId; name: string; apk?: string }> = {
 	launcher: { repo: 'lanternfish-launcher', name: 'Lanternfish Launcher' },
 	pack: { repo: 'lanternfish-icon-pack', name: 'Lanternfish Icon Pack' },
 	xtra: { repo: 'xtra-tv', name: 'Xtra TV' },
+	// The build for 32-bit processors, which 64-bit TVs run too
+	cathode: { repo: 'cathode', name: 'Cathode', apk: 'cathode-armeabi-v7a' },
 }
 
 /** What runs in the browser, listed as rows, by repository */
@@ -58,5 +61,5 @@ export const WEB: Record<WebId & RepoId, { name: string; icon: string; tags: str
 export const repoUrl = (repo: RepoId) => `${GITHUB}/${repo}`
 export const siteUrl = (repo: RepoId) => `${PAGES}/${repo}/`
 export const releasesUrl = (repo: RepoId) => `${GITHUB}/${repo}/releases`
-/** Each app's latest build, named after its repository */
-export const apkUrl = (repo: RepoId) => `${GITHUB}/${repo}/releases/latest/download/${repo}.apk`
+/** An app's latest build */
+export const apkUrl = (repo: RepoId, file: string = repo) => `${GITHUB}/${repo}/releases/latest/download/${file}.apk`

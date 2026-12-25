@@ -16,3 +16,15 @@ test('a sheet opens without moving the page behind it', async ({ page }) => {
 	await page.keyboard.press('Escape')
 	expect(await wide()).toEqual(before)
 })
+
+for (const path of ['/', '/it/']) test(`the TV's apps keep off their lines in the narrowest window beside it, at ${path}`, async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 800 })
+	await page.goto(path)
+	await page.evaluate(() => document.fonts.ready)
+	expect(await page.evaluate(() => document.documentElement.clientWidth)).toBeLessThan(1280)
+	const air = await page.locator('.tv-set__app').evaluateAll((all) => all.map((row) => row.firstElementChild!.getBoundingClientRect().top - row.getBoundingClientRect().top))
+	for (const px of air) expect(px).toBeGreaterThanOrEqual(4)
+	// The list ends on the table
+	const [last, table] = await page.locator('.tv-set__app:last-child, .tv-set__table').evaluateAll((all) => all.map((el) => el.getBoundingClientRect()).map(({ top, bottom }, i) => (i ? top : bottom)))
+	expect(last).toBeCloseTo(table!, 0)
+})
