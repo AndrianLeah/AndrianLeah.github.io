@@ -55,15 +55,15 @@ describe('the TV', () => {
 	it('moves along the dock and stops at its ends', () => {
 		const tv = atHome()
 		const go = (by: -1 | 1) => { tv.move(by); return tv.focus }
-		expect([go(-1), go(1), go(1), go(1), go(-1)]).toEqual(['xtra', 'pack', 'cathode', 'cathode', 'pack'])
+		expect([go(-1), go(1), go(1), go(1), go(-1)]).toEqual(['xtra', 'cathode', 'pack', 'pack', 'cathode'])
 	})
 	it('opens the focused app with OK and leaves it with OK or BACK', () => {
 		const tv = atHome()
 		tv.move(1)
 		tv.ok()
-		expect([tv.state, tv.app, tv.current]).toEqual(['pack', 'pack', 'pack'])
+		expect([tv.state, tv.app, tv.current]).toEqual(['cathode', 'cathode', 'cathode'])
 		tv.ok()
-		expect([tv.state, tv.focus]).toEqual(['home', 'pack'])
+		expect([tv.state, tv.focus]).toEqual(['home', 'cathode'])
 		tv.open('xtra')
 		tv.back()
 		expect([tv.state, tv.focus]).toEqual(['home', 'xtra'])
@@ -89,9 +89,9 @@ describe('its layout', () => {
 	it('grows the focused tile into a pill and pushes the ones after it', () => {
 		const row = (focus: DockId) => Object.values(dockTiles(focus)).map((tile) => { const { left, width } = px(tile, 1920, 1080); return [left, width] })
 		expect(row('xtra')).toEqual([[96, 232], [344, 132], [492, 132]])
-		expect(row('pack')).toEqual([[96, 132], [244, 232], [492, 132]])
-		expect(row('cathode')).toEqual([[96, 132], [244, 132], [392, 232]])
-		for (const tile of Object.values(dockTiles('pack'))) expect(px(tile, 1920, 1080)).toMatchObject({ top: 852, height: 132 })
+		expect(row('cathode')).toEqual([[96, 132], [244, 232], [492, 132]])
+		expect(row('pack')).toEqual([[96, 132], [244, 132], [392, 232]])
+		for (const tile of Object.values(dockTiles('cathode'))) expect(px(tile, 1920, 1080)).toMatchObject({ top: 852, height: 132 })
 	})
 	it('closes an app into the middle of its own pill', () => {
 		for (const app of DOCK_APPS) {

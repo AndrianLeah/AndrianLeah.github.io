@@ -3,7 +3,7 @@
 import type { TvAppId } from '../data/projects'
 
 /** The apps on the dock, from the left. The launcher itself is the home, and the pack is its icons */
-export const DOCK_APPS = ['xtra', 'pack', 'cathode'] as const satisfies readonly TvAppId[]
+export const DOCK_APPS = ['xtra', 'cathode', 'pack'] as const satisfies readonly TvAppId[]
 export type DockId = (typeof DOCK_APPS)[number]
 
 const SCREEN = { width: 1920, height: 1080 }

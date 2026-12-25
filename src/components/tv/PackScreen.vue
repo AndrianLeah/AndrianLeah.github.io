@@ -18,5 +18,5 @@ onMounted(() => {
 <template><div ref="screen" class="pack"><img class="fill" :src="packIcons" alt="" /></div></template>
 
 <style scoped>
-.pack { transform-origin: 18.75% 85%; }
+.pack { transform-origin: var(--tile); }
 </style>
