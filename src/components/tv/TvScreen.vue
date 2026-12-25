@@ -2,6 +2,8 @@
 // The TV itself: its screen, with whatever is on it, and its stand. The launcher's start plays the first time half the
 // screen stays in view; the apps' pictures are fetched once it is near.
 import { computed, onBeforeUnmount, onMounted, ref, type Component } from 'vue'
+import cathodeGlow from '../../assets/tv/cathode-glow.webp'
+import cathodeHome from '../../assets/tv/cathode-home.webp'
 import following from '../../assets/tv/xtra-following.webp'
 import lightCross from '../../assets/tv/xtra-light-cross.webp'
 import lightFlat from '../../assets/tv/xtra-light-flat.webp'
@@ -13,6 +15,7 @@ import { useContent } from '../../composables/content'
 import type { Tv } from '../../composables/tv'
 import { reducedMotion } from '../../lib/media'
 import { tileCentre, type DockId } from '../../tv/layout'
+import CathodeScreen from './CathodeScreen.vue'
 import PackScreen from './PackScreen.vue'
 import TvHome from './TvHome.vue'
 import TvStart from './TvStart.vue'
@@ -21,8 +24,8 @@ import XtraScreen from './XtraScreen.vue'
 const props = defineProps<{ tv: Tv }>()
 const { tv: t, tvApps } = useContent()
 
-const SCREENS: Record<DockId, Component> = { xtra: XtraScreen, pack: PackScreen }
-const PICTURES = [following, packIcons, lightSteep, lightFlat, lightCross, xtraName]
+const SCREENS: Record<DockId, Component> = { xtra: XtraScreen, pack: PackScreen, cathode: CathodeScreen }
+const PICTURES = [following, packIcons, lightSteep, lightFlat, lightCross, xtraName, cathodeHome, cathodeGlow]
 
 /** What a screen reader is told as it changes; nothing until the TV has been on screen, nor while it is off */
 const announce = computed(() => {

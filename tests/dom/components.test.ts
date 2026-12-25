@@ -8,7 +8,9 @@ import LanguageSwitch from '../../src/components/LanguageSwitch.vue'
 import ParametersPanel from '../../src/components/ParametersPanel.vue'
 import StackSection from '../../src/components/StackSection.vue'
 import TopBar from '../../src/components/TopBar.vue'
+import CathodeScreen from '../../src/components/tv/CathodeScreen.vue'
 import TvSet from '../../src/components/tv/TvSet.vue'
+import XtraScreen from '../../src/components/tv/XtraScreen.vue'
 import WorkflowSection from '../../src/components/WorkflowSection.vue'
 import WorkSection from '../../src/components/WorkSection.vue'
 import { params } from '../../src/composables/params'
@@ -326,7 +328,7 @@ describe('the shelf', () => {
 	it('has a head like the TV\'s, with the numbers its projects have', () => {
 		const wrapper = show(GuidesSection)
 		expect(wrapper.findAll('.part-head').map((head) => head.find('h3').text())).toEqual(['AI TOOLS', 'INSTALLED ON MY TV', 'ALSO ON GITHUB'])
-		expect(wrapper.findAll('.head .label').map((label) => label.text())).toEqual(['01–04', '05–07'])
+		expect(wrapper.findAll('.head .label').map((label) => label.text())).toEqual(['01–04', '05–08'])
 		// Every heading one level under the one before it, or back up
 		const levels = wrapper.findAll('h2, h3, h4').map(({ element }) => Number(element.tagName[1]))
 		expect(levels).toEqual([2, 3, 4, 4, 4, 4, 3, 3])
@@ -473,6 +475,38 @@ describe('the TV', () => {
 		expect(await see(0.6, 200)).toEqual(['is-off', false])
 		expect(await see(0.2, 5000)).toEqual(['is-off', false])
 		expect(await see(0.6, 500)).toEqual(['is-start', true])
+	})
+	/** Whether the opening hides the whole of the app's screen, and how many things are on it */
+	const covered = (app: Element): [boolean, number] => {
+		const [picture, room] = [app.querySelector('img')!, app.querySelector<HTMLElement>('.room')]
+		return [Number(room?.style.opacity ?? 0) > 0.99 || picture.style.clipPath === 'inset(50% 0)', app.childElementCount]
+	}
+	it.each([['Xtra TV', XtraScreen], ['Cathode', CathodeScreen]])('brings %s in already under its opening, which then goes', async (_, screen) => {
+		vi.useFakeTimers()
+		const animate = vi.fn()
+		Object.assign(Element.prototype, { animate })
+		onTestFinished(() => {
+			vi.useRealTimers()
+			Reflect.deleteProperty(Element.prototype, 'animate')
+		})
+		stubMedia()
+		const app = show(screen).element as Element
+		// Before the first frame: the app as a whole starts from nothing, covered
+		await nextTick()
+		expect(animate.mock.contexts).toEqual([app])
+		expect(animate.mock.calls[0]![0]).toEqual([{ opacity: 0 }, { opacity: 1 }])
+		expect(covered(app)[0]).toBe(true)
+		vi.advanceTimersByTime(400)
+		await nextTick()
+		expect(covered(app)[0]).toBe(true)
+		vi.advanceTimersByTime(2000)
+		await nextTick()
+		expect(covered(app)).toEqual([false, 1])
+	})
+	it.each([['Xtra TV', XtraScreen], ['Cathode', CathodeScreen]])('has %s there at once with reduced motion', async (_, screen) => {
+		const app = show(screen).element as Element
+		await nextTick()
+		expect(covered(app)).toEqual([false, 1])
 	})
 })
 

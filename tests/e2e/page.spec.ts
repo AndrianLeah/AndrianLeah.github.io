@@ -187,7 +187,33 @@ test.describe('the TV', () => {
 		await page.goto('/')
 		await page.locator('.tv__screen').evaluate(centre)
 		await expect(page.locator('.tv__screen')).toHaveClass(/is-home/)
-		await expect(page.locator('.dock').first()).toHaveText('Xtra TV')
+		await expect(page.locator('.dock')).toHaveText(['Xtra TV', 'Lanternfish Icon Pack', 'Cathode'])
+	})
+	test('opens Cathode with its own line of light, and goes back', async ({ page }) => {
+		await page.goto('/')
+		const screen = page.locator('.tv__screen')
+		await screen.evaluate(centre)
+		await expect(screen).toHaveClass(/is-home/, { timeout: 8000 })
+		// How many lit edges each frame had, and how much of the app's screen showed
+		await screen.evaluate((el) => {
+			const seen = Object.assign(window, { frames: [] as [number, number][] })
+			const look = () => {
+				const picture = el.querySelector<HTMLElement>('.app img')
+				if (picture) seen.frames.push([el.querySelectorAll('.app .line').length, 1 - (parseFloat(/inset\(([\d.]+)%/.exec(picture.style.clipPath)?.[1] ?? '0') / 50)])
+				requestAnimationFrame(look)
+			}
+			look()
+		})
+		await page.locator('.dock').nth(2).click()
+		await expect(screen).toHaveClass(/is-cathode/)
+		await expect(screen.locator('.line')).toHaveCount(0)
+		const frames = await page.evaluate(() => (window as unknown as { frames: [number, number][] }).frames)
+		expect(frames[0]).toEqual([1, 0])
+		expect(frames.at(-1)).toEqual([0, 1])
+		expect([...frames].sort((a, b) => a[1] - b[1])).toEqual(frames)
+		await page.keyboard.press('Escape')
+		await expect(screen).toHaveClass(/is-home/)
+		await expect(screen.locator('.app')).toHaveCount(0)
 	})
 	test('works from the remote, whose keys don\'t overlap', async ({ page }) => {
 		await page.emulateMedia({ reducedMotion: 'reduce' })

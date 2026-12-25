@@ -110,7 +110,7 @@ function createProjects(t: Text) {
 		}),
 		tvApps: keys(TV_APPS).map((id) => {
 			const app = TV_APPS[id]
-			return { ...app, ...t.tv.apps[id], id, number: number(id), apkHref: apkUrl(app.repo), siteHref: siteUrl(app.repo) }
+			return { ...app, ...t.tv.apps[id], id, number: number(id), apkHref: apkUrl(app.repo, app.apk), siteHref: siteUrl(app.repo) }
 		}),
 		web: keys(WEB).map((id) => ({ ...WEB[id], text: t.guides.more[id], repo: id, number: number(id), href: siteUrl(id) })),
 	}

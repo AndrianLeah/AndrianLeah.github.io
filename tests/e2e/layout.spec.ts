@@ -224,8 +224,34 @@ for (const width of [390, 360, 320]) for (const path of ['/', '/it/']) test(`the
 	expect(width - second![0]!).toBeGreaterThan(24)
 	// Only the Italian TV on the narrowest phones takes a second line
 	expect(await heads(page)).toEqual([[1, true], [path === '/it/' && width < 360 ? 2 : 1, true]])
-	close(await spans(page, '.row__links a'), Array.from({ length: 6 }, (_, i) => at(3 + (i % 2), 3 + (i % 2))), 'button')
-	expect(await page.locator('.row__links a').evaluateAll((all) => all.map((el) => [el.clientHeight, el.scrollWidth <= el.clientWidth]))).toEqual(Array.from({ length: 6 }, () => [38, true]))
+	close(await spans(page, '.row__links a'), Array.from({ length: 8 }, (_, i) => at(3 + (i % 2), 3 + (i % 2))), 'button')
+	expect(await page.locator('.row__links a').evaluateAll((all) => all.map((el) => [el.clientHeight, el.scrollWidth <= el.clientWidth]))).toEqual(Array.from({ length: 8 }, () => [38, true]))
+})
+
+for (const width of [1440, 1280, 1279, 1024]) for (const path of ['/', '/it/']) test(`the TV's apps stand beside it or under it at ${path}, ${width} px`, async ({ page }) => {
+	await page.setViewportSize({ width, height: 900 })
+	await page.goto(path)
+	await page.evaluate(() => document.fonts.ready)
+	const { rows, measure, screen, base, remote, table } = await page.locator('.tv-set').evaluate((el) => {
+		const box = (part: Element) => { const { top, right, bottom, left } = part.getBoundingClientRect(); return { top, right, bottom, left } }
+		const one = (css: string) => box(el.querySelector(css)!)
+		return { rows: [...el.querySelectorAll('.tv-set__app')].map(box), measure: one('.tv-set__size'), screen: one('.tv__screen'), base: one('.tv__base'), remote: one('.remote'), table: one('.tv-set__table') }
+	})
+	const at = grid(width, { cols: 12, gutter: 24, margin: 48 })
+	// The remote lies on the table, clear of the TV's foot
+	expect(remote.bottom).toBeCloseTo(table.top, 0)
+	expect(remote.left - base.right).toBeGreaterThan(8)
+	if (width >= 1280) {
+		// The rows are as tall as the TV together, from its measurement to the table, and leave no room over it
+		close(await spans(page, '.tv-set__app'), Array.from({ length: 4 }, () => at(9, 12)), 'row')
+		expect(rows[0]!.top).toBeCloseTo(measure.top, 0)
+		expect(rows[3]!.bottom).toBeCloseTo(table.top, 0)
+		expect(remote.right).toBeCloseTo(screen.right, 0)
+	} else {
+		close(await spans(page, '.tv-set__app'), [at(1, 6), at(7, 12), at(1, 6), at(7, 12)], 'row')
+		expect(rows[0]!.top - table.bottom).toBeCloseTo(24, 0)
+		expect(rows[2]!.top).toBeCloseTo(rows[0]!.bottom, 0)
+	}
 })
 
 test('the drawings on the cards measure what they say', async ({ page }) => {

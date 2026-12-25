@@ -21,7 +21,7 @@ My landing page: two prerendered pages (`/` in English, `/it/` in Italian) from 
 | What the language switch keeps | `src/composables/place.ts` (leaving), `src/boot/place.js` (arriving), `src/lib/place.ts` |
 | The first drawing of a visit | `src/boot/drawing.js` decides, `src/components/GridOverlay.vue` draws the lines, `src/composables/drawing.ts` and `src/components/hero/HeroHud.vue` the red layer |
 | A phone's sheet | what it holds in `src/components/TopBar.vue`, its head and motion in `src/components/BottomSheet.vue`, when it opens and closes in `src/composables/sheet.ts` |
-| An app on the TV's dock | `src/tv/layout.ts`, its screen in `src/components/tv/`, its shape in `src/tv/stage.ts` |
+| An app on the TV's dock | `src/tv/layout.ts`, its screen in `src/components/tv/`, its shape and tones in `src/tv/stage.ts` |
 | The page's title, previews, first scripts | the texts' `meta`, `build/page-head.ts`, `src/boot/` |
 
 ## Rules
@@ -41,7 +41,7 @@ My landing page: two prerendered pages (`/` in English, `/it/` in Italian) from 
 - **Keys:** a part of the page that answers keys joins `useKeyPart` in `src/composables/keys.ts`. Take only plain keys (`isPlainKey`): shortcuts belong to the browser. Never take a scrolling key while focus is elsewhere. A new kind of control in the sticky top bar gets the same `scroll-margin-block` as the others (`base.css`), or the page scrolls as the keyboard reaches it.
 - **Focus follows** what the keyboard changes, and stays where it is when the mouse, or a button beside it such as the TV's remote, did it. A sheet gives focus back to the button that opened it; a link followed from the keyboard closes it at once, so that Tab goes on from the section.
 - **Contrast:** 4.5:1 for text and 3:1 for the focus ring, in both themes and all four accents; `tests/unit/styles.test.ts` computes it from the tokens. Where a fill alone says what is chosen, Windows' contrast themes need it said again (`forced-colors`).
-- **The TV's motion is the apps' own.** `src/tv/confluenza.ts`, `xtra-opening.ts` and `stage.ts` are ported number for number from the apps' repositories: change them together. `stage-art.ts` is generated from the mockup; don't edit it by hand.
+- **The TV's motion is the apps' own.** `src/tv/confluenza.ts`, `xtra-opening.ts`, `cathode-opening.ts` and `stage.ts` are ported number for number from the apps' repositories: change them together. `stage-art.ts` is generated from the mockup; don't edit it by hand.
 - **A bug gets a test** that fails without the fix. If it belongs to a kind, look for the others, and add the rule here.
 - Images are WebP; PNGs stay out of Git. `.figcraft` files go through Git LFS.
 - Public text says nothing private: where I live is "Rimini, with my family", no names, dates or birthplace, and nothing internal about On Page.
