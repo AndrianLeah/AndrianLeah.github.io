@@ -106,9 +106,10 @@ useKeyPart({
 }
 :root:not([data-notes='on']) .tv-set__size { visibility: hidden; }
 
-/* The rows share the TV's height, from its measurement to the table, which closes the last one */
+/* The rows share the TV's height, from its measurement to the table, which closes the last one. In a narrow window they
+   may need all of it: they keep off their lines, and the list then grows over the TV's top */
 @media (min-width: 1280px) {
-	.tv-set__legend .tv-set__app { flex: auto; justify-content: center; padding-block: 0; }
+	.tv-set__legend .tv-set__app { flex: auto; justify-content: center; padding-block: var(--space-4); }
 	.tv-set__legend .tv-set__app:last-child { border-bottom: 0; }
 }
 
@@ -120,7 +121,8 @@ useKeyPart({
 	.tv-set__keys { grid-row: 1; grid-column: 9 / -1; align-self: end; display: flex; flex-direction: column; margin: 0 0 calc(44px + var(--space-24)); white-space: normal; }
 	.tv-set__dot { display: none; }
 	.tv-set__table { grid-row: 2; margin-bottom: var(--space-24); }
-	.tv-set__app { grid-column: span 6; }
+	.tv-set__app { grid-row: 3; grid-column: span 6; }
+	.tv-set__app:nth-child(n + 3) { grid-row: 4; }
 }
 
 /* Phones and tablets (Mobile · Light): the head, the TV, the hint, then the legend; no remote, no measurement */
@@ -132,5 +134,7 @@ useKeyPart({
 }
 @media print {
 	.tv-set__tv, .tv-set__remote, .tv-set__hint { display: none; }
+	/* No TV to share the height of */
+	.tv-set__legend .tv-set__app { padding-block: var(--space-16); }
 }
 </style>

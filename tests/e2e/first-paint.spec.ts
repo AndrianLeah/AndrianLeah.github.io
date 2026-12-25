@@ -72,3 +72,20 @@ test('paper prints the whole page in light', async ({ page }) => {
 	await expect(page.locator('.tv').first()).toBeHidden()
 	await expect(page.locator('.face--back').first()).toBeHidden()
 })
+
+// A4 and A3 on their side, in the browser's own margins
+for (const width of [1047, 1511]) test(`paper keeps the TV's apps together, off their lines, ${width} px`, async ({ page }) => {
+	await page.setViewportSize({ width, height: 740 })
+	await page.emulateMedia({ media: 'print' })
+	await page.goto('/')
+	const { rows, table } = await page.locator('.tv-set').evaluate((el) => ({
+		rows: [...el.querySelectorAll('.tv-set__app')].map((row) => {
+			const [box, first, last] = [row, row.firstElementChild!, row.lastElementChild!].map((part) => part.getBoundingClientRect())
+			return { top: box!.top, bottom: box!.bottom, over: first!.top - box!.top, under: box!.bottom - last!.bottom }
+		}),
+		table: el.querySelector('.tv-set__table')!.getBoundingClientRect().top,
+	}))
+	expect(rows).toHaveLength(4)
+	expect(rows.every(({ top }) => top >= table) || rows.every(({ bottom }) => bottom <= table + 1)).toBe(true)
+	for (const { over, under } of rows) expect(Math.min(over, under)).toBeGreaterThanOrEqual(16)
+})
