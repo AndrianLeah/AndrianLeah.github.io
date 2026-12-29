@@ -112,7 +112,7 @@ function createProjects(t: Text) {
 			const app = TV_APPS[id]
 			return { ...app, ...t.tv.apps[id], id, number: number(id), apkHref: apkUrl(app.repo, app.apk), siteHref: siteUrl(app.repo) }
 		}),
-		web: keys(WEB).map((id) => ({ ...WEB[id], text: t.guides.more[id], repo: id, number: number(id), href: siteUrl(id) })),
+		web: keys(WEB).map((id) => ({ ...WEB[id], text: t.guides.more[id], opens: t.guides.opens[WEB[id].opens], repo: id, number: number(id), href: siteUrl(id) })),
 	}
 }
 
@@ -122,7 +122,7 @@ export function createContent(lang: Lang) {
 	const { info, ...hero } = t.hero
 	const { cards, visual, ...work } = t.work
 	const { chapters, ...workflow } = t.workflow
-	const { books: _books, more: _more, ...guides } = t.guides
+	const { books: _books, more: _more, opens: _opens, ...guides } = t.guides
 	const { apps: _apps, ...tv } = t.tv
 	const { groups, where, ...stack } = t.stack
 	const { tiles, ...about } = t.about
