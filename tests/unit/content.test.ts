@@ -84,7 +84,12 @@ it('gives the same figures in every language', () => {
 })
 it('knows its languages', () => expect(['en', 'it', 'fr', 'toString'].map(isLang)).toEqual([true, true, false, false]))
 it('gives every TV app but the launcher a place on the dock', () => expect([...DOCK_APPS, 'launcher'].sort()).toEqual(Object.keys(TV_APPS).sort()))
-it('lists every project once', () => expect(new Set([...Object.keys(BOOKS), ...Object.values(TV_APPS).map(({ repo }) => repo), ...Object.keys(WEB)]).size).toBe(10))
+it('lists every project once', () => expect(new Set([...Object.keys(BOOKS), ...Object.values(TV_APPS).map(({ repo }) => repo), ...Object.keys(WEB)]).size).toBe(11))
+it('says demo only where the link opens the app itself', () => expect(createContent('en').web.map(({ repo, opens }) => [repo, opens])).toEqual([
+	['meshboard', 'DEMO ↗'],
+	['String-Tuner', 'DEMO ↗'],
+	['potsy', 'SITE ↗'],
+]))
 it('links each TV app to the file its release has', () => expect(createContent('en').tvApps.map(({ apkHref }) => apkHref.split('/').slice(4).join('/'))).toEqual([
 	'lanternfish-launcher/releases/latest/download/lanternfish-launcher.apk',
 	'lanternfish-icon-pack/releases/latest/download/lanternfish-icon-pack.apk',

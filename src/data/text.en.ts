@@ -179,7 +179,8 @@ const en = {
 		pager: 'SWIPE · TAP TO FLIP',
 		also: 'ALSO ON GITHUB',
 		live: 'STARS AND RELEASES ARE LIVE FROM GITHUB',
-		demo: 'DEMO ↗',
+		/** Where a row's link goes: the app itself, or a page about it */
+		opens: { demo: 'DEMO ↗', site: 'SITE ↗' },
 		/** The two buttons of a back cover */
 		links: { site: 'Website', releases: 'Releases', github: 'GitHub' },
 		books: {
@@ -212,6 +213,7 @@ const en = {
 		more: {
 			meshboard: 'A whiteboard for team calls with no server and no accounts, synced browser to browser.',
 			'String-Tuner': 'A chromatic tuner for the web and Android, mostly a test of how far agents could take an app alone.',
+			potsy: 'A family app for house plants: it learns when each one needs water, reminds everyone and works offline.',
 		},
 	},
 

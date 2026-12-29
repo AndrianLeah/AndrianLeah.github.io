@@ -172,7 +172,7 @@ const it: Text = {
 		pager: 'SCORRI · TOCCA PER GIRARE',
 		also: 'ANCHE SU GITHUB',
 		live: 'STELLE E RELEASE IN DIRETTA DA GITHUB',
-		demo: 'DEMO ↗',
+		opens: { demo: 'DEMO ↗', site: 'SITO ↗' },
 		links: { site: 'Sito', releases: 'Release', github: 'GitHub' },
 		books: {
 			'one-ai-memory': {
@@ -203,6 +203,7 @@ const it: Text = {
 		more: {
 			meshboard: 'Una lavagna per le call di team senza server e senza account, sincronizzata da browser a browser.',
 			'String-Tuner': 'Un accordatore cromatico per web e Android, soprattutto un test di quanto lontano gli agenti possano portare un’app da soli.',
+			potsy: 'Un’app di famiglia per le piante di casa: impara quando hanno sete, avvisa tutti e funziona offline.',
 		},
 	},
 

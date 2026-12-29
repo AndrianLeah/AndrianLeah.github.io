@@ -16,7 +16,7 @@ const { guides, web } = useContent()
 			</span>
 			<span class="more__text">{{ project.text }}</span>
 			<span class="more__tags">{{ project.tags }}<template v-if="live[project.repo].stars"> · ★ {{ live[project.repo].stars }}</template></span>
-			<span class="more__go">{{ guides.demo }}</span>
+			<span class="more__go">{{ project.opens }}</span>
 		</a>
 	</div>
 </template>

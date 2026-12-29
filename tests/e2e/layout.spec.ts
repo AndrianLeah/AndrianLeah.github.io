@@ -157,8 +157,8 @@ for (const width of [1440, 1280, 1024]) for (const path of ['/', '/it/']) test(`
 	const at = grid(width, { cols: 12, gutter: 24, margin: 48 })
 	close(await spans(page, '.book'), [at(1, 3), at(4, 6), at(7, 9), at(10, 12)], 'book')
 	close(await spans(page, '.tv__screen'), [at(1, 8)], 'the TV')
-	close(await spans(page, '.more__text'), [at(5, 9), at(5, 9)], 'words')
-	close(await spans(page, '.more__tags'), [at(10, 11), at(10, 11)], 'tags')
+	close(await spans(page, '.more__text'), [at(5, 9), at(5, 9), at(5, 9)], 'words')
+	close(await spans(page, '.more__tags'), [at(10, 11), at(10, 11), at(10, 11)], 'tags')
 	expect(await heads(page)).toEqual([[1, true], [1, true]])
 	// One book pointed at and its neighbour in focus, lifted: their rings leave the gap open
 	await page.locator('.face--front').nth(1).focus()
